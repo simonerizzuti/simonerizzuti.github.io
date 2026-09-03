@@ -1,5 +1,5 @@
 ﻿/* Selettore del banco locale. Restano una sola targhetta V5, che raggruppa
-   la variante V4 e la modalitÃ  G con i Progetti nella forma 5. Gli
+   la variante V4 e la modalità G con i Progetti nella forma 5. Gli
    identificatori tecnici interni restano invariati. */
 .banco-varianti button[hidden] { display: none; }
 .banco-v5-badge {
@@ -350,7 +350,7 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
 /* Con H attiva il cambio di esperienza nel pannello di dettaglio avviene con
    una transizione del browser, che incrocia vecchio e nuovo e regola anche
    l'altezza diversa dei testi. Dove l'API manca lo scambio resta immediato,
-   come nelle altre modalitÃ . */
+   come nelle altre modalità. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage { view-transition-name: exp-h-stage; }
 
 /* La transizione deve riguardare soltanto il pannello di dettaglio. Senza
@@ -396,8 +396,8 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
 }
 
-/* Il passaggio del mouse riempie la riga con una tinta piÃ¹ chiara di quella
-   della voce scelta, cosÃ¬ i due segnali non si confondono, e la dissolvenza
+/* Il passaggio del mouse riempie la riga con una tinta più chiara di quella
+   della voce scelta, così i due segnali non si confondono, e la dissolvenza
    lunga e curva la rende morbida. La voce selezionata resta riconoscibile dal
    blocco scorrevole, che sta sotto la riga e non si muove. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]):has(.exp-b-rail-indicator) .exp-b-choice:hover {
@@ -425,7 +425,7 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
 }
 
 /* Con H attiva la sezione Esperienza usa lo stesso riempimento superiore dei
-   Progetti, 28 px, cosÃ­ cliccando le voci del menu i due titoli stanno alla
+   Progetti, 28 px, cosí cliccando le voci del menu i due titoli stanno alla
    stessa altezza, 44 px sotto la linea dell'header. */
 @media (min-width: 1024px) {
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience {
@@ -433,7 +433,7 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   }
 }
 
-/* A scorrimento la pausa fra Progetti ed Esperienza sale a 90 pixel, cioÃ¨
+/* A scorrimento la pausa fra Progetti ed Esperienza sale a 90 pixel, cioè
    20 di coda dei Progetti, 42 di margine e 28 di testa di Esperienza. Il
    margine sta fuori dal riquadro della sezione, quindi il clic sul menu continua
    a portare il bordo a 80 px e il titolo resta a 44 dalla linea. */
@@ -442,9 +442,9 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
 }
 
 /* Con H attiva il filetto fra le due colonne corre intero fino in fondo come
-   nella versione base, ma comincia 24 px piÃ¹ giÃ¹, cioÃ¨ all'altezza del bordo
+   nella versione base, ma comincia 24 px più giù, cioè all'altezza del bordo
    superiore della prima voce del menu di Esperienza. Valore scritto fisso, non
-   cambia mai con le selezioni nÃ© con ridimensionamenti. Dove lo script non
+   cambia mai con le selezioni né con ridimensionamenti. Dove lo script non
    gira resta il filetto pieno dal bordo in alto. */
 @media (min-width: 901px) {
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage {
@@ -1038,7 +1038,7 @@ html[data-experience-mode="g"][data-g-layout="e"] .gp-e-list {
   flex-direction: column;
 }
 /* In G5 lo spazio fra il titolo Progetti selezionati e la sua linea eguaglia
-   quello di Esperienze e formazione, cioÃ¨ 16 px, contro i 10 della V4. */
+   quello di Esperienze e formazione, cioè 16 px, contro i 10 della V4. */
 html[data-experience-mode="g"][data-g-layout="e"] .l2-section#l2-projects .l2-section-heading {
   padding-bottom: 16px;
 }
@@ -1113,7 +1113,7 @@ html[data-experience-mode="g"][data-g-layout="e"] .l2-section#l2-projects .l2-se
 .gp-e-riga .gp-b-cat { grid-column: 1; grid-row: 1; align-self: center; }
 .gp-e-riga .gp-e-titolo { grid-column: 2; grid-row: 1; min-width: 0; }
 /* Data e stato stanno sulla riga degli strumenti. Provato il 28 agosto con
-   l'attributo data-meta-chip e approvato da Simone, da quel giorno Ã¨ la base. */
+   l'attributo data-meta-chip e approvato da Simone, da quel giorno è la base. */
 .gp-e-riga .gp-e-meta { grid-column: 3; grid-row: 2; align-self: center; }
 .gp-e-strumenti { display: block; grid-column: 2 / -1; grid-row: 2; }
 .gp-e-strumenti .v4-project-tags { margin: 0; }
@@ -1139,7 +1139,7 @@ html[data-pagina] .project-section > div:not([data-side]) { order: 1; }
 html[data-pagina] .project-section [data-note] { order: 2; margin: 16px 0 0; }
 html[data-pagina] .project-figures > div:not([data-side]) { order: 1; }
 
-/* Variante 2, le etichette spariscono perchÃ© i titoli le ripetono giÃ ,
+/* Variante 2, le etichette spariscono perché i titoli le ripetono già,
    e con loro la scheda di ruolo, stato e strumenti. */
 html[data-pagina="2"] .project-head .rail-label,
 html[data-pagina="2"] .project-section .rail-label,
@@ -1348,10 +1348,10 @@ html[data-pagina="2"] .figure-tabs {
   margin-left: auto;
   margin-right: auto;
 }
-/* Variante 2, la didascalia Ã¨ larga quanto la cornice dell'immagine,
+/* Variante 2, la didascalia è larga quanto la cornice dell'immagine,
    stesso 70 per cento e stesso tetto di 819 px, centrata come la foto,
    giustificata con la sillabazione accesa e con quattro righe di posto:
-   le didascalie piÃ¹ corte lasciano il bianco in fondo invece di far
+   le didascalie più corte lasciano il bianco in fondo invece di far
    saltare il resto della pagina al cambio di figura. Scelto da Simone
    il 28 agosto con la prova Dida. */
 html[data-pagina="2"] .project-figure figcaption {
@@ -1565,7 +1565,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  /* Il pannello mobile resta montato nella V5: l'apertura Ã¨ una transizione
+  /* Il pannello mobile resta montato nella V5: l'apertura è una transizione
      reale fra stato chiuso e aperto, non l'inserimento istantaneo di un blocco. */
   html[data-variante="v4"] .l2-header {
     bottom: 0;
@@ -1638,13 +1638,13 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
   }
 
   /* La home occupa di nuovo tutto il primo schermo e i testi conservano le
-     dimensioni approvate. Lo spazio che avanza non si accumula piÃ¹ in un
+     dimensioni approvate. Lo spazio che avanza non si accumula più in un
      unico buco sotto i pulsanti, ma si distribuisce in quattro punti, sopra
      il blocco, fra i gruppi e prima dello skyline, con i valori minimi
-     approvati come base, cosÃ¬ le distanze si adattano allo schermo senza
+     approvati come base, così le distanze si adattano allo schermo senza
      buchi bianchi enormi e senza che nessuna parte ne copra un'altra.
-     Il padding inferiore Ã¨ lo slot riservato allo skyline, alto quanto lui
-     piÃ¹ 32 px di aria. */
+     Il padding inferiore è lo slot riservato allo skyline, alto quanto lui
+     più 32 px di aria. */
   html[data-variante="v4"][data-pagina="2"] .l2-hero {
     min-height: 100svh;
     padding-top: 112px;
@@ -1782,8 +1782,8 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     flex: 0 0 auto;
     scroll-snap-align: start;
   }
-  /* 4.5 â€” i pallini sono un indice visivo, mentre l'etichetta accessibile del
-     pulsante conserva il nome del grafico. L'indicatore scuro Ã¨ una goccia sola:
+  /* 4.5 - i pallini sono un indice visivo, mentre l'etichetta accessibile del
+     pulsante conserva il nome del grafico. L'indicatore scuro è una goccia sola:
      si allunga fra due posizioni secondo lo scorrimento reale della pista. */
   html[data-variante="v4"][data-pagina="2"][data-v5-experience-layout="4.5"] .figure-prelude {
     margin: 0 0 16px;
@@ -1794,9 +1794,9 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     letter-spacing: .02em;
     text-align: center;
   }
-  /* 4.5 â€” ogni diapositiva usa lo stesso telaio. Il file conserva sempre il
+  /* 4.5 - ogni diapositiva usa lo stesso telaio. Il file conserva sempre il
      proprio rapporto dentro il bianco, senza tagli: le eventuali bande laterali
-     appartengono alla figura e non spostano nÃ© ridimensionano il carosello. */
+     appartengono alla figura e non spostano né ridimensionano il carosello. */
   html[data-variante="v4"][data-pagina="2"][data-v5-experience-layout="4.5"] .project-figure .figure-zoom {
     display: flex;
     align-items: center;
@@ -1828,7 +1828,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     -webkit-hyphens: auto;
     hyphens: auto;
   }
-  /* 4.5 â€” tutte le didascalie ricevono lo spazio della piÃ¹ lunga: passando da
+  /* 4.5 - tutte le didascalie ricevono lo spazio della più lunga: passando da
      un grafico all'altro il blocco Context resta esattamente nella sua sede.
      La variabile viene misurata per il singolo progetto. */
   html[data-variante="v4"][data-pagina="2"][data-v5-experience-layout="4.5"] .project-figure figcaption {
@@ -2138,7 +2138,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     min-height: 44px;
     padding-block: 6px;
   }
-  /* 4.5 â€” il tipo resta nella propria colonna e il collegamento nella sua:
+  /* 4.5 - il tipo resta nella propria colonna e il collegamento nella sua:
      ogni riga conserva l'allineamento anche con nomi molto diversi per lunghezza. */
   html[data-variante="v4"][data-pagina="2"][data-v5-experience-layout="4.5"] .project-section:has(.material-list) .h-sec {
     margin-bottom: 14px !important;
@@ -2222,7 +2222,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     padding-top: 32px;
     padding-bottom: 48px;
   }
-  /* Nella 4.5 i tre passaggi principali condividono i 184 px giÃ  presenti
+  /* Nella 4.5 i tre passaggi principali condividono i 184 px già presenti
      fra i pulsanti della Hero e il titolo Progetti. */
   html[data-variante="v4"][data-pagina="2"][data-v5-experience-layout="4.5"] .l2-section#l2-experience {
     margin-top: 96px;
@@ -2292,7 +2292,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
      larghezza. Il riquadro resta staccato di 12 px dal bordo dello schermo,
      ma margine, bordo e padding si compensano al pixel, quindi titolo,
      didascalia e tutto il contenuto restano fermi dove sono e l'altezza
-     esterna della riga non cambia. La geometria non si anima, cosÃ¬ come sul
+     esterna della riga non cambia. La geometria non si anima, così come sul
      desktop, dove il contorno compare sul posto e il bianco sfuma in 420 ms
      con la stessa curva, mentre il fondo del riquadro scende seguendo
      l'apertura del pannello, che usa i 380 ms e la curva del desktop. */
@@ -2309,10 +2309,10 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     content: none;
   }
   /* Aprire e chiudere la tendina sposta il contenuto intorno al punto che il
-     browser usa come ancora dello scroll, cosÃ¬ lo scroll anchoring tirava la
+     browser usa come ancora dello scroll, così lo scroll anchoring tirava la
      pagina di qualche pixel e categoria, titolo e comando sembravano tremare
      mentre il pannello scende o risale. Sulla vista mobile nessun elemento
-     del contenuto puÃ² fare da ancora, quindi lo scroll resta fermo. */
+     del contenuto può fare da ancora, quindi lo scroll resta fermo. */
   html[data-variante="v4"][data-pagina="2"] #app,
   html[data-variante="v4"][data-pagina="2"] #app * {
     overflow-anchor: none;
@@ -2439,7 +2439,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
   }
 }
 
-/* V5 mobile â€” quattro prove per portare il dettaglio vicino alla scelta.
+/* V5 mobile - quattro prove per portare il dettaglio vicino alla scelta.
    Sono attive soltanto sotto 1024 px; il desktop continua a usare la sua
    composizione V5 invariata. */
 @media (width < 1024px) {
@@ -2522,7 +2522,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     letter-spacing: .04em;
   }
 
-  /* 3.5/4.5 â€” accordion nella timeline: il dettaglio segue immediatamente la riga. */
+  /* 3.5/4.5 - accordion nella timeline: il dettaglio segue immediatamente la riga. */
   :is(html[data-v5-experience-layout="3.5"], html[data-v5-experience-layout="4.5"]) .mexp--accordion .mexp-group {
     position: relative;
   }
@@ -2565,7 +2565,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
   :is(html[data-v5-experience-layout="3.5"], html[data-v5-experience-layout="4.5"]) .mexp--accordion .exp-node {
     z-index: 2;
   }
-  /* 3.5/4.5 â€” un separatore discreto scandisce le voci, ma comincia dopo il
+  /* 3.5/4.5 - un separatore discreto scandisce le voci, ma comincia dopo il
      filo verticale per non creare un incrocio nella timeline. */
   :is(html[data-v5-experience-layout="3.5"], html[data-v5-experience-layout="4.5"]) .mexp--accordion .exp-accordion-item + .exp-accordion-item::before {
     content: "";
@@ -2577,7 +2577,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     background: var(--rule);
   }
 
-  /* 2 â€” la riga scelta apre un pannello editoriale nel suo stesso punto. */
+  /* 2 - la riga scelta apre un pannello editoriale nel suo stesso punto. */
   html[data-v5-experience-layout="2"] .mexp--inline .exp-accordion-item {
     border-top: 1px solid var(--rule);
   }
@@ -2610,7 +2610,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     background: color-mix(in srgb, var(--accent) 5%, var(--bg));
   }
 
-  /* 3.5/4.5 â€” l'apertura resta segnalata dal pannello, non dal titolo. */
+  /* 3.5/4.5 - l'apertura resta segnalata dal pannello, non dal titolo. */
   :is(html[data-v5-experience-layout="3.5"], html[data-v5-experience-layout="4.5"]) .mexp .exp-accordion-summary:hover .exp-heading strong {
     color: var(--ink);
   }
@@ -2642,7 +2642,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
                 opacity 200ms ease,
                 visibility 0s;
   }
-  /* 3.5/4.5 â€” la selezione evidenzia solo le informazioni di dettaglio, dalla
+  /* 3.5/4.5 - la selezione evidenzia solo le informazioni di dettaglio, dalla
      linea della timeline fino al margine della colonna. */
   :is(html[data-v5-experience-layout="3.5"], html[data-v5-experience-layout="4.5"]) .mexp--accordion .exp-accordion-detail {
     margin-left: 7px;
@@ -2668,7 +2668,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     transition-duration: 280ms;
   }
 
-  /* 6 â€” timeline narrativa: il filo blu si estende mentre si leggono le voci. */
+  /* 6 - timeline narrativa: il filo blu si estende mentre si leggono le voci. */
   html[data-v5-experience-layout="6"] .mexp--scroll-timeline {
     --mexp-timeline-progress: 0;
     position: relative;
@@ -2748,7 +2748,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     text-wrap: pretty;
   }
 
-  /* 6 â€” stessa timeline di V5, divisa in due blocchi leggibili. */
+  /* 6 - stessa timeline di V5, divisa in due blocchi leggibili. */
   html[data-v5-experience-layout="6"] .mexp--split-timeline {
     display: grid;
     gap: 60px;
@@ -2797,7 +2797,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
 }
 
 /* Skyline di Venezia al fondo della hero anche su tablet e mobile, come sul
-   desktop della V8. L'altezza segue la larghezza cosÃ¬ il panorama intero resta
+   desktop della V8. L'altezza segue la larghezza così il panorama intero resta
    visibile con la baseline sul fondo della hero. La sfumatura allo scorrimento
    usa la stessa curva del desktop, guidata da l2SyncScrollUi. */
 html[data-edizione="v8"] .l2-hero {
