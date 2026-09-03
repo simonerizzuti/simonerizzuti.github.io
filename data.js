@@ -371,8 +371,7 @@ const SITE_DATA_IT = {
     { label: "LinkedIn", value: "/in/simone-rizzuti", url: "https://www.linkedin.com/in/simone-rizzuti-09484b293" },
     { label: "GitHub", value: "github.com/simonerizzuti", url: "https://github.com/simonerizzuti" },
     { label: "Sede", value: "Torino, Italia", url: null }
-    /* Per aggiungere il CV scaricabile: metti il PDF in cv/ e togli il commento.
-    , { label: "Curriculum", value: "PDF, 1 pagina", url: "cv/CV-Simone-Rizzuti-IT.pdf" } */
+    , { label: "Curriculum", value: "PDF, 1 pagina", url: "cv/CV-Simone-Rizzuti-IT.pdf" }
   ]
 };
 
@@ -712,8 +711,7 @@ const SITE_DATA_EN = {
     { label: "LinkedIn", value: "/in/simone-rizzuti", url: "https://www.linkedin.com/in/simone-rizzuti-09484b293" },
     { label: "GitHub", value: "github.com/simonerizzuti", url: "https://github.com/simonerizzuti" },
     { label: "Based in", value: "Turin, Italy", url: null }
-    /* To add a downloadable CV: drop the PDF in cv/ and uncomment.
-    , { label: "Résumé", value: "PDF, 1 page", url: "cv/CV-Simone-Rizzuti-EN.pdf" } */
+    , { label: "Résumé", value: "PDF, 1 page", url: "cv/CV-Simone-Rizzuti-EN.pdf" }
   ]
 };
 

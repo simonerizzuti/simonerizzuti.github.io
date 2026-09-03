@@ -681,6 +681,9 @@
     var email = data.contact.filter(function (item) { return item.label === "Email"; })[0];
     var linkedin = data.contact.filter(function (item) { return item.label === "LinkedIn"; })[0];
     var github = data.contact.filter(function (item) { return item.label === "GitHub"; })[0];
+    /* Il CV si riconosce dal percorso e non dall'etichetta, che cambia con la
+       lingua. Se manca, il comando resta la scritta spenta di prima. */
+    var cv = data.contact.filter(function (item) { return item.url && item.url.indexOf("cv/") === 0; })[0];
     var projectTitle = italian ? "Progetti" : "Projects";
     var experienceTitle = italian
       ? (experienceMode === "h" || experienceMode === "g" ? "Esperienze e formazione" : "Esperienze professionali e formazione")
@@ -802,7 +805,9 @@
       '<div class="l2-contact-actions"><a class="l2-primary" href="' + esc(email.url) + '">' + esc(email.value) + '</a>' +
       '<a class="l2-secondary" href="' + esc(linkedin.url) + '" target="_blank" rel="noopener noreferrer">LinkedIn' + iconArrowUpRight() + '</a>' +
       '<a class="l2-secondary" href="' + esc(github.url) + '" target="_blank" rel="noopener noreferrer">GitHub' + iconArrowUpRight() + '</a>' +
-      '<span class="l2-text-action" aria-disabled="true">' + esc(italian ? "Scarica CV" : "Download CV") + '</span></div></div>' +
+      (cv
+        ? '<a class="l2-text-action" href="' + esc(cv.url) + '" download>' + esc(italian ? "Scarica CV" : "Download CV") + '</a>'
+        : '<span class="l2-text-action" aria-disabled="true">' + esc(italian ? "Scarica CV" : "Download CV") + '</span>') + '</div></div>' +
       '<footer class="l2-footer"><div><p>© 2026 Simone Rizzuti</p><p>MSc Economics &amp; Finance</p></div></footer>' +
     '</section>';
   }
