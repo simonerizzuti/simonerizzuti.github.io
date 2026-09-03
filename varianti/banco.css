@@ -1,0 +1,1831 @@
+/* Selettore del banco locale. V5 e V6 condividono il contratto tecnico V4:
+   il selettore cambia il foglio visibile, non la composizione della prova. */
+.banco-varianti button[hidden] { display: none; }
+.banco-varianti {
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  z-index: 240;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: #17181c;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+.banco-edizioni { display: flex; align-items: center; gap: 4px; }
+.banco-label { padding: 0 8px; font-size: 0.68rem; color: #b7b9c0; }
+.banco-varianti button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #d7d8dc;
+  font: 600 0.72rem/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.banco-varianti button:hover { background: #292b31; color: #fff; }
+.banco-varianti button[aria-pressed="true"] { background: #fff; color: #17181c; }
+.banco-varianti button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Full Image, approvato e integrato nella base V5. */
+.figure-full-overlay { display: none; }
+html[data-pagina="2"] .figure-full-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: rgba(8, 11, 17, 0.48);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.01em;
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(.16, 1, .3, 1);
+}
+
+/* La 4324 usa lo stesso indice puntiforme anche fuori dalla prova stretta:
+   le aree cliccabili restano invisibili, mentre il solo segno visivo è la
+   goccia che si fonde temporaneamente con il pallino successivo. */
+@media (min-width: 768px) {
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    margin: 10px auto 0;
+    padding: 0;
+    gap: 0;
+    overflow: visible;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: var(--figure-dot-start);
+    width: var(--figure-liquid-width, 8px);
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    pointer-events: none;
+    transform: translate3d(var(--figure-liquid-offset, 0px), 0, 0);
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab,
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab[aria-selected="true"] {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: var(--figure-dot-left);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--muted) 55%, var(--bg));
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab:focus-visible {
+    z-index: 3;
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+}
+html[data-pagina="2"] .figure-full-overlay .l2-icon {
+  width: 18px;
+  height: 18px;
+}
+html[data-pagina="2"] .figure-zoom:hover .figure-full-overlay,
+html[data-pagina="2"] .figure-zoom:focus-visible .figure-full-overlay {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-pagina="2"] .figure-full-overlay { transition: none; }
+}
+.banco-v4-layouts {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #34363d;
+}
+html[data-variante="v4"] .banco-v4-layouts { display: flex; }
+.banco-layout-label { padding: 0 5px 0 0; color: #b7b9c0; font-size: 0.68rem; }
+.banco-v4-layouts button { min-width: 34px; padding: 0 8px; }
+
+/* LAB: lavoro in primo piano e formazione compatta, entrambi espandibili. */
+html[data-experience-mode="lab"] .l2-section#l2-experience {
+  height: auto;
+  overflow: visible;
+}
+
+.lab-experience-layout {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.lab-experience-column > h3 {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lab-experience-stack {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.lab-experience-item {
+  border-bottom: 1px solid var(--rule);
+}
+
+.lab-experience-summary {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 24px;
+  gap: 16px;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lab-experience-summary:hover .lab-experience-heading strong {
+  color: var(--accent);
+}
+
+.lab-experience-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.lab-experience-period {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+}
+
+.lab-experience-heading {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.lab-experience-heading strong {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  transition: color 160ms ease;
+}
+
+.lab-experience-heading > span {
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.lab-experience-toggle {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: block;
+  color: var(--accent);
+}
+
+.lab-experience-toggle span {
+  position: absolute;
+  top: 11px;
+  left: 5px;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lab-experience-toggle span:last-child { transform: rotate(90deg); }
+.lab-experience-summary[aria-expanded="true"] .lab-experience-toggle span:last-child { transform: rotate(0); }
+
+.lab-experience-detail {
+  padding: 0 40px 18px 128px;
+}
+
+.lab-experience-detail p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 23px;
+  text-wrap: pretty;
+}
+
+.lab-experience-column.is-compact .lab-experience-summary {
+  min-height: 72px;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  gap: 12px;
+}
+
+.lab-experience-column.is-compact .lab-experience-period {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: end;
+}
+
+.lab-experience-column.is-compact .lab-experience-heading {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.lab-experience-column.is-compact .lab-experience-heading strong {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.lab-experience-column.is-compact .lab-experience-heading > span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.lab-experience-column.is-compact .lab-experience-toggle {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.lab-experience-column.is-compact .lab-experience-detail {
+  padding: 0 32px 16px 0;
+}
+
+.lab-experience-column.is-compact .lab-experience-detail p {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+@media (min-width: 768px) {
+  html[data-experience-mode="lab"] .l2-section#l2-experience {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .banco-varianti { right: 8px; bottom: 8px; gap: 1px; padding: 4px; }
+  .banco-varianti button { min-width: 38px; min-height: 44px; padding: 0 5px; }
+  .banco-label { display: none; }
+  .banco-layout-label { display: none; }
+  .banco-v4-layouts { gap: 0; margin-left: 0; padding-left: 0; border-left: 0; }
+  .banco-v4-layouts button { min-width: 34px; }
+
+  .lab-experience-layout {
+    margin-top: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .lab-experience-summary,
+  .lab-experience-column.is-compact .lab-experience-summary {
+    min-height: 84px;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 12px;
+  }
+
+  .lab-experience-period,
+  .lab-experience-column.is-compact .lab-experience-period {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lab-experience-heading,
+  .lab-experience-column.is-compact .lab-experience-heading {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .lab-experience-toggle,
+  .lab-experience-column.is-compact .lab-experience-toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .lab-experience-detail,
+  .lab-experience-column.is-compact .lab-experience-detail {
+    padding: 0 32px 18px 0;
+  }
+}
+
+/* Tre direzioni per Esperienza. E resta invariata. */
+:is(html[data-experience-mode="a"], html[data-experience-mode="b"], html[data-experience-mode="c"], :is(html[data-experience-mode="h"], html[data-experience-mode="g"])) .l2-section#l2-experience {
+  height: auto;
+  overflow: visible;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+:is(html[data-experience-mode="b"], :is(html[data-experience-mode="h"], html[data-experience-mode="g"]), html[data-experience-mode="g"]) .l2-section#l2-experience {
+  max-width: 1160px;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+:is(html[data-experience-mode="b"], :is(html[data-experience-mode="h"], html[data-experience-mode="g"]), html[data-experience-mode="g"]) .l2-section#l2-experience .l2-section-heading h2 {
+  font-size: 28px;
+  line-height: 34px;
+}
+
+/* In H e G i titoli di sezione misurano 28 px sul desktop, Contatti compreso.
+   Su telefono valgono le misure esistenti. */
+@media (min-width: 768px) {
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-projects .l2-section-heading h2,
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience .l2-section-heading h2,
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-skills .l2-section-heading h2,
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-contact .l2-contact-inner h2 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Il passaggio del mouse su una riga progetto riempie al 5 per cento, una
+   punta sopra il 3 per cento della versione base della V4. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .v4-project-row > a:hover {
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+}
+
+/* Con H attiva il passaggio del mouse sul menu mantiene la riga spessa della
+   V1, da 2 px, e torna anche lo scurimento del testo con la sua animazione.
+   La voce della pagina aperta conserva la sua riga ferma. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-nav-links a::after { height: 2px; }
+
+/* Con H attiva il cambio di esperienza nel pannello di dettaglio avviene con
+   una transizione del browser, che incrocia vecchio e nuovo e regola anche
+   l'altezza diversa dei testi. Dove l'API manca lo scambio resta immediato,
+   come nelle altre modalità. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage { view-transition-name: exp-h-stage; }
+
+/* La transizione deve riguardare soltanto il pannello di dettaglio. Senza
+   queste due regole il browser incrocia anche l'intera pagina dentro il gruppo
+   principale, e header, menu e filetti sembrano ricaricarsi a ogni cambio. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"])::view-transition-old(root),
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"])::view-transition-new(root) {
+  animation: none;
+  animation-duration: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage { view-transition-name: none; }
+}
+
+/* Con H attiva la voce scelta nel menu di Esperienza segnala la sua posizione
+   con un solo blocco scorrevole invece dell'evidenziazione fissa su ogni riga.
+   Sostituisce la tinta statica soltanto quando lo script ha creato il blocco. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-rail { position: relative; }
+
+.exp-b-rail-indicator {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: top 320ms cubic-bezier(.2,.7,.3,1), height 320ms cubic-bezier(.2,.7,.3,1), opacity 200ms ease;
+}
+
+@media (max-width: 767px) {
+  .exp-b-rail-indicator { transition-duration: 280ms, 280ms, 160ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-b-rail-indicator { transition: none; }
+}
+
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]):has(.exp-b-rail-indicator) .exp-b-choice {
+  background: transparent;
+  transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
+}
+
+/* Il passaggio del mouse riempie la riga con una tinta più chiara di quella
+   della voce scelta, così i due segnali non si confondono, e la dissolvenza
+   lunga e curva la rende morbida. La voce selezionata resta riconoscibile dal
+   blocco scorrevole, che sta sotto la riga e non si muove. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]):has(.exp-b-rail-indicator) .exp-b-choice:hover {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+/* Con H attiva le due righe della voce riprendono la veste del testo nell'elenco
+   Esperienza di E, titolo a peso 500 senza compressione delle lettere e riga
+   azienda e luogo completa, che va a capo invece di troncare. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-choice-copy strong {
+  font-weight: 500;
+  letter-spacing: normal;
+}
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-choice-copy > span {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Le date del periodo si stringono un poco, prima e dopo il trattino, senza
+   diventare un'unica parola. Vale per l'elenco e per il pannello di dettaglio. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-period,
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-panel-period {
+  word-spacing: -3px;
+}
+
+/* Con H attiva la sezione Esperienza usa lo stesso riempimento superiore dei
+   Progetti, 28 px, cosí cliccando le voci del menu i due titoli stanno alla
+   stessa altezza, 44 px sotto la linea dell'header. */
+@media (min-width: 768px) {
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience {
+    padding-top: 28px;
+  }
+}
+
+/* A scorrimento la pausa fra Progetti ed Esperienza sale a 90 pixel, cioè
+   20 di coda dei Progetti, 42 di margine e 28 di testa di Esperienza. Il
+   margine sta fuori dal riquadro della sezione, quindi il clic sul menu continua
+   a portare il bordo a 80 px e il titolo resta a 44 dalla linea. */
+:is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience {
+  margin-top: 42px;
+}
+
+/* Con H attiva il filetto fra le due colonne corre intero fino in fondo come
+   nella versione base, ma comincia 24 px più giù, cioè all'altezza del bordo
+   superiore della prima voce del menu di Esperienza. Valore scritto fisso, non
+   cambia mai con le selezioni né con ridimensionamenti. Dove lo script non
+   gira resta il filetto pieno dal bordo in alto. */
+@media (min-width: 901px) {
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage {
+    position: relative;
+    border-left: 0;
+  }
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]):not(:has(.exp-b-rail-indicator)) .exp-b-stage {
+    border-left: 1px solid var(--rule);
+  }
+  :is(html[data-experience-mode="h"], html[data-experience-mode="g"]):not(:has(.exp-b-rail-indicator)) .exp-b-stage::before {
+    content: none;
+  }
+}
+
+.exp-a-layout {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.exp-a-column > h3,
+.exp-c-work > h3,
+.exp-c-education > h3,
+.exp-b-group > h3 {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.exp-a-stack,
+.exp-c-work-stack {
+  position: relative;
+  margin-top: 16px;
+}
+
+.exp-a-stack::before,
+.exp-c-work-stack::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 7px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.exp-accordion-item { position: relative; }
+
+.exp-accordion-summary {
+  width: 100%;
+  min-height: 82px;
+  padding: 12px 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: 16px 112px minmax(0, 1fr) 24px;
+  gap: 14px;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exp-accordion-summary:focus-visible,
+.exp-b-choice:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.exp-node {
+  position: relative;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  margin-left: 3px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background-color 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-accordion-summary[aria-expanded="true"] .exp-node {
+  background: var(--accent);
+  transform: scale(1.16);
+}
+
+.exp-period,
+.exp-b-period,
+.exp-b-panel-period {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.035em;
+}
+
+.exp-heading {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.exp-heading strong,
+.exp-b-choice-copy strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: -0.02em;
+}
+
+.exp-heading > span,
+.exp-b-choice-copy > span {
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.exp-accordion-summary:hover .exp-heading strong { color: var(--accent); }
+
+.exp-toggle {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+
+.exp-toggle span {
+  position: absolute;
+  top: 11px;
+  left: 5px;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-toggle span:last-child { transform: rotate(90deg); }
+.exp-accordion-summary[aria-expanded="true"] .exp-toggle span:last-child { transform: rotate(0); }
+
+.exp-accordion-detail {
+  padding: 0 38px 20px 142px;
+  animation: exp-detail-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.exp-accordion-detail p {
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 23px;
+  text-wrap: pretty;
+}
+
+.exp-a-column.is-compact .exp-accordion-summary {
+  min-height: 76px;
+  grid-template-columns: 16px minmax(0, 1fr) 24px;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+
+.exp-a-column.is-compact .exp-node { grid-column: 1; grid-row: 1 / span 2; }
+.exp-a-column.is-compact .exp-period { grid-column: 2; grid-row: 1; }
+.exp-a-column.is-compact .exp-heading { grid-column: 2; grid-row: 2; }
+.exp-a-column.is-compact .exp-toggle { grid-column: 3; grid-row: 1 / span 2; }
+.exp-a-column.is-compact .exp-heading strong { font-size: 15px; line-height: 20px; }
+.exp-a-column.is-compact .exp-heading > span { color: var(--muted); font-size: 13px; line-height: 18px; }
+.exp-a-column.is-compact .exp-accordion-detail { padding-left: 30px; padding-right: 30px; }
+.exp-a-column.is-compact .exp-accordion-detail p { font-size: 13px; line-height: 20px; }
+
+.exp-b-layout {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(560px, 1.06fr) minmax(0, 0.94fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+.exp-b-rail { display: grid; gap: 36px; }
+.exp-b-group { position: relative; }
+.exp-b-group::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 24px;
+  bottom: 0;
+  left: -1px;
+  width: 1px;
+  background: var(--rule);
+}
+.exp-b-group > h3 { margin: 0 0 8px 20px; }
+
+.exp-b-choice {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 16px 8px 20px;
+  border: 0;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.exp-b-choice::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translateY(-50%);
+  transition: background-color 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-b-choice:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+html[data-exp-b-active="exp-b-work-0"] [data-exp-b-choice="exp-b-work-0"],
+html[data-exp-b-active="exp-b-work-1"] [data-exp-b-choice="exp-b-work-1"],
+html[data-exp-b-active="exp-b-work-2"] [data-exp-b-choice="exp-b-work-2"],
+html[data-exp-b-active="exp-b-education-0"] [data-exp-b-choice="exp-b-education-0"],
+html[data-exp-b-active="exp-b-education-1"] [data-exp-b-choice="exp-b-education-1"],
+html[data-exp-b-active="exp-b-education-2"] [data-exp-b-choice="exp-b-education-2"] { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+html[data-exp-b-active="exp-b-work-0"] [data-exp-b-choice="exp-b-work-0"]::before,
+html[data-exp-b-active="exp-b-work-1"] [data-exp-b-choice="exp-b-work-1"]::before,
+html[data-exp-b-active="exp-b-work-2"] [data-exp-b-choice="exp-b-work-2"]::before,
+html[data-exp-b-active="exp-b-education-0"] [data-exp-b-choice="exp-b-education-0"]::before,
+html[data-exp-b-active="exp-b-education-1"] [data-exp-b-choice="exp-b-education-1"]::before,
+html[data-exp-b-active="exp-b-education-2"] [data-exp-b-choice="exp-b-education-2"]::before { background: var(--accent); transform: translateY(-50%) scale(1.16); }
+
+.exp-b-choice-copy { min-width: 0; display: grid; gap: 2px; }
+.exp-b-choice-copy strong { font-size: 16px; line-height: 21px; white-space: nowrap; }
+.exp-b-period { font-size: 12px; line-height: 18px; }
+.exp-b-period,
+.exp-b-panel-period { white-space: nowrap; }
+.exp-b-choice-copy > span {
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exp-b-stage {
+  min-height: 352px;
+  padding: 28px 0 28px 24px;
+  border-left: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+}
+
+.exp-b-panel { display: none; width: 100%; animation: exp-detail-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+html[data-exp-b-active="exp-b-work-0"] [data-exp-b-panel="exp-b-work-0"],
+html[data-exp-b-active="exp-b-work-1"] [data-exp-b-panel="exp-b-work-1"],
+html[data-exp-b-active="exp-b-work-2"] [data-exp-b-panel="exp-b-work-2"],
+html[data-exp-b-active="exp-b-education-0"] [data-exp-b-panel="exp-b-education-0"],
+html[data-exp-b-active="exp-b-education-1"] [data-exp-b-panel="exp-b-education-1"],
+html[data-exp-b-active="exp-b-education-2"] [data-exp-b-panel="exp-b-education-2"] { display: block; }
+.exp-b-label { color: var(--accent); font-family: var(--mono); font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; }
+.exp-b-panel-period { margin-top: 24px; }
+.exp-b-panel h3 { max-width: 20ch; margin-top: 10px; color: var(--ink); font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; text-wrap: balance; }
+/* Mercury usa la larghezza naturale della colonna: il ruolo completo resta
+   leggibile su una riga, senza ridurre la scala dei titoli del pannello. */
+.exp-b-panel[data-exp-b-panel="exp-b-work-1"] h3 { max-width: none; }
+.exp-b-panel[data-exp-b-panel^="exp-b-education-"] h3 {
+  max-width: none;
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.exp-b-org { margin-top: 6px; color: var(--accent); font-size: 15px; line-height: 22px; }
+.exp-b-description { max-width: 58ch; margin-top: 24px; color: var(--muted); font-size: 16px; line-height: 25px; text-wrap: pretty; }
+
+.exp-c-layout { margin-top: 24px; }
+.exp-c-work-stack { max-width: 900px; }
+.exp-c-work .exp-accordion-summary { grid-template-columns: 16px 128px minmax(0, 1fr) 24px; }
+.exp-c-work .exp-accordion-detail { padding-left: 158px; }
+
+.exp-c-education {
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.exp-c-education-track {
+  position: relative;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.exp-c-education-track::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  right: 5px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.exp-c-education-item { position: relative; padding-top: 22px; }
+.exp-c-node { position: absolute; z-index: 1; top: 0; left: 1px; width: 9px; height: 9px; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg); }
+.exp-c-education-item h4 { margin-top: 8px; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: -0.015em; }
+.exp-c-org { margin-top: 3px; color: var(--accent); font-size: 13px; line-height: 19px; }
+.exp-c-description { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+
+@keyframes exp-detail-in {
+  from { opacity: 0; clip-path: inset(0 0 18% 0); transform: translateY(-5px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+}
+
+@media (max-width: 1050px) and (min-width: 768px) {
+  .exp-a-layout { grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.9fr); gap: 32px; }
+  .exp-accordion-summary { grid-template-columns: 16px 92px minmax(0, 1fr) 24px; gap: 10px; }
+  .exp-accordion-detail { padding-left: 118px; }
+  .exp-b-layout { grid-template-columns: minmax(500px, 1.16fr) minmax(0, 0.84fr); gap: 32px; }
+  .exp-b-stage { padding-left: 32px; }
+}
+
+@media (max-width: 900px) and (min-width: 768px) {
+  .exp-b-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .exp-b-stage { min-height: 300px; padding: 32px 0 0; border-top: 1px solid var(--rule); border-left: 0; align-items: flex-start; }
+}
+
+@media (max-width: 767px) {
+  :is(html[data-experience-mode="a"], html[data-experience-mode="b"], html[data-experience-mode="c"], :is(html[data-experience-mode="h"], html[data-experience-mode="g"])) .l2-section#l2-experience {
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+
+  :is(html[data-experience-mode="b"], :is(html[data-experience-mode="h"], html[data-experience-mode="g"]), html[data-experience-mode="g"]) .l2-section#l2-experience {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .exp-a-layout { grid-template-columns: minmax(0, 1fr); gap: 42px; }
+  .exp-a-column.is-compact .exp-heading > span { color: var(--accent); }
+
+  .exp-accordion-summary,
+  .exp-a-column.is-compact .exp-accordion-summary,
+  .exp-c-work .exp-accordion-summary {
+    min-height: 88px;
+    grid-template-columns: 16px minmax(0, 1fr) 24px;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 2px;
+  }
+
+  .exp-accordion-summary .exp-node { grid-column: 1; grid-row: 1 / span 2; }
+  .exp-accordion-summary .exp-period { grid-column: 2; grid-row: 1; }
+  .exp-accordion-summary .exp-heading { grid-column: 2; grid-row: 2; }
+  .exp-accordion-summary .exp-toggle { grid-column: 3; grid-row: 1 / span 2; }
+  .exp-accordion-detail,
+  .exp-a-column.is-compact .exp-accordion-detail,
+  .exp-c-work .exp-accordion-detail { padding: 0 28px 20px 30px; }
+
+  .exp-b-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .exp-b-choice { grid-template-columns: 128px minmax(0, 1fr); gap: 20px; }
+  .exp-b-choice-copy strong { white-space: normal; }
+  .exp-b-choice-copy > span { white-space: normal; overflow: visible; text-overflow: clip; }
+  .exp-b-stage { min-height: 300px; padding: 32px 0 0; border-top: 1px solid var(--rule); border-left: 0; align-items: flex-start; }
+  .exp-b-panel h3 { font-size: 24px; line-height: 30px; }
+  .exp-b-panel[data-exp-b-panel^="exp-b-education-"] h3 { font-size: 24px; line-height: 30px; white-space: normal; text-wrap: balance; }
+
+  .exp-c-work-stack { max-width: none; }
+  .exp-c-education { margin-top: 38px; }
+  .exp-c-education-track { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .exp-c-education-track::before { top: 5px; bottom: 5px; left: 5px; right: auto; width: 1px; height: auto; }
+  .exp-c-education-item { padding: 0 0 0 30px; }
+  .exp-c-node { top: 1px; left: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-node,
+  .exp-toggle span,
+  .exp-b-choice,
+  .exp-b-choice::before { transition: none; }
+  .exp-accordion-detail,
+  .exp-b-panel { animation: none; }
+}
+
+/* ============ G, riprogettazione di Progetti selezionati ============ */
+.banco-g-layouts {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #34363d;
+}
+html[data-experience-mode="g"] .banco-g-layouts { display: flex; }
+.banco-g-label { padding: 0 5px 0 0; color: #b7b9c0; font-size: 0.68rem; }
+.banco-g-layouts button { min-width: 34px; padding: 0 8px; }
+
+/* 1, editoriale numerata */
+html[data-experience-mode="g"][data-g-layout="a"] .gp-a-list {
+  margin-top: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gp-a-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 22px 8px;
+  border-top: 1px solid var(--rule);
+  transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
+}
+.gp-a-row:hover { background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+.gp-a-row:hover h3 { color: var(--accent); }
+.gp-a-num { color: var(--muted); font-family: var(--mono); font-size: 11px; line-height: 16px; }
+.gp-a-main { min-width: 0; display: grid; gap: 6px; }
+.gp-a-cat { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 14px; letter-spacing: 0.07em; text-transform: uppercase; }
+.gp-a-row h3 { margin: 0; font-size: 19px; font-weight: 500; line-height: 25px; letter-spacing: -0.02em; transition: color 160ms ease; }
+.gp-a-tools { color: var(--muted); font-family: var(--mono); font-size: 11px; line-height: 16px; }
+.gp-a-meta { display: grid; gap: 4px; justify-items: end; }
+.gp-a-periodo, .gp-a-stato { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 14px; letter-spacing: 0.07em; text-transform: uppercase; }
+.gp-a-stato { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+.gp-a-stato .l2-icon { width: 14px; height: 14px; color: var(--accent); }
+
+/* 2, schede in griglia */
+html[data-experience-mode="g"][data-g-layout="b"] .gp-b-grid {
+  margin-top: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.gp-b-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  transition: border-color 160ms ease;
+}
+.gp-b-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); }
+.gp-b-cat { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 14px; letter-spacing: 0.07em; text-transform: uppercase; }
+.gp-b-head { display: flex; align-items: center; justify-content: space-between; }
+.gp-b-head .l2-icon { width: 14px; height: 14px; color: var(--accent); }
+.gp-b-card h3 { margin: 0; font-size: 18px; font-weight: 600; line-height: 24px; letter-spacing: -0.02em; }
+.gp-b-sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 20px; }
+.gp-b-foot {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* 3, indice compatto con rivelazione al passaggio */
+html[data-experience-mode="g"][data-g-layout="c"] .gp-c-list {
+  margin-top: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.gp-c-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 8px;
+  border-top: 1px solid var(--rule);
+  transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
+}
+.gp-c-row:hover { background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+.gp-c-num { color: var(--muted); font-family: var(--mono); font-size: 11px; line-height: 16px; }
+.gp-c-main { min-width: 0; }
+.gp-c-row h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 160ms ease;
+}
+.gp-c-row:hover h3 { color: var(--accent); }
+.gp-c-rivelazione {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 320ms cubic-bezier(.2,.7,.3,1), opacity 320ms ease;
+}
+.gp-c-row:hover .gp-c-rivelazione { max-height: 64px; opacity: 1; }
+.gp-c-meta { display: grid; gap: 2px; justify-items: end; color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 14px; letter-spacing: 0.07em; text-transform: uppercase; }
+
+/* 4, primo progetto in evidenza e resto a righe */
+html[data-experience-mode="g"][data-g-layout="d"] .gp-d {
+  margin-top: 0;
+  display: grid;
+  gap: 24px;
+}
+.gp-d-evidenza {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.gp-d-evidenza h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: 30px; letter-spacing: -0.025em; }
+.gp-d-sub { margin: 0; max-width: 62ch; color: var(--muted); font-size: 14px; line-height: 22px; }
+.gp-d-foot { margin-top: 4px; }
+.gp-d-resto { display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.gp-d-riga {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
+}
+.gp-d-riga:hover { background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }
+.gp-d-riga h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 22px; letter-spacing: -0.015em; }
+.gp-d-riga .gp-c-meta { display: flex; gap: 10px; align-items: center; }
+.gp-d-riga .l2-icon { width: 14px; height: 14px; color: var(--accent); }
+
+@media (max-width: 767px) {
+  .banco-g-label { display: none; }
+  .gp-a-row { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  .gp-a-meta { grid-column: 2; justify-items: start; }
+  .gp-b-grid { grid-template-columns: minmax(0, 1fr); }
+  .gp-c-row { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  .gp-c-meta { grid-column: 2; justify-items: start; }
+  .gp-c-row h3 { white-space: normal; }
+  .gp-d-riga { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .gp-d-riga .gp-c-meta { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-a-row, .gp-c-row, .gp-d-riga, .gp-c-rivelazione,
+  .gp-c-row h3, .gp-b-card { transition: none; }
+}
+/* 5, tutte chiuse, la riga si apre a scheda al passaggio.
+   BASE V5 CONGELATA il 27 agosto, la resa visiva di questo blocco non cambia.
+   Gli elementi extra delle varianti stanno nascosti a riposo, le prove vivono
+   su regole scritte dopo questo blocco, mai dentro. */
+html[data-experience-mode="g"][data-g-layout="e"] .gp-e-list {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* In G5 lo spazio fra il titolo Progetti selezionati e la sua linea eguaglia
+   quello di Esperienze e formazione, cioè 16 px, contro i 10 della V4. */
+html[data-experience-mode="g"][data-g-layout="e"] .l2-section#l2-projects .l2-section-heading {
+  padding-bottom: 16px;
+}
+.gp-e-riga {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) auto;
+  gap: 10px 18px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 6px;
+  transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
+}
+.gp-e-riga:hover, .gp-e-riga:focus-visible {
+  background: #fff;
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+.gp-e-riga h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 23px; letter-spacing: -0.02em; transition: color 160ms ease; }
+.gp-e-riga:hover h3, .gp-e-riga:focus-visible h3 { color: var(--accent); }
+.gp-e-meta {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 240ms ease;
+}
+.gp-e-meta .l2-icon { width: 14px; height: 14px; color: var(--accent); }
+.gp-e-riga:hover .gp-e-meta, .gp-e-riga:focus-visible .gp-e-meta { opacity: 0; }
+.gp-e-aperta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 380ms cubic-bezier(.2,.7,.3,1), opacity 300ms ease 80ms;
+}
+.gp-e-riga:hover .gp-e-aperta, .gp-e-riga:focus-visible .gp-e-aperta { grid-template-rows: 1fr; opacity: 1; }
+.gp-e-interno { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.gp-e-interno .v4-project-tags { margin: 0; }
+.gp-e-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.gp-e-foot .l2-icon { width: 12px; height: 12px; color: var(--accent); }
+
+@media (max-width: 767px) {
+  .gp-e-riga { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 10px; }
+  .gp-e-meta { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-e-riga, .gp-e-meta, .gp-e-aperta, .gp-e-riga h3 { transition: none; }
+}
+
+
+/* Posizionamenti della griglia nelle righe e chip sotto il titolo,
+   ripristinati dopo la pulizia del 27 agosto. */
+.gp-e-riga .gp-b-cat { grid-column: 1; grid-row: 1; align-self: center; }
+.gp-e-riga .gp-e-titolo { grid-column: 2; grid-row: 1; min-width: 0; }
+/* Data e stato stanno sulla riga degli strumenti. Provato il 28 agosto con
+   l'attributo data-meta-chip e approvato da Simone, da quel giorno è la base. */
+.gp-e-riga .gp-e-meta { grid-column: 3; grid-row: 2; align-self: center; }
+.gp-e-strumenti { display: block; grid-column: 2 / -1; grid-row: 2; }
+.gp-e-strumenti .v4-project-tags { margin: 0; }
+html[data-pagina="2"] .gp-e-strumenti .v4-tools-label { display: none; }
+
+/* ============ V5, design delle pagine progetto ============ */
+/* Colonna unica per tutte le varianti, la fascia laterale sparisce.
+   I contenuti restano tutti, comprese le fonti in fondo alla sezione. */
+html[data-pagina] .project-head[data-rail],
+html[data-pagina] .project-section[data-rail],
+html[data-pagina] .project-figures[data-rail] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+html[data-pagina] .project-head [data-side],
+html[data-pagina] .project-section [data-side],
+html[data-pagina] .project-figures [data-side] { display: contents; }
+
+html[data-pagina] .project-head > div:not([data-side]) { order: 1; }
+html[data-pagina] .project-head [data-note] { order: 2; margin: 20px 0 0; }
+html[data-pagina] .project-section > div:not([data-side]) { order: 1; }
+html[data-pagina] .project-section [data-note] { order: 2; margin: 16px 0 0; }
+html[data-pagina] .project-figures > div:not([data-side]) { order: 1; }
+
+/* Variante 2, le etichette spariscono perché i titoli le ripetono già,
+   e con loro la scheda di ruolo, stato e strumenti. */
+html[data-pagina="2"] .project-head .rail-label,
+html[data-pagina="2"] .project-section .rail-label,
+html[data-pagina="2"] .project-figures .rail-label,
+html[data-pagina="2"] .project-head [data-note] { display: none; }
+
+/* Variante 2, il testo arriva fino al margine destro della colonna. */
+html[data-pagina="2"] .project .measure { max-width: none; }
+html[data-pagina="2"] .project-figure figcaption { max-width: none; }
+
+/* Variante 2, il ritorno ai progetti nello stile Go back, chevron sottile
+   e testo scuro. Al passaggio cresce la linetta e il chevron diventa una
+   freccia intera. Il titolo della pagina sta nell'intestazione. */
+/* Variante 2, l'inizio pagina si accorcia da 32 a 20 px, scelta di Simone
+   del 28 agosto fra i margini proposti con la prova Stretto, e il fondo
+   pagina da 48 a 24 px con la prova Linea. */
+html[data-pagina="2"] .project { padding: 20px 0 6px; }
+html[data-pagina="2"] .crumb { margin: 12px 0 36px; }
+html[data-pagina="2"] .project-head h1 { margin-top: 0; }
+html[data-pagina="2"] .crumb a[href="#/"],
+html[data-pagina="2"] .crumb span { display: none; }
+/* Il pulsante di ritorno porta una freccia disegnata in SVG, tratto
+   arrotondato, che scatta un po indietro al passaggio. */
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: color 160ms ease, transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:hover,
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:focus-visible {
+  transform: translateX(-4px);
+}
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  /* Il disegno della freccia comincia qualche px dentro il suo riquadro:
+     lo recupero cosi la punta tocca il margine, come SR e il titolo. */
+  margin-left: -3px;
+}
+/* La asta della freccia parte nascosta e cresce dalla punta al passaggio,
+   mentre l'intero pulsante, freccia e scritta, scivola indietro insieme.
+   Scelta A di Simone fra le quattro animazioni provate il 28 agosto. */
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti .go-asta {
+  transform: scaleX(0);
+  transform-origin: 5px 12px;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:hover .go-asta,
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:focus-visible .go-asta {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti,
+  html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti svg,
+  html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti .go-asta,
+  html[data-pagina="2"] .project-nav a.prossimo,
+  html[data-pagina="2"] .project-nav a.prossimo .go-asta,
+  html[data-pagina="2"] .project-nav a.precedente,
+  html[data-pagina="2"] .project-nav a.precedente .go-asta {
+    transition: none;
+  }
+  html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti,
+  html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti svg,
+  html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti .go-asta,
+  html[data-pagina="2"] .project-nav a.prossimo,
+  html[data-pagina="2"] .project-nav a.prossimo .go-asta,
+  html[data-pagina="2"] .project-nav a.precedente,
+  html[data-pagina="2"] .project-nav a.precedente .go-asta {
+    transform: none;
+  }
+}
+
+/* I pulsanti ai progetti vicino, successivo e precedente, gemelli specchio:
+   a riposo la sola punta, al passaggio la freccia cresce e il pulsante
+   scivola nella propria direzione. */
+html[data-pagina="2"] .project-nav a.prossimo,
+html[data-pagina="2"] .project-nav a.precedente {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .project-nav a.prossimo svg,
+html[data-pagina="2"] .project-nav a.precedente svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+html[data-pagina="2"] .project-nav a.prossimo .go-asta {
+  transform: scaleX(0);
+  transform-origin: 19px 12px;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .project-nav a.precedente .go-asta {
+  transform: scaleX(0);
+  transform-origin: 5px 12px;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .project-nav a.prossimo:hover,
+html[data-pagina="2"] .project-nav a.prossimo:focus-visible {
+  transform: translateX(4px);
+}
+html[data-pagina="2"] .project-nav a.precedente:hover,
+html[data-pagina="2"] .project-nav a.precedente:focus-visible {
+  transform: translateX(-4px);
+}
+html[data-pagina="2"] .project-nav a.prossimo:hover .go-asta,
+html[data-pagina="2"] .project-nav a.prossimo:focus-visible .go-asta,
+html[data-pagina="2"] .project-nav a.precedente:hover .go-asta,
+html[data-pagina="2"] .project-nav a.precedente:focus-visible .go-asta {
+  transform: scaleX(1);
+}
+html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+/* Variante 2, le due tesi portano il relatore come sottotitolo sopra il
+   titolo, nel corpo mono delle fonti, e la nota esce da quelle fonti. */
+html[data-pagina="2"] :is(.project-last-update, .project-relatrice) {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-pagina="2"] .project-last-update + .project-relatrice { margin-top: -12px; }
+
+/* Variante 2, le date di fondo scheda usano i due punti, scelta di Simone. */
+html[data-pagina="2"] .project-dates { display: none; }
+
+/* Variante 2, i materiali si leggono come link, sottolineatura solo sul
+   testo, freccia su tutte le righe e animazione al passaggio. */
+.material-freccia { display: none; }
+html[data-pagina="2"] .material-row a {
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+html[data-pagina="2"] .material-testo {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+html[data-pagina="2"] .material-freccia {
+  display: inline;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .material-row a:hover { color: var(--accent); }
+html[data-pagina="2"] .material-row a:hover .material-freccia {
+  transform: translate(3px, -3px);
+}
+html[data-pagina="2"] .material-list { border-top: 0; }
+
+
+
+
+/* Variante 2, l'immagine alla sua dimensione naturale: larga quanto serve
+   il suo rapporto all'altezza condivisa, centrata nella colonna. */
+html[data-pagina="2"] .project-figure { margin: 0; }
+html[data-pagina="2"] .figure-stage { max-width: none; margin: 0; position: relative; }
+html[data-pagina="2"] .figure-zoom {
+  position: relative;
+  display: block;
+  width: 70%;
+  max-width: 819px;
+  margin-left: auto;
+  margin-right: auto;
+  aspect-ratio: 1170 / 585;
+  overflow: hidden;
+}
+html[data-pagina="2"] .project-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  background: #fff;
+}
+html[data-pagina="2"] .figure-tabs {
+  margin-top: 12px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Variante 2, la didascalia è larga quanto la cornice dell'immagine,
+   stesso 70 per cento e stesso tetto di 819 px, centrata come la foto,
+   giustificata con la sillabazione accesa e con quattro righe di posto:
+   le didascalie più corte lasciano il bianco in fondo invece di far
+   saltare il resto della pagina al cambio di figura. Scelto da Simone
+   il 28 agosto con la prova Dida. */
+html[data-pagina="2"] .project-figure figcaption {
+  width: 70%;
+  max-width: 819px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: justify;
+  -webkit-hyphens: auto; hyphens: auto;
+  min-height: 6.4em;
+}
+
+@media (max-width: 900px) {
+  html[data-pagina="2"] .project-figure img { width: 100%; height: auto; }
+}
+/* Variante 2, la tendina Ordina per data allineata al titolo della sezione. */
+html[data-pagina="2"] .l2-section-heading.g-heading-con-ordine {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.g-ordine { display: inline-flex; align-items: baseline; gap: 10px; }
+.g-ordine-etichetta {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.g-ordine-menu {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 7px 9px;
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+.g-ordine-menu:hover, .g-ordine-menu:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
+  outline: none;
+}
+/* Variante 2, aprendo la scheda i chip del titolo collassano e restano
+   soltanto quelli sotto la descrizione. */
+html[data-pagina="2"] .gp-e-strumenti {
+  max-height: 48px;
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height 380ms cubic-bezier(.2,.7,.3,1), opacity 240ms ease;
+}
+html[data-pagina="2"] .gp-e-riga:hover .gp-e-strumenti,
+html[data-pagina="2"] .gp-e-riga:focus-within .gp-e-strumenti {
+  max-height: 0;
+  opacity: 0;
+  margin: 0;
+}
+
+/* Variante 2, l'invito alla scheda completa, centrato sopra una linea. */
+html[data-pagina="2"] .gp-e-vai {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+html[data-pagina="2"] .gp-e-vai .l2-icon { width: 12px; height: 12px; }
+/* Variante 2, le linguette sotto la foto centrate sul suo stesso asse. */
+html[data-pagina="2"] .figure-tabs {
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+}
+
+/* Le frecce seguono il bordo della figura effettiva, lasciando 16 px di aria:
+   restano staccate con misura costante anche se il grafico si restringe. */
+html[data-pagina="2"] .figure-arrow[data-figstep="-1"] { left: calc(50% - var(--fig-w, 840px) / 2 - 60px); }
+html[data-pagina="2"] .figure-arrow[data-figstep="1"] { left: auto; right: calc(50% - var(--fig-w, 840px) / 2 - 60px); }
+html[data-pagina="2"] .figure-arrow {
+  background: var(--bg);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 42%, var(--bg));
+  box-shadow: none;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease,
+              transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .figure-arrow svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .figure-arrow .go-asta {
+  transform: scaleX(0);
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-pagina="2"] .figure-arrow[data-figstep="-1"] .go-asta { transform-origin: 9px 12px; }
+html[data-pagina="2"] .figure-arrow[data-figstep="1"] .go-asta { transform-origin: 15px 12px; }
+html[data-pagina="2"] .figure-arrow[data-figstep="-1"]:is(:hover, :focus-visible) {
+  background-color: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+html[data-pagina="2"] .figure-arrow[data-figstep="1"]:is(:hover, :focus-visible) {
+  background-color: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+html[data-pagina="2"] .figure-arrow:is(:hover, :focus-visible) .go-asta {
+  transform: scaleX(1);
+}
+/* La punta nasce esattamente al centro. Quando l'asta completa la freccia,
+   l'intero segno si sposta quanto basta per restare centrato nel cerchio,
+   che invece non si muove mai. */
+html[data-pagina="2"] .figure-arrow[data-figstep="-1"]:is(:hover, :focus-visible) svg {
+  transform: translateX(-3.33px);
+}
+html[data-pagina="2"] .figure-arrow[data-figstep="1"]:is(:hover, :focus-visible) svg {
+  transform: translateX(3.33px);
+}
+html[data-pagina="2"] .figure-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-pagina="2"] .figure-arrow,
+  html[data-pagina="2"] .figure-arrow svg,
+  html[data-pagina="2"] .figure-arrow .go-asta {
+    transition: none;
+  }
+}
+
+/* Variante 2, anche a visione intera tutte le immagini nella stessa
+   cornice 1170 : 585, bianco ai lati dove il rapporto richiede. */
+html[data-pagina="2"] .lente-quadro img {
+  width: min(92vw, 1170px, calc((100vh - 182px) * 2));
+  height: auto;
+  aspect-ratio: 1170 / 585;
+  object-fit: contain;
+}
+
+/* Nella lente le frecce prendono la larghezza realmente misurata del grafico:
+   il bordo del cerchio resta a 16 px dall'immagine, come nella vista normale. */
+html[data-variante="v4"][data-pagina="2"] .lente-prec {
+  left: calc(50% - var(--lente-w, 1170px) / 2 - 62px);
+}
+html[data-variante="v4"][data-pagina="2"] .lente-succ {
+  right: calc(50% - var(--lente-w, 1170px) / 2 - 62px);
+}
+/* La lente usa la stessa freccia della pagina: la punta resta centrata, poi
+   l'asta cresce verso l'esterno senza spostare il cerchio. */
+html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ) {
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ) svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ) .go-asta {
+  transform: scaleX(0);
+  transition: transform 240ms cubic-bezier(.2,.7,.3,1);
+}
+html[data-variante="v4"][data-pagina="2"] .lente-prec .go-asta { transform-origin: 9px 12px; }
+html[data-variante="v4"][data-pagina="2"] .lente-succ .go-asta { transform-origin: 15px 12px; }
+html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ):is(:hover, :focus-visible) {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+  transform: none;
+}
+html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ):is(:hover, :focus-visible) .go-asta {
+  transform: scaleX(1);
+}
+html[data-variante="v4"][data-pagina="2"] .lente-prec:is(:hover, :focus-visible) svg {
+  transform: translateX(-3.33px);
+}
+html[data-variante="v4"][data-pagina="2"] .lente-succ:is(:hover, :focus-visible) svg {
+  transform: translateX(3.33px);
+}
+/* Ogni progetto riserva in lente lo spazio della sua didascalia più lunga.
+   Le immagini restano dunque ferme quando si passa da un grafico all'altro. */
+html[data-variante="v4"][data-pagina="2"] .lente-nota[data-aperta] .lente-nota-corpo > div {
+  min-height: var(--lente-caption-h, 0px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ),
+  html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ) svg,
+  html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ) .go-asta {
+    transition: none;
+  }
+}
+
+/* Titolo della scheda e sottotitolo a 20 px, scelta di Simone del 28 agosto
+   dopo le prove a 50, 40, 35 e 30. Il margine superiore predefinito del
+   paragrafo esce, cosi la misura e pulita e non sommata. */
+html[data-pagina="2"] .project-head h1 { margin-bottom: 20px; }
+html[data-pagina="2"] .project-head h1 + .measure { margin-top: 0; }
+
+/* Una linea sola dopo i materiali, scelta di Simone del 28 agosto con la
+   prova Linea e completata con la prova Colonne. La sezione si chiude con
+   una linea a tutta larghezza, le righe della lista non hanno separatori
+   fra loro, la prima fonte sta sulla linea della scritta Materiali, i link
+   stanno al corpo del testo, la riga successiva sta vicina. */
+html[data-pagina="2"] .project-section:has(.material-list) {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0;
+}
+/* La linea di chiusura dell ultima sezione della scheda, materiali o testo
+   che sia, corre fino ai bordi della finestra: la sezione si allarga a
+   tutto schermo con la formula del mezzo viewport e il contenuto torna al
+   suo posto con un padding uguale e opposto. */
+html[data-pagina="2"] .project > section:last-of-type {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: calc(50vw - 50%);
+  padding-right: calc(50vw - 50%);
+}
+/* La sezione a tutto schermo spunta di pochi px sotto la barra di
+   scorrimento: il corpo non lascia partire lo scorrimento orizzontale. */
+body { overflow-x: clip; }
+html[data-pagina="2"] .material-list .material-row { border-bottom: 0; }
+html[data-pagina="2"] .material-list .material-row:first-child { padding-top: 0; }
+html[data-pagina="2"] .material-list .material-row:first-child a { min-height: 0; }
+/* Lo spazio fra l ultimo documento e la linea di chiusura eguaglia quello
+   fra la linea di apertura e il primo documento, 32 px. */
+html[data-pagina="2"] .material-list .material-row:last-child { padding-bottom: 32px; }
+html[data-pagina="2"] .material-list .material-row a { font-size: 1rem; }
+/* Le due scritte di fondo stanno al centro dello spazio fra la linea di
+   chiusura e la fine della pagina: 6 px sopra e 6 px sotto la riga. */
+html[data-pagina="2"] .project-nav { padding-top: 6px; }
+/* Titoli di sezione a sinistra e testo a destra, scelta di Simone del 28
+   agosto con la prova Colonne. Colonna titolo a 220 px, 40 px di aria,
+   titolo e testo allineati in cima, paragrafi giustificati. Sotto 768 px
+   torna colonna singola, come il telefono vuole. */
+html[data-pagina="2"] .project-section[data-rail] > div:not([data-side]) {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 0 40px;
+  align-items: start;
+}
+html[data-pagina="2"] .project-section[data-rail] h2 { margin-top: 0; }
+html[data-pagina="2"] .project-section[data-rail] h2 + .measure,
+html[data-pagina="2"] .project-section[data-rail] h2 + .material-list { margin-top: 0; }
+html[data-pagina="2"] .project-section[data-rail] .measure {
+  text-align: justify;
+  -webkit-hyphens: auto; hyphens: auto;
+}
+@media (max-width: 767px) {
+  html[data-pagina="2"] .project-section[data-rail] > div:not([data-side]) { display: block; }
+  html[data-pagina="2"] .project-section[data-rail] h2 { margin-top: 0; margin-bottom: 10px; }
+}
+
+
+/* L arrivo dalle schede alla pagina progetti: la sezione compare con
+   un onda morbida invece che di colpo. Scelta di Simone del 28 agosto. */
+.arrivo-onda {
+  animation: arrivo-onda 560ms cubic-bezier(.2,.7,.3,1) backwards;
+}
+@keyframes arrivo-onda {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrivo-onda { animation: none; }
+}
+
+/* V5 mobile: bersagli comodi, grafici leggibili e controlli espliciti al tocco.
+   Il perimetro resta sotto 768 px, quindi composizione e misure desktop non
+   cambiano. */
+@media (max-width: 767px) {
+  html[data-variante="v4"][data-pagina="2"] .l2-mark {
+    min-width: 44px;
+  }
+  html[data-variante="v4"][data-pagina="2"] .l2-menu-button {
+    width: 44px;
+    height: 44px;
+  }
+  html[data-variante="v4"][data-pagina="2"] .l2-mobile-lang button,
+  html[data-variante="v4"][data-pagina="2"] .l2-primary,
+  html[data-variante="v4"][data-pagina="2"] .l2-secondary,
+  html[data-variante="v4"][data-pagina="2"] .l2-text-action,
+  html[data-variante="v4"][data-pagina="2"] .g-ordine-menu {
+    min-height: 44px;
+  }
+
+  html[data-variante="v4"][data-pagina="2"] .figure-zoom {
+    width: 100%;
+    max-width: none;
+  }
+  html[data-variante="v4"][data-pagina="2"] .project-figure figcaption {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    text-align: left;
+  }
+  html[data-variante="v4"][data-pagina="2"] .project-section[data-rail] .measure {
+    text-align: left;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs {
+    width: 100%;
+    max-width: none;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 2px 6px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tab {
+    min-height: 44px;
+    padding: 4px 12px;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+  /* Indice della galleria: i controlli restano bersagli da 44 px, ma il segno
+     visivo è una goccia sola che segue in tempo reale il progresso dello swipe. */
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    min-height: 44px;
+    margin: 10px auto 0;
+    padding: 0;
+    gap: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 18px;
+    left: var(--figure-dot-start);
+    width: var(--figure-liquid-width, 8px);
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    pointer-events: none;
+    transform: translate3d(var(--figure-liquid-offset, 0px), 0, 0);
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab,
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab[aria-selected="true"] {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: var(--figure-dot-left);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--muted) 55%, var(--bg));
+  }
+  html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots .figure-tab:focus-visible {
+    z-index: 3;
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  html[data-variante="v4"][data-pagina="2"] .lente-quadro {
+    position: relative;
+    overflow: hidden;
+  }
+  html[data-variante="v4"][data-pagina="2"] .lente-image { position: relative; z-index: 1; }
+  html[data-variante="v4"][data-pagina="2"] .lente-image-scorrevole {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    margin: auto;
+    pointer-events: none;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots::before {
+      transition: none;
+    }
+  }
+  html[data-variante="v4"][data-pagina="2"] .material-list .material-row a {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+
+  /* Sul touch non esiste hover: il comando diventa un'etichetta compatta e
+     permanente, senza velare o sfocare il grafico. */
+  html[data-variante="v4"][data-pagina="2"] .figure-full-overlay {
+    inset: auto 8px 8px auto;
+    padding: 8px 10px;
+    border-radius: 5px;
+    background: rgba(8, 11, 17, 0.76);
+    font-size: 14px;
+    line-height: 20px;
+    opacity: 1;
+  }
+  html[data-variante="v4"][data-pagina="2"] .lente-prec,
+  html[data-variante="v4"][data-pagina="2"] .lente-succ {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Livello di riserva, sempre invisibile: la lente cambia immagine istantaneamente. */
+html[data-variante="v4"][data-pagina="2"] .lente-quadro {
+  position: relative;
+  overflow: hidden;
+}
+html[data-variante="v4"][data-pagina="2"] .lente-image {
+  position: relative;
+  z-index: 1;
+  transition: none;
+}
+html[data-variante="v4"][data-pagina="2"] .lente-image-scorrevole {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  opacity: 0;
+  transition: none;
+}
