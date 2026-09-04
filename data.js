@@ -333,14 +333,14 @@ const SITE_DATA_IT = {
     { period: "Feb – Mag 2025", org: "Mercury Partners Ltd - Londra, UK (Remoto)", role: "Junior Financial Analyst Intern", locator: "2.4",
       detail: "Seguivo le dinamiche che collegano investimenti in infrastrutture AI, data center, semiconduttori e spesa IT a società quotate, settori tecnologici ed ETF.",
       desktopBullets: [
-        "Analisi di società quotate, settori tecnologici ed ETF legati a infrastrutture AI, data center, semiconduttori e spesa IT.",
-        "Raccolta e confronto in Excel di dati finanziari, dati di mercato e KPI provenienti da Bloomberg, Morningstar, Yahoo Finance e JustETF.",
-        "Preparazione di report e presentazioni sul capex dei produttori di chip, sulla domanda di equipment per semiconduttori e sulle politiche industriali."
+        "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
+        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
+        "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
       bullets: [
-        "Analisi di società quotate, settori tecnologici ed ETF legati a infrastrutture AI, data center, semiconduttori e spesa IT.",
-        "Raccolta e confronto in Excel di dati finanziari, dati di mercato e KPI provenienti da Bloomberg, Morningstar, Yahoo Finance e JustETF.",
-        "Preparazione di report e presentazioni sul capex dei produttori di chip, sulla domanda di equipment per semiconduttori e sulle politiche industriali."
+        "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
+        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
+        "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
       note: "Da remoto" },
     { period: "Set 2021 – Lug 2024", org: "Università degli Studi di Torino", role: "Laurea triennale in Economia", locator: "2.5",
@@ -673,14 +673,14 @@ const SITE_DATA_EN = {
     { period: "Feb – May 2025", org: "Mercury Partners Ltd - London, UK (Remote)", role: "Junior Financial Analyst Intern", locator: "2.4",
       detail: "Tracked how investment in AI infrastructure, data centres, semiconductors and IT spending affected listed companies, technology sectors and ETFs.",
       desktopBullets: [
-        "Researched listed companies, technology sectors and ETFs linked to AI infrastructure, data centres, semiconductors and IT spending.",
-        "Collected and compared financial data, market data and KPIs in Excel using Bloomberg, Morningstar, Yahoo Finance and JustETF.",
-        "Prepared reports and presentations on chipmakers’ capital expenditure, demand for semiconductor equipment and industrial policy."
+        "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
+        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
+        "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
       ],
       bullets: [
-        "Researched listed companies, technology sectors and ETFs linked to AI infrastructure, data centres, semiconductors and IT spending.",
-        "Collected and compared financial data, market data and KPIs in Excel using Bloomberg, Morningstar, Yahoo Finance and JustETF.",
-        "Prepared reports and presentations on chipmakers’ capital expenditure, demand for semiconductor equipment and industrial policy."
+        "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
+        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
+        "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
       ],
       note: "Remote" },
     { period: "Sep 2021 – Jul 2024", org: "University of Turin (IT)", role: "BSc in Economics", locator: "2.5",
