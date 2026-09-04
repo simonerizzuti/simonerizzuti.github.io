@@ -26,9 +26,9 @@ const SITE_DATA_IT = {
   person: { name: "Simone Rizzuti", city: "TORINO", grad: "DISP. OTT 2026" },
 
   intro: {
-    p1: "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari di Venezia",
+    p1: "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari di Venezia",
     p2: "Ho un forte interesse per la finanza e i mercati, soprattutto per l'analisi finanziaria e la valutazione d'impresa. Nei miei progetti analizzo dati e costruisco modelli quantitativi, integrando in alcuni casi modelli di intelligenza artificiale.",
-    meta: "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari, dopo un semestre di scambio al Geneva Graduate Institute. Il mio percorso di studi si concentra sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale.",
+    meta: "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari, dopo un semestre di scambio al Geneva Graduate Institute. Il mio percorso di studi si concentra sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale.",
     sources: "Shiller (Yale), SEC EDGAR, COVIP, INPS, ISTAT.",
     contactNote: "Rispondo entro 24 ore nei giorni feriali.",
     notFound: "non corrisponde ad alcuna pagina di questo sito."
@@ -113,7 +113,7 @@ const SITE_DATA_IT = {
       notes: [
         "D.Lgs. 5 dicembre 2005, n. 252, disciplina delle forme pensionistiche complementari.",
         "COVIP, relazione annuale, rendimenti netti dei comparti.",
-        "Relatrice Prof.ssa Agar Brugiavini, Università Ca' Foscari."
+        "Relatrice Prof.ssa Agar Brugiavini, Università Ca' Foscari."
       ]
     },
 
@@ -291,7 +291,7 @@ const SITE_DATA_IT = {
   ],
 
   experience: [
-    { period: "Set 2024 - Presente", org: "Università Ca' Foscari di Venezia", role: "Laurea magistrale in Economia e Finanza", locator: "2.1",
+    { period: "Set 2024 - Presente", org: "Università Ca' Foscari di Venezia", role: "Laurea magistrale in Economia e Finanza", locator: "2.1",
       detail: "Il percorso ha integrato finanza, metodi quantitativi e regolamentazione attraverso corsi e lavori applicati.",
       mobileBullets: [
         "Analisi dei mercati finanziari e finanza aziendale, con teoria di portafoglio, CAPM, valutazione della performance, Dividend Discount Model, WACC e struttura del capitale.",
@@ -329,12 +329,12 @@ const SITE_DATA_IT = {
       detail: "Seguivo le dinamiche che collegano investimenti in infrastrutture AI, data center, semiconduttori e spesa IT a società quotate, settori tecnologici ed ETF.",
       mobileBullets: [
         "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
-        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
+        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
         "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
       bullets: [
         "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
-        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
+        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
         "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
       note: "Da remoto" },
@@ -375,9 +375,9 @@ const SITE_DATA_EN = {
   person: { name: "Simone Rizzuti", city: "TURIN", grad: "AVAIL. OCT 2026" },
 
   intro: {
-    p1: "Master's candidate in Economics and Finance at Ca' Foscari University of Venice",
+    p1: "Master's candidate in Economics and Finance at Ca' Foscari University of Venice",
     p2: "Finance and markets are my main areas of interest, particularly financial analysis and company valuation. My projects involve analysing data and building quantitative models, with AI models incorporated in some cases.",
-    meta: "Master’s degree candidate in Economics and Finance at Ca’ Foscari University of Venice, with a semester abroad at the Geneva Graduate Institute. My studies focus on corporate analysis, financial markets and financial regulation, with a particular interest in combining quantitative models with AI.",
+    meta: "Master’s degree candidate in Economics and Finance at Ca’ Foscari University of Venice, with a semester abroad at the Geneva Graduate Institute. My studies focus on corporate analysis, financial markets and financial regulation, with a particular interest in combining quantitative models with AI.",
     sources: "Shiller (Yale), SEC EDGAR, COVIP, INPS, ISTAT.",
     contactNote: "I reply within 24 hours on working days.",
     notFound: "does not correspond to any page on this site."
@@ -455,7 +455,7 @@ const SITE_DATA_EN = {
       notes: [
         "Legislative Decree 252 of 5 December 2005, on supplementary pension schemes.",
         "COVIP annual report, net returns by investment line.",
-        "Supervisor Prof. Agar Brugiavini, Ca' Foscari University of Venice."
+        "Supervisor Prof. Agar Brugiavini, Ca' Foscari University of Venice."
       ]
     },
 
@@ -626,7 +626,7 @@ const SITE_DATA_EN = {
   ],
 
   experience: [
-    { period: "Sep 2024 to present", org: "Ca' Foscari University of Venice (IT)", role: "MSc in Economics and Finance", locator: "2.1",
+    { period: "Sep 2024 to present", org: "Ca' Foscari University of Venice (IT)", role: "MSc in Economics and Finance", locator: "2.1",
       detail: "The programme combines finance, quantitative methods and regulation through coursework and applied work.",
       mobileBullets: [
         "Financial markets and corporate finance, including portfolio theory, CAPM, performance evaluation, equity valuation using the Dividend Discount Model, WACC and capital structure.",
@@ -664,12 +664,12 @@ const SITE_DATA_EN = {
       detail: "Tracked how investment in AI infrastructure, data centres, semiconductors and IT spending affected listed companies, technology sectors and ETFs.",
       mobileBullets: [
         "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
-        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
+        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
         "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
       ],
       bullets: [
         "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
-        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
+        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
         "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
       ],
       note: "Remote" },
