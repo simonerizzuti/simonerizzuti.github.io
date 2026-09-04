@@ -301,7 +301,7 @@ const SITE_DATA_IT = {
       highlights: [
         ["Mercati e finanza aziendale", "CAPM, teoria di portafoglio, analisi della performance, WACC e struttura del capitale."],
         ["Metodi quantitativi", "regressioni lineari e logistiche, modelli dinamici e multifattoriali, analisi delle serie storiche e del rapporto rischio-rendimento, applicati con Excel, Python e R."],
-        ["Rischio e regolamentazione", "gestione del rischio, normativa bancaria e utilizzo del Bloomberg Lab."]
+        ["Rischio e regolamentazione", "gestione del rischio, normativa bancaria e utilizzo del Bloomberg Lab."]
       ],
       thesis: "La tesi analizza, per un lavoratore dipendente privato italiano, la scelta tra un fondo pensione aperto e l'investimento autonomo in un ETF azionario globale, considerando fiscalità, TFR, contributo datoriale e fase di rendita.",
       note: "Relatrice Prof.ssa Brugiavini, laurea prevista ottobre 2026" },
@@ -334,12 +334,12 @@ const SITE_DATA_IT = {
       detail: "Seguivo le dinamiche che collegano investimenti in infrastrutture AI, data center, semiconduttori e spesa IT a società quotate, settori tecnologici ed ETF.",
       desktopBullets: [
         "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
-        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
+        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
         "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
       bullets: [
         "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
-        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
+        "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
         "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
       note: "Da remoto" },
@@ -641,7 +641,7 @@ const SITE_DATA_EN = {
       highlights: [
         ["Markets and corporate finance", "CAPM, portfolio theory, performance analysis, WACC and capital structure."],
         ["Quantitative methods", "linear and logistic regression, dynamic and multifactor models, time series analysis and the relationship between risk and return, using Excel, Python and R."],
-        ["Risk and regulation", "risk management, banking regulation and work in the Bloomberg Lab."]
+        ["Risk and regulation", "risk management, banking regulation and work in the Bloomberg Lab."]
       ],
       thesis: "The thesis examines the choice facing employees in Italy's private sector between joining an open pension fund and investing independently in a global equity ETF, accounting for taxation, statutory severance pay, employer contributions and income during retirement.",
       note: "Supervisor Prof. Brugiavini, graduating October 2026" },
@@ -674,12 +674,12 @@ const SITE_DATA_EN = {
       detail: "Tracked how investment in AI infrastructure, data centres, semiconductors and IT spending affected listed companies, technology sectors and ETFs.",
       desktopBullets: [
         "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
-        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
+        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
         "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
       ],
       bullets: [
         "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
-        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
+        "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
         "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
       ],
       note: "Remote" },
