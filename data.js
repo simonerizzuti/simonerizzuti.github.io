@@ -655,17 +655,17 @@ const SITE_DATA_EN = {
     { period: "Jul – Oct 2025", org: "BNL BNP Paribas - Turin (IT)", role: "Retail Banker", locator: "2.3",
       detail: "Managed counter operations independently at BNL's Turin headquarters, serving an average of 20 to 30 clients each day.",
       desktopBullets: [
-        "Ran the counter independently at BNL’s main Turin branch, serving around 20 clients a day.",
+        "Independently managed counter operations at BNL’s main Turin branch, serving around 20 clients a day.",
         "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
         "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
       mobileBullets: [
-        "Ran the counter independently at BNL’s main Turin branch, serving around 20 clients a day.",
+        "Independently managed counter operations at BNL’s main Turin branch, serving around 20 clients a day.",
         "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
         "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
       bullets: [
-        "Ran the counter independently at BNL’s main Turin branch, serving around 20 clients a day.",
+        "Independently managed counter operations at BNL’s main Turin branch, serving around 20 clients a day.",
         "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
         "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
