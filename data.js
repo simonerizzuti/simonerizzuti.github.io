@@ -315,19 +315,19 @@ const SITE_DATA_IT = {
     { period: "Lug – Ott 2025", org: "BNL BNP Paribas - Torino", role: "Gestore Retail", locator: "2.3",
       detail: "Gestivo autonomamente lo sportello presso la sede centrale BNL di Torino, con una media di 20 clienti assistiti al giorno.",
       mobileBullets: [
-        "Gestione autonoma dello sportello presso la principale filiale BNL di Torino, assistendo una media di 20 clienti al giorno.",
-        "Esecuzione di pagamenti, cambio valuta e operazioni sui conti, oltre alla gestione degli accessi alle cassette di sicurezza.",
-        "Individuazione delle esigenze della clientela e indirizzamento ai consulenti competenti per finanziamenti, mutui, assicurazioni e investimenti."
+        "Gestione autonoma dello sportello nella filiale principale di Torino, con una media di 20 clienti al giorno.",
+        "Operazioni di cassa, bonifici nazionali e internazionali, cambio valuta, carte e conti correnti, con quadratura giornaliera della cassa e gestione degli accessi alle cassette di sicurezza.",
+        "Analisi delle esigenze dei clienti e segnalazione ai consulenti abilitati per mutui, prestiti, assicurazioni e investimenti."
       ],
       desktopBullets: [
-        "Gestione autonoma dello sportello presso la principale filiale BNL di Torino, assistendo una media di 20 clienti al giorno.",
-        "Esecuzione di pagamenti, cambio valuta e operazioni sui conti, oltre alla gestione degli accessi alle cassette di sicurezza.",
-        "Individuazione delle esigenze della clientela e indirizzamento ai consulenti competenti per finanziamenti, mutui, assicurazioni e investimenti."
+        "Gestione autonoma dello sportello nella filiale principale di Torino, con una media di 20 clienti al giorno.",
+        "Operazioni di cassa, bonifici nazionali e internazionali, cambio valuta, carte e conti correnti, con quadratura giornaliera della cassa e gestione degli accessi alle cassette di sicurezza.",
+        "Analisi delle esigenze dei clienti e segnalazione ai consulenti abilitati per mutui, prestiti, assicurazioni e investimenti."
       ],
       bullets: [
-        "Gestione autonoma dello sportello presso la principale filiale BNL di Torino, assistendo una media di 20 clienti al giorno.",
-        "Esecuzione di pagamenti, cambio valuta e operazioni sui conti, oltre alla gestione degli accessi alle cassette di sicurezza.",
-        "Individuazione delle esigenze della clientela e indirizzamento ai consulenti competenti per finanziamenti, mutui, assicurazioni e investimenti."
+        "Gestione autonoma dello sportello nella filiale principale di Torino, con una media di 20 clienti al giorno.",
+        "Operazioni di cassa, bonifici nazionali e internazionali, cambio valuta, carte e conti correnti, con quadratura giornaliera della cassa e gestione degli accessi alle cassette di sicurezza.",
+        "Analisi delle esigenze dei clienti e segnalazione ai consulenti abilitati per mutui, prestiti, assicurazioni e investimenti."
       ],
       note: "Esposizione a portfolio management" },
     { period: "Feb – Mag 2025", org: "Mercury Partners Ltd - Londra, UK (Remoto)", role: "Junior Financial Analyst Intern", locator: "2.4",
@@ -655,19 +655,19 @@ const SITE_DATA_EN = {
     { period: "Jul – Oct 2025", org: "BNL BNP Paribas - Turin (IT)", role: "Retail Banker", locator: "2.3",
       detail: "Managed counter operations independently at BNL's Turin headquarters, serving an average of 20 to 30 clients each day.",
       desktopBullets: [
-        "Assisted an average of 20 customers per day at BNL’s main branch in Turin, handling day to day banking services at the counter.",
-        "Processed payments, currency exchange and account servicing requests, while managing customer access to safe deposit boxes.",
-        "Identified customer needs and referred them to the appropriate adviser for loans, mortgages, insurance and investment products."
+        "Ran the counter independently at BNL’s main Turin branch, serving around 20 clients a day.",
+        "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
+        "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
       mobileBullets: [
-        "Assisted an average of 20 customers per day at BNL’s main branch in Turin, handling day to day banking services at the counter.",
-        "Processed payments, currency exchange and account servicing requests, while managing customer access to safe deposit boxes.",
-        "Identified customer needs and referred them to the appropriate adviser for loans, mortgages, insurance and investment products."
+        "Ran the counter independently at BNL’s main Turin branch, serving around 20 clients a day.",
+        "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
+        "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
       bullets: [
-        "Assisted an average of 20 customers per day at BNL’s main branch in Turin, handling day to day banking services at the counter.",
-        "Processed payments, currency exchange and account servicing requests, while managing customer access to safe deposit boxes.",
-        "Identified customer needs and referred them to the appropriate adviser for loans, mortgages, insurance and investment products."
+        "Ran the counter independently at BNL’s main Turin branch, serving around 20 clients a day.",
+        "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
+        "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
       note: "Exposure to portfolio management" },
     { period: "Feb – May 2025", org: "Mercury Partners Ltd - London, UK (Remote)", role: "Junior Financial Analyst Intern", locator: "2.4",
