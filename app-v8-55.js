@@ -724,18 +724,18 @@
     var latestProject = data.projects[0];
     var latestTitle = latestProject ? (latestProject.shortTitle || latestProject.title.split(":")[0]) : "";
     var heroLead = italian
-      ? "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari di Venezia, dopo un semestre di studi al Geneva Graduate Institute."
+      ? "Laureato magistrale in Economia e Finanza presso l'Università Ca' Foscari di Venezia, dopo un semestre di studi al Geneva Graduate Institute."
       : firstSentence(data.intro.meta);
     var heroLeadHtml = v3
       ? (italian
-        ? esc("Laureando magistrale in Economia e Finanza all'Università Ca' Foscari di Venezia")
-        : esc("MSc candidate in Economics and Finance") + "<br>" +
-          esc("Ca' Foscari University of Venice"))
+        ? esc("Laureato magistrale in Economia e Finanza all'Università Ca' Foscari di Venezia") + '<br>' + esc("Commerciale Retail, Banca Sella, Torino")
+        : esc("MSc in Economics and Finance") + "<br>" +
+          esc("Ca' Foscari University of Venice") + "<br>" + esc("Retail Banker, Banca Sella, Turin"))
       : esc(heroLead);
     var heroDetail = italian
       ? (v3
-        ? "Il mio percorso di studi si concentra sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale."
-        : "Il mio percorso di studi si concentra sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale.")
+        ? "Il mio percorso di studi si è concentrato sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale."
+        : "Il mio percorso di studi si è concentrato sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale.")
       : String(data.intro.meta || "").slice(heroLead.length).trim();
     var currentCopy = italian
       ? "Tesi magistrale sulla scelta tra fondo pensione ed ETF per il lavoratore italiano."
@@ -746,8 +746,8 @@
       window.matchMedia("(width < 1024px)").matches;
     var experiencePrototype = ["a", "b", "c", "h", "g"].indexOf(experienceMode) !== -1;
     var jobs = ((experiencePrototype || mobileExperiencePrototype)
-      ? [data.experience[2], data.experience[3], data.experience[5]]
-      : [data.experience[2], data.experience[3]]).filter(Boolean);
+      ? [data.experience[6], data.experience[2], data.experience[3], data.experience[5]]
+      : [data.experience[6], data.experience[2], data.experience[3]]).filter(Boolean);
     var education = ((experiencePrototype || mobileExperiencePrototype)
       ? [data.experience[0], data.experience[1], data.experience[4]]
       : [data.experience[0], data.experience[4]]).filter(Boolean);
@@ -834,7 +834,7 @@
              pulsanti cresce meno degli altri, con un minimo di 32 px. */
           '<div class="h-spacer h-spacer-alto" aria-hidden="true"></div>' +
           '<div class="l2-hero-identity">' +
-            '<p class="l2-kicker">' + esc(italian ? "Laurea prevista ottobre 2026" : "Graduating October 2026") + '</p>' +
+            '<p class="l2-kicker">' + esc(italian ? "Laureato a ottobre 2026" : "Graduated October 2026") + '</p>' +
             '<h1>' + esc(data.person.name) + '</h1>' +
           '</div>' +
           '<div class="h-spacer h-spacer-medio" aria-hidden="true"></div>' +

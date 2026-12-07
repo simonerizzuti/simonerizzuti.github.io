@@ -26,9 +26,9 @@ const SITE_DATA_IT = {
   person: { name: "Simone Rizzuti", city: "TORINO", grad: "DISP. OTT 2026" },
 
   intro: {
-    p1: "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari di Venezia",
+    p1: "Laureato magistrale in Economia e Finanza presso l'Università Ca' Foscari di Venezia",
     p2: "Ho un forte interesse per la finanza e i mercati, soprattutto per l'analisi finanziaria e la valutazione d'impresa. Nei miei progetti analizzo dati e costruisco modelli quantitativi, integrando in alcuni casi modelli di intelligenza artificiale.",
-    meta: "Laureando magistrale in Economia e Finanza presso l'Università Ca' Foscari, dopo un semestre di scambio al Geneva Graduate Institute. Il mio percorso di studi si concentra sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale.",
+    meta: "Laureato magistrale in Economia e Finanza presso l'Università Ca' Foscari, dopo un semestre di scambio al Geneva Graduate Institute. Il mio percorso di studi si è concentrato sull'analisi aziendale, sullo studio dei mercati e sulla regolamentazione finanziaria, con particolare interesse all'integrazione di modelli quantitativi e di intelligenza artificiale.",
     sources: "Shiller (Yale), SEC EDGAR, COVIP, INPS, ISTAT.",
     contactNote: "Rispondo entro 24 ore nei giorni feriali.",
     notFound: "non corrisponde ad alcuna pagina di questo sito."
@@ -97,7 +97,7 @@ const SITE_DATA_IT = {
       slug: "previdenza-vs-etf", locator: "1.2",
       title: "Analisi comparata tra fondi pensione ed ETF nella pianificazione pensionistica",
       subtitle: "La tesi mette a confronto fondo pensione ed ETF in una prospettiva di lungo periodo, dall'inizio dell'attività lavorativa al pensionamento, analizzando come fiscalità, contratto di lavoro e longevità possano incidere sulla scelta oltre al semplice rendimento.",
-      category: "Previdenza", period: "febbraio 2026", role: "Tesi magistrale, in corso", status: "In lavorazione", featured: false,
+      category: "Previdenza", period: "febbraio 2026", role: "Tesi magistrale", status: "Concluso", featured: false,
       stack: ["Excel", "COVIP", "MSCI", "INPS", "ISTAT"],
       tools: ["foglio"],
       context: "Il fondo pensione offre vantaggi fiscali, può beneficiare del contributo del datore di lavoro e permette di trasformare il capitale accumulato in una rendita vitalizia, ma impone maggiori vincoli sull’accesso alle somme versate. L’ETF lascia invece il patrimonio più facilmente disponibile e trasferibile agli eredi, senza offrire gli stessi benefici fiscali né una protezione dal rischio di esaurire il capitale durante la pensione. Per questo, il confronto non può basarsi soltanto sui rendimenti, ma deve considerare anche il reddito, le condizioni contrattuali, il TFR e la durata del periodo di pensionamento.",
@@ -291,7 +291,7 @@ const SITE_DATA_IT = {
   ],
 
   experience: [
-    { period: "Set 2024 - Presente", org: "Università Ca' Foscari di Venezia", role: "Laurea magistrale in Economia e Finanza", locator: "2.1",
+    { period: "Set 2024 – Ott 2026", org: "Università Ca' Foscari di Venezia", role: "Laurea magistrale in Economia e Finanza", locator: "2.1",
       detail: "Il percorso ha integrato finanza, metodi quantitativi e regolamentazione attraverso corsi e lavori applicati.",
       mobileBullets: [
         "Analisi dei mercati finanziari e finanza aziendale, con teoria di portafoglio, CAPM, valutazione della performance, Dividend Discount Model, WACC e struttura del capitale.",
@@ -304,7 +304,7 @@ const SITE_DATA_IT = {
         ["Rischio e regolamentazione", "gestione del rischio, normativa bancaria e utilizzo del Bloomberg Lab."]
       ],
       thesis: "La tesi analizza, per un lavoratore dipendente privato italiano, la scelta tra un fondo pensione aperto e l'investimento autonomo in un ETF azionario globale, considerando fiscalità, TFR, contributo datoriale e fase di rendita.",
-      note: "Relatrice Prof.ssa Brugiavini, laurea prevista ottobre 2026" },
+      note: "Relatrice Prof.ssa Brugiavini" },
     { period: "Feb – Mag 2026", org: "Geneva Graduate Institute - Ginevra (CH)", role: "Mobilità internazionale Overseas", locator: "2.2",
       detail: "Advanced Statistics II, econometria applicata in R, e Predicting Crises. Da qui nascono il paper sugli aiuti alimentari e il progetto di forecasting su Bitcoin.",
       mobileBullets: [
@@ -358,7 +358,8 @@ const SITE_DATA_IT = {
         "Registrazione di iscrizioni, accessi e prenotazioni delle lezioni attraverso il software gestionale del centro.",
         "Gestione di incassi e pagamenti e assistenza alla clientela in presenza, per telefono e via email."
       ],
-      note: "Prima esperienza di lavoro all'estero" }
+      note: "Prima esperienza di lavoro all'estero" },
+    { period: "Ott 2026 - Presente", org: "Banca Sella - Torino", role: "Commerciale Retail", locator: "2.7" }
   ],
 
   contact: [
@@ -375,9 +376,9 @@ const SITE_DATA_EN = {
   person: { name: "Simone Rizzuti", city: "TURIN", grad: "AVAIL. OCT 2026" },
 
   intro: {
-    p1: "Master's candidate in Economics and Finance at Ca' Foscari University of Venice",
+    p1: "Master's graduate in Economics and Finance from Ca' Foscari University of Venice",
     p2: "Finance and markets are my main areas of interest, particularly financial analysis and company valuation. My projects involve analysing data and building quantitative models, with AI models incorporated in some cases.",
-    meta: "Master’s degree candidate in Economics and Finance at Ca’ Foscari University of Venice, with a semester abroad at the Geneva Graduate Institute. My studies focus on corporate analysis, financial markets and financial regulation, with a particular interest in combining quantitative models with AI.",
+    meta: "Master’s graduate in Economics and Finance from Ca’ Foscari University of Venice, with a semester abroad at the Geneva Graduate Institute. My studies focused on corporate analysis, financial markets and financial regulation, with a particular interest in combining quantitative models with AI.",
     sources: "Shiller (Yale), SEC EDGAR, COVIP, INPS, ISTAT.",
     contactNote: "I reply within 24 hours on working days.",
     notFound: "does not correspond to any page on this site."
@@ -439,7 +440,7 @@ const SITE_DATA_EN = {
       slug: "previdenza-vs-etf", locator: "1.2",
       title: "Comparing pension plans and ETF investing for retirement planning",
       subtitle: "This thesis compares pension funds and ETFs over a long term horizon, from the beginning of working life to retirement. It examines how taxation, employment conditions, and life expectancy can influence the choice beyond investment returns alone.",
-      category: "Pensions", period: "February 2026", role: "Master's thesis, in progress", status: "In progress", featured: false,
+      category: "Pensions", period: "February 2026", role: "Master's thesis", status: "Completed", featured: false,
       stack: ["Excel", "COVIP", "MSCI", "INPS", "ISTAT"],
       tools: ["foglio"],
       context: "Pension funds and ETFs provide two different ways to build wealth for retirement, each with its own advantages and trade offs. A pension fund offers tax benefits, may include an employer contribution and can provide a lifetime income, although access to the accumulated capital is more restricted. An ETF offers greater flexibility and allows the remaining wealth to be passed on to heirs, but it does not provide the same tax advantages or protect against the risk of exhausting the portfolio during retirement. A meaningful comparison therefore needs to consider not only investment returns, but also income, employment conditions, severance pay and the length of retirement.",
@@ -626,7 +627,7 @@ const SITE_DATA_EN = {
   ],
 
   experience: [
-    { period: "Sep 2024 to present", org: "Ca' Foscari University of Venice (IT)", role: "MSc in Economics and Finance", locator: "2.1",
+    { period: "Sep 2024 – Oct 2026", org: "Ca' Foscari University of Venice (IT)", role: "MSc in Economics and Finance", locator: "2.1",
       detail: "The programme combines finance, quantitative methods and regulation through coursework and applied work.",
       mobileBullets: [
         "Financial markets and corporate finance, including portfolio theory, CAPM, performance evaluation, equity valuation using the Dividend Discount Model, WACC and capital structure.",
@@ -639,7 +640,7 @@ const SITE_DATA_EN = {
         ["Risk and regulation", "risk management, banking regulation and work in the Bloomberg Lab."]
       ],
       thesis: "The thesis examines the choice facing employees in Italy's private sector between joining an open pension fund and investing independently in a global equity ETF, accounting for taxation, statutory severance pay, employer contributions and income during retirement.",
-      note: "Supervisor Prof. Brugiavini, graduating October 2026" },
+      note: "Supervisor Prof. Brugiavini" },
     { period: "Feb – May 2026", org: "Geneva Graduate Institute - Geneva (CH)", role: "Overseas Exchange Programme", locator: "2.2",
       detail: "Advanced Statistics II, applied econometrics in R, and Predicting Crises. Both the food aid paper and the Bitcoin forecasting project came out of this semester.",
       mobileBullets: [
@@ -693,7 +694,8 @@ const SITE_DATA_EN = {
         "Managed memberships, customer access and class bookings through the centre’s management system.",
         "Handled payments and responded to customer enquiries in person, by phone and by email."
       ],
-      note: "First work experience abroad" }
+      note: "First work experience abroad" },
+    { period: "Oct 2026 to present", org: "Banca Sella - Turin (IT)", role: "Retail Banker", locator: "2.7" }
   ],
 
   contact: [
