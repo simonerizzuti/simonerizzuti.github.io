@@ -1,6 +1,5 @@
 @import url("14-v8-55-base.css");
 
-/* V3: base V2 con Hero essenziale e progetti disposti come elenco editoriale. */
 :is(html[data-variante="v3"], html[data-variante="v4"]) { scroll-behavior: smooth; scroll-padding-top: 68px; }
 :is(html[data-variante="v3"], html[data-variante="v4"]) body {
   --bg: oklch(0.985 0.002 90); --ink: oklch(0.24 0.01 260); --muted: oklch(0.5 0.01 260);
@@ -150,7 +149,6 @@
   .v3-project-row > a:hover .v3-project-open .l2-icon { transform: none; }
 }
 
-/* V4: tre composizioni della stessa lista, costruite con il sistema visivo della V3. */
 html[data-variante="v4"] .l2-section#l2-projects {
   min-height: calc(100svh - 64px);
   padding-top: 28px;
@@ -254,13 +252,11 @@ html[data-variante="v4"] .l2-section#l2-projects .l2-section-heading h2 {
 .v4-meta-d { display: none; }
 .v4-project-row > a:hover h3 { color: var(--accent); }
 
-/* A — titolo e strumenti guidano; categoria, data e stato hanno colonne indipendenti. */
 html[data-v4-layout="a"] .v4-project-row > a {
   grid-template-columns: minmax(0, 1fr) 118px 136px 96px;
   grid-template-areas: "title title title title" "tags category period state";
 }
 
-/* B — la stessa informazione si legge dall'alto in basso, con una fascia metadati finale. */
 html[data-v4-layout="b"] .v4-project-row > a {
   min-height: 100px;
   grid-template-columns: minmax(0, 1fr) 170px 112px;
@@ -268,7 +264,6 @@ html[data-v4-layout="b"] .v4-project-row > a {
   row-gap: 5px;
 }
 
-/* C — card orizzontali coerenti con la V3, con stato e data a destra. */
 html[data-v4-layout="c"] .v4-project-list {
   display: grid;
   gap: 8px;
@@ -337,7 +332,6 @@ html[data-v4-layout="c"] .v4-project-period {
 }
 html[data-v4-layout="c"] .v4-project-category { align-self: end; }
 
-/* D — gerarchia della C, altezza e separatori lineari della B, senza card esterne. */
 html:is([data-v4-layout="d"], [data-v4-layout="e"]) .v4-project-list {
   flex: 1;
   display: grid;
@@ -521,7 +515,6 @@ html:is([data-v4-layout="d"], [data-v4-layout="e"]) .v4-project-state::before {
   html:is([data-v4-layout="d"], [data-v4-layout="e"]) .v4-project-row > a { height: auto; }
 }
 
-/* E — struttura invariata rispetto alla D; i tag copiano integralmente la V2. */
 html[data-v4-layout="e"] .v4-project-row > a {
   grid-template-areas: "category category category" "title title title" "tags period state";
 }
@@ -567,8 +560,6 @@ html[data-v4-layout="e"] .v4-project-tags > span:not(.v4-tools-label) {
   }
 }
 
-/* E definitiva — a riposo mostra l'elenco completo; al passaggio del mouse
-   una sola riga si apre per rivelare la descrizione del progetto. */
 html[data-v4-layout="e"] .v4-project-list {
   border-bottom: 0;
 }
@@ -583,9 +574,6 @@ html[data-v4-layout="e"] .v4-project-row:last-child {
     --v4e-ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Dopo la misurazione iniziale la lista passa al flusso naturale. L'altezza
-     della riga è l'unica grandezza animata: strumenti, fondo e filetto la
-     seguono quindi come un solo oggetto, senza trasformazioni indipendenti. */
   html[data-v4-layout="e"] .v4-project-list.is-v4e-motion-ready {
     flex: none;
     display: block;

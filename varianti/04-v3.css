@@ -1,4 +1,3 @@
-/* V3: base V2 con Hero essenziale e progetti disposti come elenco editoriale. */
 @import url("02-ledgerly.css");
 
 :is(html[data-variante="v3"], html[data-variante="v4"]) { scroll-behavior: smooth; scroll-padding-top: 80px; }

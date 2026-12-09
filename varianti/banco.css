@@ -1,5 +1,3 @@
-/* Selettore del banco locale. V5 e V6 condividono il contratto tecnico V4:
-   il selettore cambia il foglio visibile, non la composizione della prova. */
 .banco-varianti button[hidden] { display: none; }
 .banco-varianti {
   position: fixed;
@@ -33,7 +31,6 @@
 .banco-varianti button[aria-pressed="true"] { background: #fff; color: #17181c; }
 .banco-varianti button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* Full Image, approvato e integrato nella base V5. */
 .figure-full-overlay { display: none; }
 html[data-pagina="2"] .figure-full-overlay {
   position: absolute;
@@ -54,9 +51,6 @@ html[data-pagina="2"] .figure-full-overlay {
   transition: opacity 220ms cubic-bezier(.16, 1, .3, 1);
 }
 
-/* La 4324 usa lo stesso indice puntiforme anche fuori dalla prova stretta:
-   le aree cliccabili restano invisibili, mentre il solo segno visivo è la
-   goccia che si fonde temporaneamente con il pallino successivo. */
 @media (min-width: 768px) {
   html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots {
     position: relative;
@@ -134,7 +128,6 @@ html[data-variante="v4"] .banco-v4-layouts { display: flex; }
 .banco-layout-label { padding: 0 5px 0 0; color: #b7b9c0; font-size: 0.68rem; }
 .banco-v4-layouts button { min-width: 34px; padding: 0 8px; }
 
-/* LAB: lavoro in primo piano e formazione compatta, entrambi espandibili. */
 html[data-experience-mode="lab"] .l2-section#l2-experience {
   height: auto;
   overflow: visible;
@@ -347,7 +340,6 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   }
 }
 
-/* Tre direzioni per Esperienza. E resta invariata. */
 :is(html[data-experience-mode="a"], html[data-experience-mode="b"], html[data-experience-mode="c"], :is(html[data-experience-mode="h"], html[data-experience-mode="g"])) .l2-section#l2-experience {
   height: auto;
   overflow: visible;
@@ -366,8 +358,6 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   line-height: 34px;
 }
 
-/* In H e G i titoli di sezione misurano 28 px sul desktop, Contatti compreso.
-   Su telefono valgono le misure esistenti. */
 @media (min-width: 768px) {
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-projects .l2-section-heading h2,
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience .l2-section-heading h2,
@@ -379,26 +369,14 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   }
 }
 
-/* Il passaggio del mouse su una riga progetto riempie al 5 per cento, una
-   punta sopra il 3 per cento della versione base della V4. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .v4-project-row > a:hover {
   background: color-mix(in srgb, var(--accent) 5%, var(--bg));
 }
 
-/* Con H attiva il passaggio del mouse sul menu mantiene la riga spessa della
-   V1, da 2 px, e torna anche lo scurimento del testo con la sua animazione.
-   La voce della pagina aperta conserva la sua riga ferma. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-nav-links a::after { height: 2px; }
 
-/* Con H attiva il cambio di esperienza nel pannello di dettaglio avviene con
-   una transizione del browser, che incrocia vecchio e nuovo e regola anche
-   l'altezza diversa dei testi. Dove l'API manca lo scambio resta immediato,
-   come nelle altre modalità. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage { view-transition-name: exp-h-stage; }
 
-/* La transizione deve riguardare soltanto il pannello di dettaglio. Senza
-   queste due regole il browser incrocia anche l'intera pagina dentro il gruppo
-   principale, e header, menu e filetti sembrano ricaricarsi a ogni cambio. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"])::view-transition-old(root),
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"])::view-transition-new(root) {
   animation: none;
@@ -409,9 +387,6 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage { view-transition-name: none; }
 }
 
-/* Con H attiva la voce scelta nel menu di Esperienza segnala la sua posizione
-   con un solo blocco scorrevole invece dell'evidenziazione fissa su ogni riga.
-   Sostituisce la tinta statica soltanto quando lo script ha creato il blocco. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-rail { position: relative; }
 
 .exp-b-rail-indicator {
@@ -439,17 +414,10 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   transition: background-color 420ms cubic-bezier(.2,.7,.3,1);
 }
 
-/* Il passaggio del mouse riempie la riga con una tinta più chiara di quella
-   della voce scelta, così i due segnali non si confondono, e la dissolvenza
-   lunga e curva la rende morbida. La voce selezionata resta riconoscibile dal
-   blocco scorrevole, che sta sotto la riga e non si muove. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]):has(.exp-b-rail-indicator) .exp-b-choice:hover {
   background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
-/* Con H attiva le due righe della voce riprendono la veste del testo nell'elenco
-   Esperienza di E, titolo a peso 500 senza compressione delle lettere e riga
-   azienda e luogo completa, che va a capo invece di troncare. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-choice-copy strong {
   font-weight: 500;
   letter-spacing: normal;
@@ -460,35 +428,21 @@ html[data-experience-mode="lab"] .l2-section#l2-experience {
   text-overflow: clip;
 }
 
-/* Le date del periodo si stringono un poco, prima e dopo il trattino, senza
-   diventare un'unica parola. Vale per l'elenco e per il pannello di dettaglio. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-period,
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-panel-period {
   word-spacing: -3px;
 }
 
-/* Con H attiva la sezione Esperienza usa lo stesso riempimento superiore dei
-   Progetti, 28 px, cosí cliccando le voci del menu i due titoli stanno alla
-   stessa altezza, 44 px sotto la linea dell'header. */
 @media (min-width: 768px) {
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience {
     padding-top: 28px;
   }
 }
 
-/* A scorrimento la pausa fra Progetti ed Esperienza sale a 90 pixel, cioè
-   20 di coda dei Progetti, 42 di margine e 28 di testa di Esperienza. Il
-   margine sta fuori dal riquadro della sezione, quindi il clic sul menu continua
-   a portare il bordo a 80 px e il titolo resta a 44 dalla linea. */
 :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .l2-section#l2-experience {
   margin-top: 42px;
 }
 
-/* Con H attiva il filetto fra le due colonne corre intero fino in fondo come
-   nella versione base, ma comincia 24 px più giù, cioè all'altezza del bordo
-   superiore della prima voce del menu di Esperienza. Valore scritto fisso, non
-   cambia mai con le selezioni né con ridimensionamenti. Dove lo script non
-   gira resta il filetto pieno dal bordo in alto. */
 @media (min-width: 901px) {
   :is(html[data-experience-mode="h"], html[data-experience-mode="g"]) .exp-b-stage {
     position: relative;
@@ -774,8 +728,7 @@ html[data-exp-b-active="exp-b-education-2"] [data-exp-b-panel="exp-b-education-2
 .exp-b-label { color: var(--accent); font-family: var(--mono); font-size: 11px; line-height: 16px; letter-spacing: 0.16em; text-transform: uppercase; }
 .exp-b-panel-period { margin-top: 24px; }
 .exp-b-panel h3 { max-width: 20ch; margin-top: 10px; color: var(--ink); font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; text-wrap: balance; }
-/* Mercury usa la larghezza naturale della colonna: il ruolo completo resta
-   leggibile su una riga, senza ridurre la scala dei titoli del pannello. */
+
 .exp-b-panel[data-exp-b-panel="exp-b-work-1"] h3 { max-width: none; }
 .exp-b-panel[data-exp-b-panel^="exp-b-education-"] h3 {
   max-width: none;
@@ -898,7 +851,6 @@ html[data-exp-b-active="exp-b-education-2"] [data-exp-b-panel="exp-b-education-2
   .exp-b-panel { animation: none; }
 }
 
-/* ============ G, riprogettazione di Progetti selezionati ============ */
 .banco-g-layouts {
   display: none;
   align-items: center;
@@ -911,7 +863,6 @@ html[data-experience-mode="g"] .banco-g-layouts { display: flex; }
 .banco-g-label { padding: 0 5px 0 0; color: #b7b9c0; font-size: 0.68rem; }
 .banco-g-layouts button { min-width: 34px; padding: 0 8px; }
 
-/* 1, editoriale numerata */
 html[data-experience-mode="g"][data-g-layout="a"] .gp-a-list {
   margin-top: 0;
   border-bottom: 1px solid var(--rule);
@@ -937,7 +888,6 @@ html[data-experience-mode="g"][data-g-layout="a"] .gp-a-list {
 .gp-a-stato { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
 .gp-a-stato .l2-icon { width: 14px; height: 14px; color: var(--accent); }
 
-/* 2, schede in griglia */
 html[data-experience-mode="g"][data-g-layout="b"] .gp-b-grid {
   margin-top: 0;
   display: grid;
@@ -973,7 +923,6 @@ html[data-experience-mode="g"][data-g-layout="b"] .gp-b-grid {
   text-transform: uppercase;
 }
 
-/* 3, indice compatto con rivelazione al passaggio */
 html[data-experience-mode="g"][data-g-layout="c"] .gp-c-list {
   margin-top: 0;
   border-bottom: 1px solid var(--rule);
@@ -1011,7 +960,6 @@ html[data-experience-mode="g"][data-g-layout="c"] .gp-c-list {
 .gp-c-row:hover .gp-c-rivelazione { max-height: 64px; opacity: 1; }
 .gp-c-meta { display: grid; gap: 2px; justify-items: end; color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 14px; letter-spacing: 0.07em; text-transform: uppercase; }
 
-/* 4, primo progetto in evidenza e resto a righe */
 html[data-experience-mode="g"][data-g-layout="d"] .gp-d {
   margin-top: 0;
   display: grid;
@@ -1060,17 +1008,13 @@ html[data-experience-mode="g"][data-g-layout="d"] .gp-d {
   .gp-a-row, .gp-c-row, .gp-d-riga, .gp-c-rivelazione,
   .gp-c-row h3, .gp-b-card { transition: none; }
 }
-/* 5, tutte chiuse, la riga si apre a scheda al passaggio.
-   BASE V5 CONGELATA il 27 agosto, la resa visiva di questo blocco non cambia.
-   Gli elementi extra delle varianti stanno nascosti a riposo, le prove vivono
-   su regole scritte dopo questo blocco, mai dentro. */
+
 html[data-experience-mode="g"][data-g-layout="e"] .gp-e-list {
   margin-top: 0;
   display: flex;
   flex-direction: column;
 }
-/* In G5 lo spazio fra il titolo Progetti selezionati e la sua linea eguaglia
-   quello di Esperienze e formazione, cioè 16 px, contro i 10 della V4. */
+
 html[data-experience-mode="g"][data-g-layout="e"] .l2-section#l2-projects .l2-section-heading {
   padding-bottom: 16px;
 }
@@ -1139,21 +1083,14 @@ html[data-experience-mode="g"][data-g-layout="e"] .l2-section#l2-projects .l2-se
   .gp-e-riga, .gp-e-meta, .gp-e-aperta, .gp-e-riga h3 { transition: none; }
 }
 
-
-/* Posizionamenti della griglia nelle righe e chip sotto il titolo,
-   ripristinati dopo la pulizia del 27 agosto. */
 .gp-e-riga .gp-b-cat { grid-column: 1; grid-row: 1; align-self: center; }
 .gp-e-riga .gp-e-titolo { grid-column: 2; grid-row: 1; min-width: 0; }
-/* Data e stato stanno sulla riga degli strumenti. Provato il 28 agosto con
-   l'attributo data-meta-chip e approvato da Simone, da quel giorno è la base. */
+
 .gp-e-riga .gp-e-meta { grid-column: 3; grid-row: 2; align-self: center; }
 .gp-e-strumenti { display: block; grid-column: 2 / -1; grid-row: 2; }
 .gp-e-strumenti .v4-project-tags { margin: 0; }
 html[data-pagina="2"] .gp-e-strumenti .v4-tools-label { display: none; }
 
-/* ============ V5, design delle pagine progetto ============ */
-/* Colonna unica per tutte le varianti, la fascia laterale sparisce.
-   I contenuti restano tutti, comprese le fonti in fondo alla sezione. */
 html[data-pagina] .project-head[data-rail],
 html[data-pagina] .project-section[data-rail],
 html[data-pagina] .project-figures[data-rail] {
@@ -1171,30 +1108,20 @@ html[data-pagina] .project-section > div:not([data-side]) { order: 1; }
 html[data-pagina] .project-section [data-note] { order: 2; margin: 16px 0 0; }
 html[data-pagina] .project-figures > div:not([data-side]) { order: 1; }
 
-/* Variante 2, le etichette spariscono perché i titoli le ripetono già,
-   e con loro la scheda di ruolo, stato e strumenti. */
 html[data-pagina="2"] .project-head .rail-label,
 html[data-pagina="2"] .project-section .rail-label,
 html[data-pagina="2"] .project-figures .rail-label,
 html[data-pagina="2"] .project-head [data-note] { display: none; }
 
-/* Variante 2, il testo arriva fino al margine destro della colonna. */
 html[data-pagina="2"] .project .measure { max-width: none; }
 html[data-pagina="2"] .project-figure figcaption { max-width: none; }
 
-/* Variante 2, il ritorno ai progetti nello stile Go back, chevron sottile
-   e testo scuro. Al passaggio cresce la linetta e il chevron diventa una
-   freccia intera. Il titolo della pagina sta nell'intestazione. */
-/* Variante 2, l'inizio pagina si accorcia da 32 a 20 px, scelta di Simone
-   del 28 agosto fra i margini proposti con la prova Stretto, e il fondo
-   pagina da 48 a 24 px con la prova Linea. */
 html[data-pagina="2"] .project { padding: 20px 0 6px; }
 html[data-pagina="2"] .crumb { margin: 12px 0 36px; }
 html[data-pagina="2"] .project-head h1 { margin-top: 0; }
 html[data-pagina="2"] .crumb a[href="#/"],
 html[data-pagina="2"] .crumb span { display: none; }
-/* Il pulsante di ritorno porta una freccia disegnata in SVG, tratto
-   arrotondato, che scatta un po indietro al passaggio. */
+
 html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti {
   display: inline-flex;
   align-items: center;
@@ -1220,13 +1147,10 @@ html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti svg {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  /* Il disegno della freccia comincia qualche px dentro il suo riquadro:
-     lo recupero cosi la punta tocca il margine, come SR e il titolo. */
+
   margin-left: -3px;
 }
-/* La asta della freccia parte nascosta e cresce dalla punta al passaggio,
-   mentre l'intero pulsante, freccia e scritta, scivola indietro insieme.
-   Scelta A di Simone fra le quattro animazioni provate il 28 agosto. */
+
 html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti .go-asta {
   transform: scaleX(0);
   transform-origin: 5px 12px;
@@ -1257,9 +1181,6 @@ html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:focus-visible .go-
   }
 }
 
-/* I pulsanti ai progetti vicino, successivo e precedente, gemelli specchio:
-   a riposo la sola punta, al passaggio la freccia cresce e il pulsante
-   scivola nella propria direzione. */
 html[data-pagina="2"] .project-nav a.prossimo,
 html[data-pagina="2"] .project-nav a.precedente {
   display: inline-flex;
@@ -1309,8 +1230,7 @@ html[data-pagina="2"] :is(.crumb, .project-nav) a.go-progetti:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-/* Variante 2, le due tesi portano il relatore come sottotitolo sopra il
-   titolo, nel corpo mono delle fonti, e la nota esce da quelle fonti. */
+
 html[data-pagina="2"] :is(.project-last-update, .project-relatrice) {
   margin: 0 0 18px;
   color: var(--muted);
@@ -1322,11 +1242,8 @@ html[data-pagina="2"] :is(.project-last-update, .project-relatrice) {
 }
 html[data-pagina="2"] .project-last-update + .project-relatrice { margin-top: -12px; }
 
-/* Variante 2, le date di fondo scheda usano i due punti, scelta di Simone. */
 html[data-pagina="2"] .project-dates { display: none; }
 
-/* Variante 2, i materiali si leggono come link, sottolineatura solo sul
-   testo, freccia su tutte le righe e animazione al passaggio. */
 .material-freccia { display: none; }
 html[data-pagina="2"] .material-row a {
   text-decoration: none;
@@ -1347,11 +1264,6 @@ html[data-pagina="2"] .material-row a:hover .material-freccia {
 }
 html[data-pagina="2"] .material-list { border-top: 0; }
 
-
-
-
-/* Variante 2, l'immagine alla sua dimensione naturale: larga quanto serve
-   il suo rapporto all'altezza condivisa, centrata nella colonna. */
 html[data-pagina="2"] .project-figure { margin: 0; }
 html[data-pagina="2"] .figure-stage { max-width: none; margin: 0; position: relative; }
 html[data-pagina="2"] .figure-zoom {
@@ -1378,12 +1290,7 @@ html[data-pagina="2"] .figure-tabs {
   margin-left: auto;
   margin-right: auto;
 }
-/* Variante 2, la didascalia è larga quanto la cornice dell'immagine,
-   stesso 70 per cento e stesso tetto di 819 px, centrata come la foto,
-   giustificata con la sillabazione accesa e con quattro righe di posto:
-   le didascalie più corte lasciano il bianco in fondo invece di far
-   saltare il resto della pagina al cambio di figura. Scelto da Simone
-   il 28 agosto con la prova Dida. */
+
 html[data-pagina="2"] .project-figure figcaption {
   width: 70%;
   max-width: 819px;
@@ -1397,7 +1304,7 @@ html[data-pagina="2"] .project-figure figcaption {
 @media (max-width: 900px) {
   html[data-pagina="2"] .project-figure img { width: 100%; height: auto; }
 }
-/* Variante 2, la tendina Ordina per data allineata al titolo della sezione. */
+
 html[data-pagina="2"] .l2-section-heading.g-heading-con-ordine {
   display: flex;
   align-items: baseline;
@@ -1430,8 +1337,7 @@ html[data-pagina="2"] .l2-section-heading.g-heading-con-ordine {
   border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
   outline: none;
 }
-/* Variante 2, aprendo la scheda i chip del titolo collassano e restano
-   soltanto quelli sotto la descrizione. */
+
 html[data-pagina="2"] .gp-e-strumenti {
   max-height: 48px;
   overflow: hidden;
@@ -1445,7 +1351,6 @@ html[data-pagina="2"] .gp-e-riga:focus-within .gp-e-strumenti {
   margin: 0;
 }
 
-/* Variante 2, l'invito alla scheda completa, centrato sopra una linea. */
 html[data-pagina="2"] .gp-e-vai {
   display: flex;
   align-items: center;
@@ -1462,15 +1367,13 @@ html[data-pagina="2"] .gp-e-vai {
   text-transform: uppercase;
 }
 html[data-pagina="2"] .gp-e-vai .l2-icon { width: 12px; height: 12px; }
-/* Variante 2, le linguette sotto la foto centrate sul suo stesso asse. */
+
 html[data-pagina="2"] .figure-tabs {
   margin-left: auto;
   margin-right: auto;
   justify-content: center;
 }
 
-/* Le frecce seguono il bordo della figura effettiva, lasciando 16 px di aria:
-   restano staccate con misura costante anche se il grafico si restringe. */
 html[data-pagina="2"] .figure-arrow[data-figstep="-1"] { left: calc(50% - var(--fig-w, 840px) / 2 - 60px); }
 html[data-pagina="2"] .figure-arrow[data-figstep="1"] { left: auto; right: calc(50% - var(--fig-w, 840px) / 2 - 60px); }
 html[data-pagina="2"] .figure-arrow {
@@ -1505,9 +1408,7 @@ html[data-pagina="2"] .figure-arrow[data-figstep="1"]:is(:hover, :focus-visible)
 html[data-pagina="2"] .figure-arrow:is(:hover, :focus-visible) .go-asta {
   transform: scaleX(1);
 }
-/* La punta nasce esattamente al centro. Quando l'asta completa la freccia,
-   l'intero segno si sposta quanto basta per restare centrato nel cerchio,
-   che invece non si muove mai. */
+
 html[data-pagina="2"] .figure-arrow[data-figstep="-1"]:is(:hover, :focus-visible) svg {
   transform: translateX(-3.33px);
 }
@@ -1526,8 +1427,6 @@ html[data-pagina="2"] .figure-arrow:focus-visible {
   }
 }
 
-/* Variante 2, anche a visione intera tutte le immagini nella stessa
-   cornice 1170 : 585, bianco ai lati dove il rapporto richiede. */
 html[data-pagina="2"] .lente-quadro img {
   width: min(92vw, 1170px, calc((100vh - 182px) * 2));
   height: auto;
@@ -1535,16 +1434,13 @@ html[data-pagina="2"] .lente-quadro img {
   object-fit: contain;
 }
 
-/* Nella lente le frecce prendono la larghezza realmente misurata del grafico:
-   il bordo del cerchio resta a 16 px dall'immagine, come nella vista normale. */
 html[data-variante="v4"][data-pagina="2"] .lente-prec {
   left: calc(50% - var(--lente-w, 1170px) / 2 - 62px);
 }
 html[data-variante="v4"][data-pagina="2"] .lente-succ {
   right: calc(50% - var(--lente-w, 1170px) / 2 - 62px);
 }
-/* La lente usa la stessa freccia della pagina: la punta resta centrata, poi
-   l'asta cresce verso l'esterno senza spostare il cerchio. */
+
 html[data-variante="v4"][data-pagina="2"] :is(.lente-prec, .lente-succ) {
   background: rgba(255, 255, 255, 0.09);
   color: #fff;
@@ -1576,8 +1472,7 @@ html[data-variante="v4"][data-pagina="2"] .lente-prec:is(:hover, :focus-visible)
 html[data-variante="v4"][data-pagina="2"] .lente-succ:is(:hover, :focus-visible) svg {
   transform: translateX(3.33px);
 }
-/* Ogni progetto riserva in lente lo spazio della sua didascalia più lunga.
-   Le immagini restano dunque ferme quando si passa da un grafico all'altro. */
+
 html[data-variante="v4"][data-pagina="2"] .lente-nota[data-aperta] .lente-nota-corpo > div {
   min-height: var(--lente-caption-h, 0px);
 }
@@ -1589,48 +1484,31 @@ html[data-variante="v4"][data-pagina="2"] .lente-nota[data-aperta] .lente-nota-c
   }
 }
 
-/* Titolo della scheda e sottotitolo a 20 px, scelta di Simone del 28 agosto
-   dopo le prove a 50, 40, 35 e 30. Il margine superiore predefinito del
-   paragrafo esce, cosi la misura e pulita e non sommata. */
 html[data-pagina="2"] .project-head h1 { margin-bottom: 20px; }
 html[data-pagina="2"] .project-head h1 + .measure { margin-top: 0; }
 
-/* Una linea sola dopo i materiali, scelta di Simone del 28 agosto con la
-   prova Linea e completata con la prova Colonne. La sezione si chiude con
-   una linea a tutta larghezza, le righe della lista non hanno separatori
-   fra loro, la prima fonte sta sulla linea della scritta Materiali, i link
-   stanno al corpo del testo, la riga successiva sta vicina. */
 html[data-pagina="2"] .project-section:has(.material-list) {
   border-bottom: 1px solid var(--rule);
   padding-bottom: 0;
 }
-/* La linea di chiusura dell ultima sezione della scheda, materiali o testo
-   che sia, corre fino ai bordi della finestra: la sezione si allarga a
-   tutto schermo con la formula del mezzo viewport e il contenuto torna al
-   suo posto con un padding uguale e opposto. */
+
 html[data-pagina="2"] .project > section:last-of-type {
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   padding-left: calc(50vw - 50%);
   padding-right: calc(50vw - 50%);
 }
-/* La sezione a tutto schermo spunta di pochi px sotto la barra di
-   scorrimento: il corpo non lascia partire lo scorrimento orizzontale. */
+
 body { overflow-x: clip; }
 html[data-pagina="2"] .material-list .material-row { border-bottom: 0; }
 html[data-pagina="2"] .material-list .material-row:first-child { padding-top: 0; }
 html[data-pagina="2"] .material-list .material-row:first-child a { min-height: 0; }
-/* Lo spazio fra l ultimo documento e la linea di chiusura eguaglia quello
-   fra la linea di apertura e il primo documento, 32 px. */
+
 html[data-pagina="2"] .material-list .material-row:last-child { padding-bottom: 32px; }
 html[data-pagina="2"] .material-list .material-row a { font-size: 1rem; }
-/* Le due scritte di fondo stanno al centro dello spazio fra la linea di
-   chiusura e la fine della pagina: 6 px sopra e 6 px sotto la riga. */
+
 html[data-pagina="2"] .project-nav { padding-top: 6px; }
-/* Titoli di sezione a sinistra e testo a destra, scelta di Simone del 28
-   agosto con la prova Colonne. Colonna titolo a 220 px, 40 px di aria,
-   titolo e testo allineati in cima, paragrafi giustificati. Sotto 768 px
-   torna colonna singola, come il telefono vuole. */
+
 html[data-pagina="2"] .project-section[data-rail] > div:not([data-side]) {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
@@ -1649,9 +1527,6 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
   html[data-pagina="2"] .project-section[data-rail] h2 { margin-top: 0; margin-bottom: 10px; }
 }
 
-
-/* L arrivo dalle schede alla pagina progetti: la sezione compare con
-   un onda morbida invece che di colpo. Scelta di Simone del 28 agosto. */
 .arrivo-onda {
   animation: arrivo-onda 560ms cubic-bezier(.2,.7,.3,1) backwards;
 }
@@ -1663,9 +1538,6 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
   .arrivo-onda { animation: none; }
 }
 
-/* V5 mobile: bersagli comodi, grafici leggibili e controlli espliciti al tocco.
-   Il perimetro resta sotto 768 px, quindi composizione e misure desktop non
-   cambiano. */
 @media (max-width: 767px) {
   html[data-variante="v4"][data-pagina="2"] .l2-mark {
     min-width: 44px;
@@ -1716,8 +1588,7 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     flex: 0 0 auto;
     scroll-snap-align: start;
   }
-  /* Indice della galleria: i controlli restano bersagli da 44 px, ma il segno
-     visivo è una goccia sola che segue in tempo reale il progresso dello swipe. */
+
   html[data-variante="v4"][data-pagina="2"] .figure-tabs--dots {
     position: relative;
     isolation: isolate;
@@ -1792,8 +1663,6 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
     padding-block: 6px;
   }
 
-  /* Sul touch non esiste hover: il comando diventa un'etichetta compatta e
-     permanente, senza velare o sfocare il grafico. */
   html[data-variante="v4"][data-pagina="2"] .figure-full-overlay {
     inset: auto 8px 8px auto;
     padding: 8px 10px;
@@ -1810,7 +1679,6 @@ html[data-pagina="2"] .project-section[data-rail] .measure {
   }
 }
 
-/* Livello di riserva, sempre invisibile: la lente cambia immagine istantaneamente. */
 html[data-variante="v4"][data-pagina="2"] .lente-quadro {
   position: relative;
   overflow: hidden;

@@ -1,13 +1,9 @@
-/* V8 nasce come copia esatta e funzionante della V7. Le regole sono replicate
-   sotto un attributo autonomo, così le due versioni possono evolvere senza
-   modificarsi a vicenda. */
 @import url("06-v6.css");
 
 .v8-hero-skyline { display: none; }
 
 @media (min-width: 1024px) {
-/* La hero arriva ai bordi, la colonna conserva i 976 px utili originali.
-   Il panorama mantiene le proporzioni e appoggia la base sul separatore. */
+
 html[data-edizione="v8"] .l2-hero-layout {
   max-width: 976px;
   margin-inline: auto;
@@ -70,6 +66,22 @@ html[data-edizione="v8"] .l2-hero-lead {
   font-size: 17px;
   line-height: 25px;
 }
+
+html[data-edizione="v8"] .l2-hero-lead .hero-ruolo {
+  display: block;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 27px;
+  font-weight: 500;
+}
+html[data-edizione="v8"] .l2-hero-lead .hero-studi {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 23px;
+  font-weight: 400;
+}
 html[data-edizione="v8"] .l2-hero-detail {
   max-width: none;
   margin-top: 24px;
@@ -88,18 +100,12 @@ html[data-edizione="v8"] .l2-hero-detail::before {
 }
 html[data-edizione="v8"] .l2-hero-actions { margin-top: 44px; }
 
-/* Progetti usa la stessa larghezza di Experience & Education: contenitore da
-   1160 px e 24 px interni per lato. Il ritmo verticale resta invariato. */
 html[data-edizione="v8"] .l2-section#l2-projects {
   max-width: 1160px;
   padding-left: 24px;
   padding-right: 24px;
 }
 
-/* La colonna Lingue impila i due riquadri uno sotto l'altro, nelle due
-   lingue, invece di lasciarli affiancare quando il testo lo permette, e si
-   sposta a destra: le prime due colonne respirano di più senza però far
-   tornare i riquadri italiani a coppie. */
 html[data-edizione="v8"] .l2-skills-grid {
   grid-template-columns: 1.05fr 1.1fr 0.85fr;
 }
@@ -108,11 +114,6 @@ html[data-edizione="v8"] .l2-skills-grid > div:last-child ul {
   align-items: flex-start;
 }
 
-/* La repulsione dei tag usa soltanto una traslazione visiva: le variabili non
-   partecipano al flex layout e quindi misure, spazi e righe restano invariati.
-   Niente will-change: la promozione a livello separato sfoca il testo dei tag
-   per tutta la durata dell'animazione e lo lascia sfocato finché il livello
-   non viene rimosso. */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html[data-edizione="v8"] .l2-skills-grid li {
     transform: translate(var(--skill-repel-x, 0px), var(--skill-repel-y, 0px));
@@ -125,8 +126,6 @@ html[data-edizione="v8"] .l2-skills-grid > div:last-child ul {
   }
 }
 
-/* I quattro titoli principali condividono la stessa scala da 40 px e
-   conservano l'interlinea di 34 px, così il ritmo verticale non cambia. */
 html[data-edizione="v8"] .l2-section#l2-projects .l2-section-heading h2,
 html[data-edizione="v8"] .l2-section#l2-experience .l2-section-heading h2,
 html[data-edizione="v8"] .l2-section#l2-skills .l2-section-heading h2,
@@ -135,8 +134,6 @@ html[data-edizione="v8"] .l2-contact .l2-contact-inner h2 {
   line-height: 34px;
 }
 
-/* I titoli dei progetti misurano 18 px, usano il peso 520 e conservano
-   interlinea e colore anche negli stati hover e focus. */
 html[data-edizione="v8"] .gp-e-riga h3 {
   color: var(--ink);
   font-size: 18px;
@@ -148,32 +145,18 @@ html[data-edizione="v8"] .gp-e-riga:focus-visible h3 {
   color: var(--ink);
 }
 
-/* Le didascalie occupano due righe, salvo Bitcoin su tre a 15/22 px. Senza una
-   riserva comune la lista cambia altezza quando due tendine si incrociano,
-   spostando di pochi pixel le righe non attive. Il valore corrisponde alla
-   tendina più alta a 1024 px nelle due lingue; la traccia 0fr continua a
-   chiuderla interamente. Il gap scende a 11 px perché la didascalia Bitcoin su
-   tre righe riempia la riserva senza tagliare il collegamento in fondo. */
 html[data-edizione="v8"] .gp-e-interno {
   height: 137.5px;
   gap: 11px;
 }
-/* Il margine automatico assorbe sopra il separatore la piccola differenza fra
-   le didascalie, così la fascia «Apri la scheda completa» conserva altezza e
-   posizione uguali in tutte le tendine. */
+
 html[data-edizione="v8"] .gp-e-interno > * {
   flex-shrink: 0;
 }
 html[data-edizione="v8"][data-pagina="2"] .gp-e-vai {
   margin-top: auto;
 }
-/* La seconda traccia della riga, quella dei chip, resta a 20,5 px nello stato
-   chiuso. Al passaggio del mouse chip e data sfumano e la traccia si chiude a
-   0 px: lo spazio vuoto torna alla didascalia, che a 15/22 px ha bisogno di
-   tre righe. Il row-gap resta fermo a 10 px, così l'altezza della riga cambia
-   per una sola traccia animata e il passaggio fra due tendine non sposta più
-   le righe non attive. 20,5 px è l'altezza dei chip, 16,5 px di interlinea più
-   2 px di imbottitura per lato, definita in 05-v4.css. */
+
 html[data-edizione="v8"] .gp-e-riga {
   grid-template-rows: auto minmax(20.5px, auto);
   transition: background-color 420ms cubic-bezier(.2,.7,.3,1),
@@ -192,9 +175,7 @@ html[data-edizione="v8"] .gp-e-riga:hover .gp-e-aperta,
 html[data-edizione="v8"] .gp-e-riga:focus-visible .gp-e-aperta {
   grid-template-rows: minmax(0, 1fr);
 }
-/* Data e stato sfumano già al passaggio, ma restano nel layout e impedivano
-   alla traccia di chiudersi sotto i 18 px. Il limite scende a zero insieme ai
-   chip, così la traccia collassa davvero e lascia il posto alla didascalia. */
+
 html[data-edizione="v8"] .gp-e-meta {
   max-height: 18px;
   overflow: hidden;
@@ -204,27 +185,20 @@ html[data-edizione="v8"] .gp-e-riga:hover .gp-e-meta,
 html[data-edizione="v8"] .gp-e-riga:focus-visible .gp-e-meta {
   max-height: 0;
 }
-/* I chip seguono la traccia invece di restare appesi sopra la didascalia che
-   apre: il limite scende da 48 a 20,5 px, la loro altezza reale sul desktop. */
+
 html[data-edizione="v8"][data-pagina="2"] .gp-e-strumenti {
   max-height: 20.5px;
 }
 
-/* I titoli delle colonne di Competenze erano troppo spaziati: la spaziatura
-   scende da 0.2em a 0.12em, più vicina alle altre etichette mono del sito. */
 html[data-edizione="v8"] .l2-skills-grid h3 {
   letter-spacing: 0.12em;
 }
 
-/* I pallini degli elenchi puntati sono poco più grandi del testo, senza
-   cambiare l'interlinea né il rientro della lista. */
 html[data-edizione="v8"] .experience-bullets li::before {
   font-size: 20px;
   line-height: 22px;
 }
 
-/* I materiali si avvicinano di uno scaglio su richiesta di Simone del
-   3 settembre, senza compattarli del tutto. */
 html[data-edizione="v8"] .material-row {
   padding: 8px 0;
 }
@@ -232,8 +206,6 @@ html[data-edizione="v8"] .material-row a {
   min-height: 36px;
 }
 
-/* La didascalia che si apre al passaggio del mouse sale a 15 px conservando
-   l'interlinea di 22 px. */
 html[data-edizione="v8"] .gp-b-sub {
   min-height: 44px;
   font-size: 15px;
@@ -250,10 +222,6 @@ html[data-edizione="v8"] .gp-e-titolo-eviso h3 {
 
 }
 
-/* Il CV scaricabile. La variante v4 spegne la sottolineatura su tutti i link,
-   con una regola piu forte di un semplice a.l2-text-action, quindi questa la
-   riaccende solo qui e sta in coda alla catena perche' vinca a parita'.
-   Finche il PDF non esiste il comando resta uno span spento e non e toccato. */
 :is(html[data-variante="v3"], html[data-variante="v4"]) a.l2-text-action {
   color: var(--ink);
   cursor: pointer;

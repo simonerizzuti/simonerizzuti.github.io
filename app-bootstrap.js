@@ -8,10 +8,9 @@
     v7: "varianti/07-v7.css",
     v8: "varianti/08-v8.css"
   };
-  /* Su richiesta di Simone la banca espone solo V8. L'edizione è quindi fissa
-     e le preferenze salvate in memoria non la cambiano più. */
+
   var edition = "v8";
-  /* Complemento esatto del desktop, anche a larghezze frazionarie da zoom. */
+
   var responsiveQuery = window.matchMedia("(width < 1024px)");
   var responsiveV8 = edition === "v8" && responsiveQuery.matches;
 
@@ -48,14 +47,15 @@
   }
 
   loadScript(responsiveV8 ? "data-v8-55.js" : "data.js", function () {
+    loadScript("simulatore/motore.js", function () {
+    loadScript("home-clean.js", function () {
     loadScript(responsiveV8 ? "app-v8-55.js" : "app.js", function () {
       if (responsiveV8) loadScript("pannelli-mobile.js");
     });
+    });
+    });
   });
 
-  /* V8 usa due runtime distinti. Il cambio richiede un resize della finestra
-     stabilizzato per 300 ms, non la sola variazione della media query.
-     Anche un resize di pochi pixel deve caricare il runtime corretto. */
   var initialViewportWidth = window.innerWidth;
   var resizeTimer = 0;
 

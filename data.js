@@ -1,26 +1,3 @@
-/* ==========================================================================
-   Contenuti del sito, in italiano e in inglese.
-   È l'unico file da toccare per aggiornare testi, progetti ed esperienze.
-
-   Fonte dei contenuti: SIMONE WIKI/Profilo/ (formazione, esperienze-professionali,
-   competenze-strumenti, progetti) e SIMONE WIKI/Progetti/.
-
-   Struttura di un progetto:
-     slug         identificativo nell'URL, #/progetti/<slug>
-     locator      numero di catalogo mostrato nella scheda
-     title        titolo
-     subtitle     una riga che dice cosa fa
-     category     usata dal filtro nella pagina Progetti
-     period, role, status, featured (true = compare in home)
-     stack        elenco di strumenti
-     context      perché il problema è interessante
-     approach     cosa è stato fatto
-     metrics      da 2 a 4 voci { label, value, note }
-     results      cosa è venuto fuori
-     limitations  cosa il lavoro NON dice
-     notes        fonti citate, mostrate nella colonna laterale
-   ========================================================================== */
-
 const SITE_DATA_IT = {
 
   person: { name: "Simone Rizzuti", city: "TORINO", grad: "DISP. OTT 2026" },
@@ -33,7 +10,6 @@ const SITE_DATA_IT = {
     contactNote: "Rispondo entro 24 ore nei giorni feriali.",
     notFound: "non corrisponde ad alcuna pagina di questo sito."
   },
-
 
   projects: [
     {
@@ -60,9 +36,7 @@ const SITE_DATA_IT = {
         "Excess CAPE Yield secondo la definizione introdotta da Shiller e coautori nel 2020.",
         "Controprova interna sul calcolo dei rendimenti forward, errore assoluto medio pari a zero."
       ],
-      // Tre grafici, tre passaggi: da dove parte la domanda, cosa dice la
-      // distribuzione, come sono andati gli episodi singoli. Nessuna galleria:
-      // ognuno dice una cosa che gli altri due non dicono.
+
       images: [
         {
           src: "assets/valutazioni-estreme/storia.png", w: 1170, h: 585,
@@ -83,11 +57,10 @@ const SITE_DATA_IT = {
           caption: "Le linee mostrano il rendimento reale totale dopo sei picchi di valutazione, partendo da un valore comune pari a 100. Dopo il 1999 sono serviti tredici anni e tre mesi per tornare in pari, mentre dopo il 2007 il decennio ha reso il 5,2% annuo nonostante una discesa massima del 49%. La linea tratteggiata rappresenta l'episodio ancora aperto, iniziato nel novembre 2021."
         }
       ],
-      // dataAsOf: la data del dato, non quella della pagina. Serve a chi verifica
-      // fra un anno e trova numeri diversi: sono cambiati i dati, non c'è un errore.
+
       dataAsOf: "Shiller, scaricati il 3 luglio 2026 (serie 1871–2026)",
       links: [
-        // attivo: false finché il repository non è pubblico. I link morti non si pubblicano.
+
         { label: "Codice dell'analisi", tipo: "GITHUB", url: "https://github.com/simonerizzuti/cape-next-decade", attivo: true },
         { label: "Serie storica di Robert Shiller", tipo: "Dati", url: "https://shillerdata.com/", attivo: true }
       ]
@@ -95,25 +68,58 @@ const SITE_DATA_IT = {
 
     {
       slug: "previdenza-vs-etf", locator: "1.2",
-      title: "Analisi comparata tra fondi pensione ed ETF nella pianificazione pensionistica",
-      subtitle: "La tesi mette a confronto fondo pensione ed ETF in una prospettiva di lungo periodo, dall'inizio dell'attività lavorativa al pensionamento, analizzando come fiscalità, contratto di lavoro e longevità possano incidere sulla scelta oltre al semplice rendimento.",
-      category: "Previdenza", period: "febbraio 2026", role: "Tesi magistrale", status: "Concluso", featured: false,
-      stack: ["Excel", "COVIP", "MSCI", "INPS", "ISTAT"],
+      title: "Strategie di pianificazione pensionistica in Italia: un'analisi comparata tra previdenza complementare e investimento privato in ETF",
+      subtitle: "La tesi confronta fondo pensione ed ETF dall'iscrizione fino agli anni della pensione, a parità di spesa per il lavoratore, e mostra quanto contributo del datore, modo di aderire, fiscalità e durata della vita pesino sul risultato oltre al rendimento.",
+      category: "Previdenza", period: "feb-set 2026", aggiornamento: "2026-12-08", role: "Tesi magistrale", status: "Concluso", featured: false,
+      stack: ["Excel", "COVIP", "ISTAT", "MSCI", "INPS"],
       tools: ["foglio"],
+      lastUpdate: "8 dicembre 2026",
       context: "Il fondo pensione offre vantaggi fiscali, può beneficiare del contributo del datore di lavoro e permette di trasformare il capitale accumulato in una rendita vitalizia, ma impone maggiori vincoli sull’accesso alle somme versate. L’ETF lascia invece il patrimonio più facilmente disponibile e trasferibile agli eredi, senza offrire gli stessi benefici fiscali né una protezione dal rischio di esaurire il capitale durante la pensione. Per questo, il confronto non può basarsi soltanto sui rendimenti, ma deve considerare anche il reddito, le condizioni contrattuali, il TFR e la durata del periodo di pensionamento.",
-      approach: "Nel fondo pensione confluiscono i contributi versati dal lavoratore e il TFR, mentre nello scenario ETF viene investito lo stesso esborso personale e il TFR rimane in azienda. Il modello segue entrambe le strategie dalla fase di accumulo fino alla pensione, applicando a ciascuna le relative regole fiscali e modalità di erogazione. Il confronto tiene conto sia delle somme percepite durante la pensione sia del patrimonio che rimane agli eredi, così da valutare la rendita vitalizia del fondo e il capitale disponibile nell’ETF sullo stesso orizzonte temporale. Le ipotesi utilizzate nel modello derivano da dati istituzionali, condizioni dei prodotti e normativa vigente.",
+      approach: "Nel fondo pensione confluiscono i contributi del lavoratore, quello del datore e il TFR, mentre nello scenario ETF viene investita la stessa spesa netta e il TFR resta in azienda fino al pensionamento. Il modello Excel, con 17 fogli e 4.050 formule, segue le due strategie anno per anno e applica a ciascuna le proprie regole fiscali. Alla pensione il fondo diventa una rendita vitalizia, mentre il capitale dell’ETF finanzia prelievi di pari importo finché è sufficiente. Il confronto è ripetuto su 288 simulazioni, che incrociano tre modi di aderire, dodici redditi fra 10.000 e 100.000 euro e otto età di iscrizione fra 25 e 60 anni. Ogni scenario si legge alla durata di vita stimata dalle tavole ISTAT, sommando per il fondo le rate incassate e per l’ETF i prelievi più il capitale lasciato agli eredi. Quando il fondo supera l’ETF a meno di un anno da quell’età, il caso è classificato come pareggio, perché il verdetto dipende da quanto si vive.",
       metrics: [
-        { label: "Confronto", value: "FP vs ETF", note: "a parità di esborso" },
-        { label: "Modello", value: "Excel", note: "deterministico, sui flussi netti" },
-        { label: "Fonti dati", value: "COVIP MSCI INPS", note: "comparti, indice, coefficienti" },
-        { label: "Base normativa", value: "D.Lgs. 252/2005", note: "con il TUIR e la legge di bilancio 2026" }
+        { label: "Simulazioni", value: "288", note: "3 modi di aderire, 12 redditi, 8 età di iscrizione" },
+        { label: "Con il contributo del datore", value: "93 su 96", note: "casi a favore del fondo, nessuno a favore dell’ETF" },
+        { label: "Con il bonifico", value: "54 su 96", note: "casi a favore del fondo, 20 a favore dell’ETF" },
+        { label: "Rendimenti assunti", value: "4,51% e 8,69%", note: "fondo ed ETF, medie annue 2005-2024" }
       ],
-      results: "Il contributo del datore di lavoro rende il fondo pensione più conveniente in molti scenari, mentre una durata più breve della pensione tende a lasciare una quota maggiore del patrimonio ETF agli eredi. Anche il reddito e l’età di adesione incidono sul risultato, modificando il vantaggio relativo delle due strategie. Il modello non individua quindi una soluzione migliore in assoluto, ma mostra in quali condizioni ciascuna alternativa può risultare più favorevole. I risultati completi saranno pubblicati dopo la discussione della tesi, prevista per ottobre 2026.",
-      limitations: "Il modello assume rendimenti costanti e non considera l’inflazione, mentre l’effetto della sequenza dei rendimenti viene analizzato separatamente. Durante la pensione il capitale viene trasferito in titoli di Stato a breve scadenza, quindi le oscillazioni dei mercati non vengono incluse in questa fase della simulazione. Le anticipazioni vengono considerate nell’analisi ma non simulate, mentre il riscatto totale resta escluso dal modello. Il trattamento fiscale riflette la normativa in vigore nel 2026 e potrà quindi cambiare nel tempo.",
+      results: "Con il contributo del datore e il versamento in busta paga il fondo prevale in 93 scenari su 96, con 3 pareggi e nessun caso a favore dell’ETF, anche se il suo rendimento assunto è del 4,51% contro l’8,69% dell’ETF. Il contributo del datore e il risparmio fiscale riducono infatti la spesa del lavoratore e compensano la differenza di rendimento. Senza il contributo del datore i casi a favore del fondo scendono a 71, e con il versamento per bonifico a 54, mentre l’ETF prevale in 20 scenari, soprattutto con iscrizione a 25 e 30 anni, dove il lungo accumulo amplifica il suo rendimento più alto. Il vantaggio fiscale non cresce sempre con il reddito, perché dipende anche dalle detrazioni da lavoro dipendente, tanto che senza il contributo del datore il fondo prevale a tutte le età con una RAL di 40.000 euro. Alla pensione il risultato dipende anche dalla durata della vita, perché la rendita continua finché si vive, mentre il capitale dell’ETF può esaurirsi oppure restare agli eredi.",
+      limitations: "I rendimenti restano costanti e pari alle medie del ventennio 2005-2024, gli importi sono nominali e non attualizzati e la tassazione della rendita segue un calcolo semplificato, quindi i margini vanno letti alla luce di queste ipotesi, soprattutto quando sono piccoli. L’effetto delle oscillazioni e del loro ordine nel tempo è analizzato a parte, senza stimare la probabilità dei risultati finali. Le simulazioni descrivono un lavoratore dipendente privato con carriera continua e versamenti senza interruzioni, mentre autonomi, dipendenti pubblici e contribuenti in regime forfettario restano fuori dal modello. I conteggi delle mappe riguardano gli scenari studiati e non indicano a quale quota di lavoratori convenga il fondo. Il trattamento fiscale riflette infine la normativa in vigore nel 2026 e potrà cambiare nel tempo.",
+      images: [
+        {
+          src: "assets/previdenza-vs-etf/due-strade.png", w: 2340, h: 1170,
+          tab: "Le due strade",
+          alt: "Schema in tre passi che confronta fondo pensione ed ETF. Quando si versa il fondo ha il vantaggio, perché il versamento si deduce e si paga meno IRPEF, mentre nell'ETF si investono soldi già tassati. Mentre si investe l'ETF ha il vantaggio, perché rende di più e paga il 26% solo alla vendita, mentre al fondo si aggiungono il contributo del datore e il TFR ma rende meno. In pensione il fondo paga una rendita a vita e l'ETF permette prelievi con il resto agli eredi, e chi prevale dipende da quanto si vive.",
+          caption: "Il fondo ha il vantaggio quando si versa, l'ETF mentre si investe, e in pensione il risultato dipende da quanto si vive."
+        },
+        {
+          src: "assets/previdenza-vs-etf/mappa-p1.png", w: 2340, h: 1170,
+          tab: "Con il datore",
+          alt: "La mappa incrocia dodici redditi e otto età di iscrizione e riporta in ogni cella il margine del fondo sull’ETF in migliaia di euro. Con il contributo del datore e il versamento in busta paga tutte le celle hanno un margine positivo per il fondo, da circa 2.100 a 511.500 euro, e tre rientrano nel pareggio.",
+          caption: "Con il contributo del datore e il versamento in busta paga il fondo prevale in 93 casi su 96, e i 3 pareggi riguardano iscrizioni a 25 anni con redditi fra 50.000 e 60.000 euro."
+        },
+        {
+          src: "assets/previdenza-vs-etf/mappa-p2.png", w: 2340, h: 1170,
+          tab: "Senza il datore",
+          alt: "La stessa mappa con il versamento in busta paga ma senza il contributo del datore. I casi a favore del fondo sono 71, i pareggi 19 e i casi a favore dell’ETF 6, tutti con iscrizione a 25 anni.",
+          caption: "Senza il contributo del datore i casi a favore del fondo scendono a 71, con 19 pareggi e 6 casi a favore dell’ETF, tutti con iscrizione a 25 anni."
+        },
+        {
+          src: "assets/previdenza-vs-etf/mappa-p3.png", w: 2340, h: 1170,
+          tab: "Con il bonifico",
+          alt: "La stessa mappa con il versamento per bonifico, che lascia la sola deduzione. I casi a favore del fondo sono 54, i pareggi 22 e i casi a favore dell’ETF 20, concentrati nelle iscrizioni più giovani.",
+          caption: "Con il versamento per bonifico resta la sola deduzione, e il fondo prevale in 54 casi mentre l’ETF ne vince 20, soprattutto fra le iscrizioni a 25 e 30 anni."
+        }
+      ],
+      dataAsOf: "tesi consegnata a settembre 2026, normativa fiscale del 2026",
+      links: [
+        { label: "Tesi completa", tipo: "PDF, 118 pagine", url: "docs/previdenza-vs-etf-tesi.pdf", attivo: true },
+        { label: "Modello di calcolo", tipo: "Excel, 17 fogli", url: "docs/previdenza-vs-etf-modello.xlsx", attivo: true },
+        { label: "Simulatore interattivo", tipo: "Web", url: "simulatore-previdenza.html", attivo: true }
+      ],
       notes: [
         "D.Lgs. 5 dicembre 2005, n. 252, disciplina delle forme pensionistiche complementari.",
         "COVIP, relazione annuale, rendimenti netti dei comparti.",
-        "Relatrice Prof.ssa Agar Brugiavini, Università Ca' Foscari."
+        "Relatrice Prof.ssa Agar Brugiavini, Università Ca' Foscari."
       ]
     },
 
@@ -135,9 +141,7 @@ const SITE_DATA_IT = {
       ],
       results: "Le scelte dei 72 partecipanti concentrano l’86,6% della probabilità nella fascia compresa tra 75 e 150 mila dollari. La previsione prodotta dal modello AI presenta invece una distribuzione diversa, assegnando il 28,0% alla stessa fascia e il 40,4% a valori inferiori a 75 mila dollari. La combinazione a pesi uguali mantiene l’intervallo favorito dai partecipanti come risultato più probabile, ma ne riduce la probabilità al 66%. La distribuzione finale assegna inoltre il 15% a valori inferiori a 75 mila dollari, il 14% alla fascia tra 150 e 275 mila e il restante 5% a valori superiori a 275 mila dollari.",
       limitations: "I rapporti di verosimiglianza associati ai dieci fattori strutturali derivano da valutazioni tradotte in valori numerici e non da stime ottenute direttamente dai dati, quindi ipotesi diverse potrebbero modificare la distribuzione finale. Anche la combinazione tra componente AI e previsione collettiva mette insieme evidenze di natura diversa e non deve essere interpretata come un unico modello statistico. La componente umana deriva inoltre da una simulazione durata diciotto giorni e priva di denaro reale, per cui la forte concentrazione dell’86,6% in una sola fascia potrebbe riflettere anche un certo allineamento tra i partecipanti. TimesFM utilizza esclusivamente la serie dei prezzi e la previsione si estende per oltre quattro anni e mezzo, quindi il risultato finale rappresenta uno scenario condizionato dalle ipotesi adottate più che una stima calibrata del prezzo futuro.",
-      // Tre immagini, tre passaggi. Il diagramma dice come è fatto il lavoro, il
-      // secondo grafico cosa fanno i dieci fattori, il terzo dove modello e
-      // mercato non erano d'accordo. Sono generate da Python in lavorazione/.
+
       images: [
         {
           src: "assets/bitcoin-2030/forecast-infographic.svg", w: 1170, h: 585,
@@ -161,7 +165,7 @@ const SITE_DATA_IT = {
       dataAsOf: "presentazione del maggio 2026, prezzi Bitcoin fino al 12 maggio 2026",
       links: [
         { label: "Presentazione PDF", tipo: "Documento", url: "docs/bitcoin-2030-presentazione.pdf", attivo: true },
-        // attivo: false finché il repository non è pubblico. I link morti non si pubblicano.
+
         { label: "Codice del modello", tipo: "GITHUB", url: "https://github.com/simonerizzuti/btc-2030-hybrid-forecast", attivo: true },
         { label: "TimesFM – Google DeepMind (GitHub)", tipo: "Modello", url: "https://github.com/google-research/timesfm", attivo: true }
       ]
@@ -180,7 +184,7 @@ const SITE_DATA_IT = {
       metrics: [
         { label: "Replica", value: "0,00254", note: "uguale al coefficiente pubblicato" },
         { label: "Interazione con Polity", value: "p = 0,419", note: "misura continua, 3.858 osservazioni" },
-        { label: "Misura originale", value: "p = 0,872", note: "coefficiente replicato: 0,00043" },
+        { label: "Misura originale", value: "p = 0,872", note: "coefficiente replicato 0,00043" },
         { label: "Test Anderson–Rubin", value: "p = 0,489", note: "lo zero resta nell'insieme proiettato" }
       ],
       results: "La replica conferma l’effetto positivo stimato nel lavoro originale tra aiuti alimentari e conflitti civili, mentre il placebo sui conflitti tra Stati continua a non mostrare alcun effetto. Nell’estensione, la stima puntuale suggerisce che l’impatto degli aiuti possa ridursi in presenza di istituzioni più democratiche, ma l’interazione è troppo imprecisa per identificare una differenza statisticamente affidabile tra i diversi regimi. La conclusione rimane invariata quando le istituzioni vengono misurate in periodi diversi o utilizzando definizioni alternative. Anche la misura binaria adottata nello studio originale porta allo stesso risultato e non evidenzia differenze sistematiche. Nel complesso, l’analisi conferma la riproducibilità dell’effetto medio pubblicato, ma non trova evidenza sufficientemente solida di un effetto diverso tra autocrazie e democrazie.",
@@ -190,16 +194,15 @@ const SITE_DATA_IT = {
         "Il test di eterogeneità dell'originale sta nella loro Tabella 12, colonna 4.",
         "Paul Christian e Christopher Barrett, Revisiting the Effect of Food Aid on Conflict, 2017.",
         "Matthew Ribar, Feeding Conflict?, Journal of Global Security Studies, 2025.",
-        "Corso Statistics for International Relations Research II, Geneva Graduate Institute."
+        "Corso Advanced Statistics II, Geneva Graduate Institute."
       ],
-      // Quattro figure, quattro passaggi: replica esatta, gradiente impreciso,
-      // confronto con la misura originale e sensibilità a moderatori predeterminati.
+
       images: [
         {
           src: "assets/aiuti-alimentari-conflitti/replica.png", w: 1168, h: 708,
           tab: "La replica tiene",
           alt: "Il grafico confronta le stime ottenute per il conflitto civile, per qualunque conflitto e per i conflitti fra Stati con i valori pubblicati da Nunn e Qian. Le croci rosse coincidono quasi con i primi due coefficienti, mentre il placebo rimane vicino allo zero.",
-          caption: "La replica usa il campione completo del lavoro originale e ritrova le stime pubblicate per il conflitto civile e per qualunque conflitto. Le croci rosse indicano i valori dell'articolo, mentre l'ultima riga mostra il placebo sui conflitti fra Stati, che rimane nullo."
+          caption: "La replica usa il campione completo del lavoro originale e ritrova le stime pubblicate per il conflitto civile e per qualunque conflitto. Le croci rosse indicano i valori dell'articolo, mentre l'ultima riga mostra il placebo sui conflitti fra Stati, che non mostra alcun effetto."
         },
         {
           src: "assets/aiuti-alimentari-conflitti/regime.png", w: 1168, h: 708,
@@ -223,7 +226,7 @@ const SITE_DATA_IT = {
       dataAsOf: "Archivio di replica dell'AEA per Nunn e Qian 2014, panel 1971–2006",
       links: [
         { label: "Versione estesa del mio paper", tipo: "PDF, 10 pagine", url: "docs/aiuti-alimentari-conflitti-paper.pdf", attivo: true },
-        // attivo: false finché il repository non è pubblico. I link morti non si pubblicano.
+
         { label: "Codice dell'analisi", tipo: "GITHUB", url: "https://github.com/simonerizzuti/food-aid-conflict", attivo: true },
         { label: "Articolo originale su AEA", tipo: "Fonte", url: "https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630", attivo: true }
       ]
@@ -252,8 +255,7 @@ const SITE_DATA_IT = {
         "eVISO S.p.A., Bilancio di Esercizio al 30 giugno 2022 e Fascicolo di Bilancio al 30 giugno 2023, sezione «Situazione economico, patrimoniale della società».",
         "I prospetti riclassificati sono pubblicati da eVISO, mentre il calcolo degli indici, il commento e l’estensione del 2026 sono stati da me realizzati."
       ],
-      // Quattro figure. Le prime tre raccontano la società, la quarta il
-      // confronto fra il metodo tradizionale e il modello sugli stessi anni.
+
       images: [
         {
           src: "assets/eviso-analisi-bilancio/ricavi-e-risultato.png", w: 1170, h: 598,
@@ -283,7 +285,7 @@ const SITE_DATA_IT = {
       dataAsOf: "Fascicoli di bilancio eVISO S.p.A. al 30 giugno 2022 e al 30 giugno 2023",
       links: [
         { label: "Tesi di laurea triennale", tipo: "PDF, 40 pagine", url: "docs/eviso-analisi-bilancio-tesi.pdf", attivo: true },
-        // attivo: false finché il repository non è pubblico. I link morti non si pubblicano.
+
         { label: "Codice della verifica", tipo: "GITHUB", url: "https://github.com/simonerizzuti/eviso-financial-analysis", attivo: true },
         { label: "Bilanci eVISO", tipo: "Fonte", url: "https://eviso.ai/investor-relations/bilanci-e-relazioni/", attivo: true }
       ]
@@ -311,9 +313,9 @@ const SITE_DATA_IT = {
         "Advanced Statistics II, corso incentrato su inferenza causale ed econometria applicata in R, attraverso dati panel, variabili strumentali, difference in differences e regression discontinuity design.",
         "Predicting Crises, corso dedicato a teoria dei giochi, euristiche decisionali e mercati predittivi, con applicazioni alla previsione di crisi finanziarie, umanitarie e geopolitiche."
       ],
-      note: "Overseas Program" },
+    },
     { period: "Lug – Ott 2025", org: "BNL BNP Paribas - Torino", role: "Gestore Retail", locator: "2.3",
-      detail: "Gestivo autonomamente lo sportello presso la sede centrale BNL di Torino, con una media di 20 clienti assistiti al giorno.",
+      detail: "Gestione autonoma dello sportello nella filiale principale BNL di Torino, con una media di 20 clienti assistiti al giorno.",
       mobileBullets: [
         "Gestione autonoma dello sportello nella filiale principale di Torino, con una media di 20 clienti al giorno.",
         "Operazioni di cassa, bonifici nazionali e internazionali, cambio valuta, carte e conti correnti, con quadratura giornaliera della cassa e gestione degli accessi alle cassette di sicurezza.",
@@ -329,9 +331,9 @@ const SITE_DATA_IT = {
         "Operazioni di cassa, bonifici nazionali e internazionali, cambio valuta, carte e conti correnti, con quadratura giornaliera della cassa e gestione degli accessi alle cassette di sicurezza.",
         "Analisi delle esigenze dei clienti e segnalazione ai consulenti abilitati per mutui, prestiti, assicurazioni e investimenti."
       ],
-      note: "Esposizione a portfolio management" },
+      note: "Sportello e segnalazione ai consulenti" },
     { period: "Feb – Mag 2025", org: "Mercury Partners Ltd - Londra, UK (Remoto)", role: "Junior Financial Analyst Intern", locator: "2.4",
-      detail: "Seguivo le dinamiche che collegano investimenti in infrastrutture AI, data center, semiconduttori e spesa IT a società quotate, settori tecnologici ed ETF.",
+      detail: "Studio delle dinamiche che collegano investimenti in infrastrutture AI, data center, semiconduttori e spesa IT a società quotate, settori tecnologici ed ETF.",
       desktopBullets: [
         "Ricerca su società quotate ed ETF esposti a infrastrutture AI, semiconduttori e data center.",
         "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
@@ -342,8 +344,8 @@ const SITE_DATA_IT = {
         "Elaborazione in Excel di dati finanziari, di mercato e KPI aziendali raccolti tramite Bloomberg Terminal presso il Bloomberg Lab di Ca' Foscari.",
         "Report e presentazioni su capex dei produttori di chip, domanda di equipment e politiche industriali."
       ],
-      note: "Da remoto" },
-    { period: "Set 2021 – Lug 2024", org: "Università degli Studi di Torino", role: "Laurea triennale in Economia", locator: "2.5",
+    },
+    { period: "Set 2021 – Set 2024", org: "Università degli Studi di Torino", role: "Laurea triennale in Economia", locator: "2.5",
       detail: "Contabilità, microeconomia e macroeconomia, finanza aziendale, matematica finanziaria. Tesi sull'applicazione dell'intelligenza artificiale all'analisi di bilancio.",
       desktopBullets: [
         "Contabilità e analisi di bilancio.",
@@ -352,7 +354,7 @@ const SITE_DATA_IT = {
       ],
       note: "Relatore Prof. Devalle" },
     { period: "Giu – Ago 2022", org: "Areafit Cuesta Sport - Siviglia (ES)", role: "Receptionist Front Office", locator: "2.6",
-      detail: "Gestivo la reception di un centro fitness nel centro di Siviglia, con clientela internazionale, iscrizioni, accessi e prenotazioni delle lezioni.",
+      detail: "Gestione della reception di un centro fitness nel centro di Siviglia, con clientela internazionale, iscrizioni, accessi e prenotazioni delle lezioni.",
       desktopBullets: [
         "Gestione della reception di un centro fitness nel centro di Siviglia, con una clientela internazionale.",
         "Registrazione di iscrizioni, accessi e prenotazioni delle lezioni attraverso il software gestionale del centro.",
@@ -364,7 +366,19 @@ const SITE_DATA_IT = {
         "Gestione di incassi e pagamenti e assistenza alla clientela in presenza, per telefono e via email."
       ],
       note: "Prima esperienza di lavoro all'estero" },
-    { period: "Ott 2026 - Presente", org: "Banca Sella - Torino", role: "Commerciale Retail", locator: "2.7" }
+    { period: "Ott 2026 – Presente", org: "Banca Sella - Torino", role: "Commerciale Retail", locator: "2.7",
+      detail: "Attività di sportello e assistenza ai clienti su conti correnti, carte e prodotti di investimento.",
+      desktopBullets: [
+        "Operatività di sportello per i clienti della filiale.",
+        "Assistenza ai clienti su conti correnti e carte di pagamento.",
+        "Assistenza ai clienti sui prodotti di investimento."
+      ],
+      bullets: [
+        "Operatività di sportello per i clienti della filiale.",
+        "Assistenza ai clienti su conti correnti e carte di pagamento.",
+        "Assistenza ai clienti sui prodotti di investimento."
+      ],
+      note: "Sportello e prodotti retail" }
   ],
 
   contact: [
@@ -389,17 +403,16 @@ const SITE_DATA_EN = {
     notFound: "does not correspond to any page on this site."
   },
 
-
   projects: [
     {
       slug: "valutazioni-estreme", locator: "1.1",
       title: "CAPE and future S&P 500 returns",
-      subtitle: "Drawing on Shiller’s historical data from 1881 to 2026, the study analyses real returns over one, three, five, and ten year periods following episodes of particularly high CAPE levels.",
+      subtitle: "Drawing on Shiller’s historical data from 1881 to 2026, the study analyses real returns over one-, three-, five- and ten-year periods following episodes of particularly high CAPE levels.",
       category: "Markets", period: "July 2026", aggiornamento: "2026-07-03", role: "Individual project", status: "Completed", featured: true,
       stack: ["Python", "Codex", "Shiller series", "Bootstrap"],
       tools: ["python"],
       lastUpdate: "3 July 2026",
-      context: "Over the ten years ending in July 2026, US equities delivered an average real return of 11.3% per year, compared with a historical median of 7.0%. At the same time, the Shiller CAPE reached 39.5, placing market valuations in the 98.5th percentile of observations since 1881. The project looks at how US equities have performed after similarly elevated valuations and asks whether the returns of the past decade provide a reasonable benchmark for the next ten years. Since there is only one completed historical episode with a CAPE close to 40, during the dot com bubble, the analysis expands the sample to all observations in the highest CAPE decile. This threshold begins at 28.2 and provides 66 overlapping ten year periods for the analysis.",
+      context: "Over the ten years ending in July 2026, US equities delivered an average real return of 11.3% per year, compared with a historical median of 7.0%. At the same time, the Shiller CAPE reached 39.5, placing market valuations in the 98.5th percentile of observations since 1881. The project looks at how US equities have performed after similarly elevated valuations and asks whether the returns of the past decade provide a reasonable benchmark for the next ten years. Since there is only one completed historical episode with a CAPE close to 40, during the dot-com bubble, the analysis expands the sample to all observations in the highest CAPE decile. This threshold begins at 28.2 and provides 66 overlapping ten-year periods for the analysis.",
       approach: "The analysis measures real total returns over one, three, five and ten years following observations in the highest CAPE decile. It then uses three regression models to estimate returns over the subsequent decade based on CAPE, inverse CAPE and the Excess CAPE Yield. Because many of the historical periods overlap, a moving block bootstrap is used to account for the resulting dependence between observations. The analysis also includes an event study of six major valuation peaks, comparing the returns, maximum drawdowns and recovery times that followed each episode.",
       metrics: [
         { label: "CAPE today", value: "39.5", note: "98.5th percentile since 1881" },
@@ -407,8 +420,8 @@ const SITE_DATA_EN = {
         { label: "P(negative return)", value: "55%", note: "over 10 years, 36 cases out of 66" },
         { label: "Trailing decade", value: "+11.3%", note: "annualised real, July 2016–July 2026" }
       ],
-      results: "Historically, high CAPE levels have not necessarily been followed by immediate market losses, with the median real return after one year still reaching 9.9% within the highest valuation decile. Over a ten year period, however, the evidence becomes less favourable. The median real return falls to negative 0.4%, while 55% of the periods end with a real loss. The three regression models also point to expected returns below the 11.3% achieved over the most recent decade. Their estimates differ considerably, however, and the uncertainty around them remains too large to support a precise forecast.",
-      limitations: "The main limitation is the small number of genuinely independent historical precedents, as only one completed episode in the dataset reached a CAPE close to 40. Broadening the sample produces 66 ten year periods, but these observations overlap and therefore cannot be treated as separate historical experiments. The results are best interpreted as evidence of how valuations and subsequent returns have been related in the past, rather than as a precise forecast of future market performance.",
+      results: "Historically, high CAPE levels have not necessarily been followed by immediate market losses, with the median real return after one year still reaching 9.9% within the highest valuation decile. Over a ten-year horizon, however, the evidence becomes less favourable. The median real return falls to −0.4%, while 55% of the periods end with a real loss. The three regression models also point to expected returns below the 11.3% achieved over the most recent decade. Their estimates differ considerably, however, and the uncertainty around them remains too large to support a precise forecast.",
+      limitations: "The main limitation is the small number of genuinely independent historical precedents, as only one completed episode in the dataset reached a CAPE close to 40. Broadening the sample produces 66 ten-year periods, but these observations overlap and therefore cannot be treated as separate historical experiments. The results are best interpreted as evidence of how valuations and subsequent returns have been related in the past, rather than as a precise forecast of future market performance.",
       notes: [
         "Robert J. Shiller, Online Data, monthly series 1871–2026, downloaded 3 July 2026. CAPE begins in 1881 because it requires ten prior years of earnings.",
         "Excess CAPE Yield as defined by Shiller and his coauthors in 2020.",
@@ -437,27 +450,60 @@ const SITE_DATA_EN = {
       dataAsOf: "Shiller, downloaded 3 July 2026 (series 1871–2026)",
       links: [
         { label: "Analysis code", tipo: "GITHUB", url: "https://github.com/simonerizzuti/cape-next-decade", attivo: true },
-        { label: "Robert Shiller’s Historical Series", tipo: "Data", url: "https://shillerdata.com/", attivo: true }
+        { label: "Robert Shiller’s historical data", tipo: "Data", url: "https://shillerdata.com/", attivo: true }
       ]
     },
 
     {
       slug: "previdenza-vs-etf", locator: "1.2",
-      title: "Comparing pension plans and ETF investing for retirement planning",
-      subtitle: "This thesis compares pension funds and ETFs over a long term horizon, from the beginning of working life to retirement. It examines how taxation, employment conditions, and life expectancy can influence the choice beyond investment returns alone.",
-      category: "Pensions", period: "February 2026", role: "Master's thesis", status: "Completed", featured: false,
+      title: "Retirement planning strategies in Italy: a comparative analysis of supplementary pensions and private ETF investment",
+      subtitle: "The thesis compares a pension fund and an ETF from enrolment through retirement, for the same cost to the worker, and shows how much the employer contribution, the way of joining, taxation and life expectancy weigh on the outcome beyond returns.",
+      category: "Pensions", period: "Feb-Sep 2026", aggiornamento: "2026-12-08", role: "Master's thesis", status: "Completed", featured: false,
       stack: ["Excel", "COVIP", "MSCI", "INPS", "ISTAT"],
       tools: ["foglio"],
-      context: "Pension funds and ETFs provide two different ways to build wealth for retirement, each with its own advantages and trade offs. A pension fund offers tax benefits, may include an employer contribution and can provide a lifetime income, although access to the accumulated capital is more restricted. An ETF offers greater flexibility and allows the remaining wealth to be passed on to heirs, but it does not provide the same tax advantages or protect against the risk of exhausting the portfolio during retirement. A meaningful comparison therefore needs to consider not only investment returns, but also income, employment conditions, severance pay and the length of retirement.",
-      approach: "The model follows both strategies from the beginning of the saving period through retirement, applying the tax rules and payout structure that apply to each. Under the pension fund strategy, employee contributions and Italian severance pay, known as TFR, are paid into the fund. Under the ETF strategy, the same amount paid directly by the employee is invested in the portfolio, while TFR remains with the employer. The analysis compares both the income received during retirement and the wealth left to heirs, allowing the pension fund annuity and the ETF portfolio to be evaluated over the same period. The assumptions used in the model are based on institutional data, product terms and the legislation currently in force.",
+      lastUpdate: "8 December 2026",
+      context: "A pension fund offers tax benefits, can receive an employer contribution and turns the accumulated capital into a lifetime annuity, but it places tighter limits on access to the money paid in. An ETF keeps the wealth more readily available and can pass it on to heirs, but it offers neither the same tax benefits nor protection against running out of capital in retirement. The comparison therefore cannot rest on returns alone, and has to account for income, employment terms, Italian severance pay, known as TFR, and the length of retirement.",
+      approach: "The pension fund receives the employee contributions, the employer contribution and the TFR, while the ETF scenario invests the same net cost and the TFR stays with the employer until retirement. The Excel model, with 17 sheets and 4,050 formulas, follows both strategies year by year and applies the tax rules of each. At retirement the fund becomes a lifetime annuity, while the ETF capital funds withdrawals of the same amount for as long as it lasts. The comparison is repeated across 288 simulations, which cross three ways of joining, twelve salaries between 10,000 and 100,000 euros and eight enrolment ages between 25 and 60. Each scenario is read at the life span estimated from ISTAT tables, adding up the annuity payments received from the fund and, for the ETF, the withdrawals plus the capital left to heirs. When the fund overtakes the ETF within a year of that age, the case is classed as a draw, because the verdict depends on how long one lives.",
       metrics: [
-        { label: "Comparison", value: "Fund vs ETF", note: "outlay held constant" },
-        { label: "Model", value: "Excel", note: "deterministic, net cash flows" },
-        { label: "Data sources", value: "COVIP MSCI INPS", note: "lines, index, coefficients" },
-        { label: "Legal basis", value: "D.Lgs. 252/2005", note: "with the TUIR and the 2026 budget law" }
+        { label: "Simulations", value: "288", note: "3 ways of joining, 12 salaries, 8 enrolment ages" },
+        { label: "With the employer contribution", value: "93 of 96", note: "cases favour the fund, none favour the ETF" },
+        { label: "By bank transfer", value: "54 of 96", note: "cases favour the fund, 20 favour the ETF" },
+        { label: "Assumed returns", value: "4.51% and 8.69%", note: "fund and ETF, annual averages 2005-2024" }
       ],
-      results: "Employer contributions make the pension fund more attractive in many of the scenarios considered, while a shorter retirement generally leaves a larger share of the ETF portfolio available to heirs. The outcome also changes with income and the age at which contributions begin, which can shift the relative advantage from one strategy to the other. Rather than identifying one option as universally better, the model shows the conditions under which each approach produces the more favourable outcome. Full results will be published after the thesis defence in October 2026.",
-      limitations: "The model assumes constant returns and does not include inflation, while the effect of the sequence of returns is examined separately. During retirement, the capital is assumed to be invested in government bonds with short maturities, so market fluctuations are not included in this stage of the simulation. Early withdrawals are considered in the discussion but are not modelled, while full redemption is excluded from the analysis. Tax treatment reflects the rules in force in 2026 and may therefore change over time.",
+      results: "With the employer contribution and payroll deduction, the fund prevails in 93 of 96 scenarios, with 3 draws and no case favouring the ETF, even though its assumed return is 4.51% against 8.69% for the ETF. The employer contribution and the tax saving lower the cost to the worker and offset the gap in returns. Without the employer contribution the cases favouring the fund fall to 71, and to 54 when contributions are paid by bank transfer, while the ETF prevails in 20 scenarios, mostly with enrolment at 25 and 30, where the long accumulation period magnifies its higher return. The tax advantage does not always grow with income, because it also depends on employee tax credits, so much so that without the employer contribution the fund prevails at every enrolment age with a gross salary of 40,000 euros. In retirement the outcome also depends on life span, because the annuity lasts for life while the ETF capital can run out or pass to heirs.",
+      limitations: "Returns are held constant at their 2005-2024 averages, amounts are nominal and not discounted, and the taxation of the annuity follows a simplified calculation, so the margins should be read in light of these assumptions, especially when they are small. The effect of market swings and of their order over time is analysed separately, without estimating the probability of the final outcomes. The simulations describe a private-sector employee with a continuous career and uninterrupted contributions, while self-employed workers, public employees and taxpayers under the flat-rate regime fall outside the model. The counts in the maps refer to the scenarios studied and do not indicate what share of workers would be better off in the fund. Finally, the tax treatment reflects the rules in force in 2026 and may change over time.",
+      images: [
+        {
+          src: "assets/previdenza-vs-etf/due-strade-en.png", w: 2340, h: 1170,
+          tab: "The two paths",
+          alt: "Three-step diagram comparing a pension fund and an ETF. When contributing, the fund has the advantage because contributions are deductible and reduce income tax, while the ETF is funded with money already taxed. While invested, the ETF has the advantage because it earns more and the 26% tax is paid only on sale, while the fund adds the employer contribution and TFR but earns less. In retirement the fund pays a lifetime annuity and the ETF allows withdrawals with the rest going to heirs, and which one prevails depends on how long the person lives.",
+          caption: "The fund has the advantage when contributing, the ETF while invested, and in retirement the outcome depends on how long one lives."
+        },
+        {
+          src: "assets/previdenza-vs-etf/mappa-p1-en.png", w: 2340, h: 1170,
+          tab: "With employer",
+          alt: "The map crosses twelve salaries and eight enrolment ages and shows in each cell the fund's margin over the ETF in thousands of euros. With the employer contribution and payroll deduction every cell shows a positive margin for the fund, from about 2,100 to 511,500 euros, and three count as draws.",
+          caption: "With the employer contribution and payroll deduction the fund prevails in 93 of 96 cases, and the 3 draws involve enrolment at 25 with salaries between 50,000 and 60,000 euros."
+        },
+        {
+          src: "assets/previdenza-vs-etf/mappa-p2-en.png", w: 2340, h: 1170,
+          tab: "Without employer",
+          alt: "The same map with payroll deduction but no employer contribution. 71 cases favour the fund, 19 are draws and 6 favour the ETF, all with enrolment at 25.",
+          caption: "Without the employer contribution the cases favouring the fund fall to 71, with 19 draws and 6 cases favouring the ETF, all with enrolment at 25."
+        },
+        {
+          src: "assets/previdenza-vs-etf/mappa-p3-en.png", w: 2340, h: 1170,
+          tab: "By bank transfer",
+          alt: "The same map with contributions paid by bank transfer, which leaves only the deduction. 54 cases favour the fund, 22 are draws and 20 favour the ETF, concentrated among the youngest enrolments.",
+          caption: "With contributions paid by bank transfer only the deduction remains, and the fund prevails in 54 cases while the ETF wins 20, mostly among enrolments at 25 and 30."
+        }
+      ],
+      dataAsOf: "thesis submitted in September 2026, 2026 tax rules",
+      links: [
+        { label: "Full thesis, in Italian", tipo: "PDF, 118 pages", url: "docs/previdenza-vs-etf-tesi.pdf", attivo: true },
+        { label: "Calculation model", tipo: "Excel, 17 sheets", url: "docs/previdenza-vs-etf-modello.xlsx", attivo: true },
+        { label: "Interactive simulator", tipo: "Web", url: "simulatore-previdenza.html", attivo: true }
+      ],
       notes: [
         "Legislative Decree 252 of 5 December 2005, on supplementary pension schemes.",
         "COVIP annual report, net returns by investment line.",
@@ -474,7 +520,7 @@ const SITE_DATA_EN = {
       tools: ["python", "claude", "obsidian"],
       lastUpdate: "19 May 2026",
       context: "Developed as the final project for the Predicting Crises course at the Geneva Graduate Institute, the analysis estimates the price of Bitcoin on 31 December 2030 by combining human expectations with an AI forecast. The human component comes from a prediction market in which 72 participants choose among several possible price ranges, while the AI component produces a separate probability distribution from historical data. The two forecasts are then combined to determine which price range emerges as the most likely outcome.",
-      approach: "Claude Code was used as the main development environment, with TimesFM from Google DeepMind integrated as the time series forecasting model. TimesFM uses the most recent 1,024 days of Bitcoin prices to generate a point forecast for 2030. At such a long horizon, however, its prediction intervals collapse, so uncertainty is reconstructed from the historical volatility of Bitcoin returns and allocated across five price ranges. The resulting distribution is then adjusted using ten structural factors documented in the project archive, including regulation, ETF demand and the halving cycle, with each factor translated into a likelihood ratio. In the final step, the adjusted AI distribution is combined with the prediction market distribution using equal weights in log odds space.",
+      approach: "Claude Code was used as the main development environment, with TimesFM from Google DeepMind integrated as the time series forecasting model. TimesFM uses the most recent 1,024 days of Bitcoin prices to generate a point forecast for 2030. At such a long horizon, however, its prediction intervals collapse, so uncertainty is reconstructed from the historical volatility of Bitcoin returns and allocated across five price ranges. The resulting distribution is then adjusted using ten structural factors documented in the project archive, including regulation, ETF demand and the halving cycle, with each factor translated into a likelihood ratio. In the final step, the adjusted AI distribution is combined with the prediction market distribution using equal weights in log-odds space.",
       metrics: [
         { label: "Horizon", value: "31 December 2030", note: "forecast across five price ranges" },
         { label: "Structural factors", value: "10", note: "each documented and converted into likelihood ratios" },
@@ -482,7 +528,7 @@ const SITE_DATA_EN = {
         { label: "Final result", value: "66%", note: "between 75 and 150 thousand dollars" }
       ],
       results: "The 72 participants place 86.6% of the collective probability between 75 and 150 thousand dollars, while the AI model produces a markedly different distribution. It assigns 28.0% to the same range and places 40.4% below 75 thousand dollars. Once the two forecasts are combined with equal weights, the range preferred by participants remains the most likely outcome, although its probability falls to 66%. The final distribution assigns a further 15% below 75 thousand dollars, 14% between 150 and 275 thousand, and the remaining 5% above 275 thousand.",
-      limitations: "The likelihood ratios assigned to the ten structural factors are based on informed judgement rather than estimates derived directly from data, so different assumptions would lead to a different distribution. The final combination also brings together forecasts built from different sources of information and should not be interpreted as a single statistical model. The human component comes from an eighteen day exercise with no real money at stake, meaning that the 86.6% concentration in one range may partly reflect participants converging on similar expectations rather than forming fully independent views. TimesFM relies only on historical prices, while the forecast extends more than four and a half years into the future, so the final distribution is best understood as a scenario conditional on the chosen assumptions rather than a calibrated estimate of Bitcoin’s future price.",
+      limitations: "The likelihood ratios assigned to the ten structural factors are based on informed judgement rather than estimates derived directly from data, so different assumptions would lead to a different distribution. The final combination also brings together forecasts built from different sources of information and should not be interpreted as a single statistical model. The human component comes from an eighteen-day exercise with no real money at stake, meaning that the 86.6% concentration in one range may partly reflect participants converging on similar expectations rather than forming fully independent views. TimesFM relies only on historical prices, while the forecast extends more than four and a half years into the future, so the final distribution is best understood as a scenario conditional on the chosen assumptions rather than a calibrated estimate of Bitcoin’s future price.",
       images: [
         {
           src: "assets/bitcoin-2030/forecast-infographic.svg", w: 1170, h: 585,
@@ -524,7 +570,7 @@ const SITE_DATA_EN = {
       metrics: [
         { label: "Replication", value: "0.00254", note: "identical to the published coefficient" },
         { label: "Polity interaction", value: "p = 0.419", note: "continuous measure, 3,858 observations" },
-        { label: "Original measure", value: "p = 0.872", note: "replicated coefficient: 0.00043" },
+        { label: "Original measure", value: "p = 0.872", note: "replicated coefficient 0.00043" },
         { label: "Anderson–Rubin test", value: "p = 0.489", note: "zero remains in the projected set" }
       ],
       results: "The replication recovers the positive relationship between food aid and civil conflict reported in the original study, while the placebo test for conflict between states continues to show no effect. In the extension, the point estimate suggests that the impact of aid may become weaker as political institutions become more democratic, but the interaction is estimated too imprecisely to establish a reliable difference across regimes. The conclusion remains unchanged when institutional quality is measured at different points in time or defined using alternative indicators. The binary measure used in the original paper leads to the same result and provides no clear evidence of heterogeneity. Overall, the analysis reproduces the published average effect but does not find sufficiently strong evidence that it differs between autocracies and democracies.",
@@ -534,14 +580,14 @@ const SITE_DATA_EN = {
         "The original paper's heterogeneity test is in its Table 12, column 4.",
         "Paul Christian and Christopher Barrett, Revisiting the Effect of Food Aid on Conflict, 2017.",
         "Matthew Ribar, Feeding Conflict?, Journal of Global Security Studies, 2025.",
-        "Statistics for International Relations Research II, Geneva Graduate Institute."
+        "Advanced Statistics II course, Geneva Graduate Institute."
       ],
       images: [
         {
           src: "assets/aiuti-alimentari-conflitti/replica.png", w: 1168, h: 708,
           tab: "The replication holds",
           alt: "The chart compares the estimates for civil conflict, conflict of any type and conflict between states with the values published by Nunn and Qian. The red crosses nearly overlap the first two estimates, while the placebo remains close to zero.",
-          caption: "The replication uses the full sample from the original study and recovers the published estimates for civil conflict and conflict of any type. The red crosses mark the values reported in the article, while the final row shows the placebo for conflict between states, which remains null."
+          caption: "The replication uses the full sample from the original study and recovers the published estimates for civil conflict and conflict of any type. The red crosses mark the values reported in the article, while the final row shows the placebo for conflict between states, which shows no effect."
         },
         {
           src: "assets/aiuti-alimentari-conflitti/regime.png", w: 1168, h: 708,
@@ -564,9 +610,9 @@ const SITE_DATA_EN = {
       ],
       dataAsOf: "AEA replication archive for Nunn and Qian 2014, panel 1971–2006",
       links: [
-        { label: "Extended Paper", tipo: "PDF, 10 pages", url: "docs/aiuti-alimentari-conflitti-paper.pdf", attivo: true },
+        { label: "Extended paper", tipo: "PDF, 10 pages", url: "docs/aiuti-alimentari-conflitti-paper.pdf", attivo: true },
         { label: "Analysis code", tipo: "GITHUB", url: "https://github.com/simonerizzuti/food-aid-conflict", attivo: true },
-        { label: "Original AEA Article", tipo: "Source", url: "https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630", attivo: true }
+        { label: "Original article (AEA)", tipo: "Source", url: "https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630", attivo: true }
       ]
     },
 
@@ -586,26 +632,25 @@ const SITE_DATA_EN = {
         { label: "Identical readings", value: "10 of 16", note: "same value to the second decimal" },
         { label: "Where the conclusion changes", value: "1 ratio", note: "the debt ratio" }
       ],
-      results: "Between 2021 and 2022, eVISO nearly tripled its revenue but moved from a profit to a net loss, despite remaining profitable at the operating level. The 2026 review shows that GPT-4o produces the same value as the independent calculation in ten of sixteen cases across 2022 and 2023, although some of these ratios were already reported in the documents provided to the model. Three differences are explained by the denominator selected for ROS and capital turnover, meaning they reflect alternative definitions rather than calculation errors. A more significant issue appears in the debt ratio, where the model considers only long term liabilities and therefore describes the company as having relatively low debt. Once current liabilities are included, total liabilities exceed equity by more than two and a half times, leading to a substantially different interpretation. One liquidity figure also cannot be reproduced from the available data. Overall, the model performs most consistently when both the inputs and the formula are clearly defined, while reliability declines when it must independently choose and justify the appropriate analytical method.",
+      results: "Between 2021 and 2022, eVISO nearly tripled its revenue but moved from a profit to a net loss, despite remaining profitable at the operating level. The 2026 review shows that GPT-4o produces the same value as the independent calculation in ten of sixteen cases across 2022 and 2023, although some of these ratios were already reported in the documents provided to the model. Three differences are explained by the denominator selected for ROS and capital turnover, meaning they reflect alternative definitions rather than calculation errors. A more significant issue appears in the debt ratio, where the model considers only long-term liabilities and therefore describes the company as having relatively low debt. Once current liabilities are included, total liabilities are more than two and a half times equity, leading to a substantially different interpretation. One liquidity figure also cannot be reproduced from the available data. Overall, the model performs most consistently when both the inputs and the formula are clearly defined, while reliability declines when it must independently choose and justify the appropriate analytical method.",
       limitations: "The findings are based on a single company and cannot be generalised to financial statement analysis as a whole, particularly because eVISO has relatively simple accounts and carries no inventory. Some of the ratios requested from GPT-4o were also already included in the reports it received, making it difficult to determine whether the model calculated them independently or extracted the published values. A more controlled comparison would therefore rely only on the statutory financial statements or use a company that does not publish the ratios being tested. The analysis also reflects the capabilities of the model available when the thesis was written, while the 2026 extension uses more advanced tools to make each calculation transparent, verifiable and reproducible.",
       notes: [
         "Supervisor Professor Alain Devalle, University of Turin, academic year 2023/24.",
         "eVISO S.p.A., Financial Statements at 30 June 2022 and Financial Statements at 30 June 2023, section of the management report covering the company’s earnings, capital structure and financial position.",
-        "The restated statements were published by eVISO, while I completed the ratio calculations, the commentary and the 2026 extension."
+        "The reclassified statements were published by eVISO, while I completed the ratio calculations, the commentary and the 2026 extension."
       ],
-      // Four figures. The first three describe the company, the fourth the
-      // comparison between the traditional method and the model on the same years.
+
       images: [
         {
           src: "assets/eviso-analisi-bilancio/ricavi-e-risultato.png", w: 1170, h: 598,
           tab: "Revenue and net result",
-          alt: "The chart tracks eVISO revenue and net result from 2021 to 2023, showing revenue rising from 75.7 to 224.9 million euro while a profit of 1.33 million gives way to two consecutive losses.",
+          alt: "The chart tracks eVISO revenue and net result from 2021 to 2023, showing revenue rising from 75.7 to 224.9 million euros while a profit of 1.33 million gives way to two consecutive losses.",
           caption: "Revenue almost trebles between 2021 and 2023, but the company moves from profit to two consecutive losses, so higher sales do not translate into stronger profitability."
         },
         {
           src: "assets/eviso-analisi-bilancio/cascata-2022.png", w: 1170, h: 598,
           tab: "Financial year 2022",
-          alt: "The waterfall chart traces the 2022 result from 7.13 million euro of value added, through personnel costs, depreciation, other items, interest and tax, to a net loss of 1.10 million.",
+          alt: "The waterfall chart traces the 2022 result from 7.13 million euros of value added, through personnel costs, depreciation, other items, interest and tax, to a net loss of 1.10 million.",
           caption: "eVISO remains profitable before tax in 2022, but the tax charge exceeds that profit and leaves the company with a net loss."
         },
         {
@@ -623,10 +668,10 @@ const SITE_DATA_EN = {
       ],
       dataAsOf: "eVISO S.p.A. financial statements at 30 June 2022 and 30 June 2023",
       links: [
-        { label: "BSc Thesis", tipo: "PDF, 40 pages", url: "docs/eviso-analisi-bilancio-tesi.pdf", attivo: true },
-        // attivo: false finché il repository non è pubblico. I link morti non si pubblicano.
+        { label: "BSc thesis", tipo: "PDF, 40 pages", url: "docs/eviso-analisi-bilancio-tesi.pdf", attivo: true },
+
         { label: "Verification code", tipo: "GITHUB", url: "https://github.com/simonerizzuti/eviso-financial-analysis", attivo: true },
-        { label: "eVISO Annual Reports", tipo: "Source", url: "https://eviso.ai/investor-relations/bilanci-e-relazioni/", attivo: true }
+        { label: "eVISO annual reports", tipo: "Source", url: "https://eviso.ai/investor-relations/bilanci-e-relazioni/", attivo: true }
       ]
     }
   ],
@@ -652,9 +697,9 @@ const SITE_DATA_EN = {
         "Advanced Statistics II, focused on causal inference and applied econometrics in R through panel data methods, instrumental variables, difference in differences and regression discontinuity design.",
         "Predicting Crises, focused on game theory, decision heuristics and prediction markets, with applications to forecasting financial, humanitarian and geopolitical crises."
       ],
-      note: "Overseas Program" },
-    { period: "Jul – Oct 2025", org: "BNL BNP Paribas - Turin (IT)", role: "Retail Banker", locator: "2.3",
-      detail: "Managed counter operations independently at BNL's Turin headquarters, serving an average of 20 to 30 clients each day.",
+    },
+    { period: "Jul – Oct 2025", org: "BNL BNP Paribas - Turin (IT)", role: "Retail Relationship Manager", locator: "2.3",
+      detail: "Managed counter operations independently at BNL's main Turin branch, serving an average of 20 clients a day.",
       desktopBullets: [
         "Independently managed counter operations at BNL’s main Turin branch, serving around 20 clients a day.",
         "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
@@ -670,7 +715,7 @@ const SITE_DATA_EN = {
         "Handled cash transactions, domestic and international transfers, foreign exchange, cards and current accounts, balancing my cash drawer daily and controlling access to safe deposit boxes.",
         "Identified client needs and made referrals to the qualified advisers for mortgages, loans, insurance and investments."
       ],
-      note: "Exposure to portfolio management" },
+      note: "Counter work and referrals to advisers" },
     { period: "Feb – May 2025", org: "Mercury Partners Ltd - London, UK (Remote)", role: "Junior Financial Analyst Intern", locator: "2.4",
       detail: "Tracked how investment in AI infrastructure, data centres, semiconductors and IT spending affected listed companies, technology sectors and ETFs.",
       desktopBullets: [
@@ -682,9 +727,8 @@ const SITE_DATA_EN = {
         "Researched listed companies and ETFs exposed to AI infrastructure, semiconductors and data centres.",
         "Analysed financial and market data and company KPIs in Excel, using data sourced through Bloomberg Terminal at Ca' Foscari’s Bloomberg Lab.",
         "Produced reports and presentations on chipmakers’ capex, semiconductor equipment demand and industrial policy."
-      ],
-      note: "Remote" },
-    { period: "Sep 2021 – Jul 2024", org: "University of Turin (IT)", role: "BSc in Economics", locator: "2.5",
+      ] },
+    { period: "Sep 2021 – Sep 2024", org: "University of Turin (IT)", role: "BSc in Economics", locator: "2.5",
       detail: "Accounting, microeconomics and macroeconomics, corporate finance, financial mathematics. Thesis on applying artificial intelligence to financial statement analysis.",
       desktopBullets: [
         "Accounting and financial statement analysis.",
@@ -693,7 +737,7 @@ const SITE_DATA_EN = {
       ],
       note: "Supervisor Prof. Devalle" },
     { period: "Jun – Aug 2022", org: "Areafit Cuesta Sport - Seville (ES)", role: "Front Office Receptionist", locator: "2.6",
-      detail: "Managed front desk operations at a busy fitness center in central Seville, providing support to an international clientele.",
+      detail: "Managed front desk operations at a fitness centre in central Seville, providing support to an international clientele.",
       desktopBullets: [
         "Worked at the front desk of a fitness centre in central Seville, assisting an international clientele.",
         "Managed memberships, customer access and class bookings through the centre’s management system.",
@@ -705,7 +749,19 @@ const SITE_DATA_EN = {
         "Handled payments and responded to customer enquiries in person, by phone and by email."
       ],
       note: "First work experience abroad" },
-    { period: "Oct 2026 to present", org: "Banca Sella - Turin (IT)", role: "Retail Banker", locator: "2.7" }
+    { period: "Oct 2026 – Present", org: "Banca Sella - Turin (IT)", role: "Retail Banker", locator: "2.7",
+      detail: "Counter operations and client support on current accounts, cards and investment products.",
+      desktopBullets: [
+        "Counter operations for branch clients.",
+        "Client support on current accounts and payment cards.",
+        "Client support on investment products."
+      ],
+      bullets: [
+        "Counter operations for branch clients.",
+        "Client support on current accounts and payment cards.",
+        "Client support on investment products."
+      ],
+      note: "Counter and retail products" }
   ],
 
   contact: [
@@ -719,7 +775,6 @@ const SITE_DATA_EN = {
 
 const SITE_DATA = { it: SITE_DATA_IT, en: SITE_DATA_EN };
 
-/* --- Etichette dell'interfaccia ------------------------------------------ */
 const UI = {
   it: {
     nav: ["Home", "Percorso", "Progetti", "Contatti"],
@@ -767,15 +822,8 @@ const UI = {
   }
 };
 
-/* Le rotte hanno slug italiani in entrambe le lingue, così un link condiviso
-   resta valido qualunque lingua abbia scelto chi lo apre. */
 const ROUTES = ["percorso", "progetti", "contatti"];
 
-/* Gli strumenti mostrati come quadratini sotto il titolo di ogni scheda. Il nome
-   è lo stesso nelle due lingue, perché sono nomi propri, quindi la tabella è una
-   sola. I file stanno in assets/icone/ e li prepara lavorazione/_strumenti/icone.py.
-   Il foglio di calcolo è disegnato invece che scaricato: il logo di Excel è un
-   marchio Microsoft e le raccolte libere lo hanno tolto. */
 const TOOLS = {
   python:     { file: "python.svg",     label: "Python" },
   r:          { file: "r.svg",          label: "R" },

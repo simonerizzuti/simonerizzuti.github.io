@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulatore fondo pensione o ETF, Simone Rizzuti</title>
+<meta name="description" content="Simulatore interattivo del modello della tesi magistrale di Simone Rizzuti, fondo pensione ed ETF a confronto.">
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="alternate icon" href="favicon-96.png" sizes="96x96" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="simulatore/simulatore.css">
+</head>
+<body>
+<a class="sim-salta" href="#sim-contenuto" data-t="salta">Vai al simulatore</a>
+
+<header class="sim-top">
+  <div class="sim-top-in">
+    <a class="sim-marchio" href="index.html#/progetti/previdenza-vs-etf" aria-label="Simone Rizzuti">Simone Rizzuti</a>
+    <a class="sim-indietro" href="index.html#/progetti/previdenza-vs-etf">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-t="indietro">Torna al progetto</span>
+    </a>
+    <div class="sim-apri sim-apri-barra" role="group">
+      <button type="button" class="sim-apri-bt" data-apri="dlg-vita" aria-haspopup="dialog"><span data-t="tabTitolo">E se si vivesse meno o più a lungo</span></button>
+      <button type="button" class="sim-apri-bt" data-apri="dlg-metodo" aria-haspopup="dialog"><span data-t="metodoTitolo">Come funziona il calcolo</span></button>
+    </div>
+    <div class="sim-lingue" role="group" aria-label="Lingua">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="it">IT</button>
+    </div>
+  </div>
+</header>
+
+<main id="sim-contenuto" class="sim">
+  <section class="sim-intro">
+    <div>
+      <p class="sim-kicker" data-t="kicker">Simulatore · Tesi magistrale</p>
+      <h1 data-t="titolo">Fondo pensione o ETF? Il confronto con i propri numeri</h1>
+    </div>
+    <p class="sim-lead" data-t="lead">Il modello Excel della tesi, reso interattivo. A parità di spesa, quale strada restituisce di più.</p>
+    <p class="sim-avvertenza" data-t="avvertenza">Simulazione a scopo illustrativo, con le ipotesi fiscali in vigore nel 2026. Non è una consulenza finanziaria o previdenziale.</p>
+    <div class="sim-apri sim-apri-intro" role="group">
+      <button type="button" class="sim-apri-bt" data-apri="dlg-vita" aria-haspopup="dialog"><span data-t="tabTitolo">E se si vivesse meno o più a lungo</span></button>
+      <button type="button" class="sim-apri-bt" data-apri="dlg-metodo" aria-haspopup="dialog"><span data-t="metodoTitolo">Come funziona il calcolo</span></button>
+    </div>
+  </section>
+
+  <div class="sim-layout">
+    <form class="sim-pannello" id="sim-form" novalidate>
+      <div class="sim-pannello-testa">
+        <h2 data-t="parametri">I dati di partenza</h2>
+        <button type="button" class="sim-link" id="sim-reset" data-t="reset">Ripristina</button>
+      </div>
+      <div id="sim-controlli-base"></div>
+      <div class="sim-campo">
+        <span class="sim-etichetta" id="busta-lbl" data-t="bustaPaga">Come si versa nel fondo</span>
+        <div class="sim-segmenti" role="radiogroup" aria-labelledby="busta-lbl">
+          <button type="button" role="radio" data-busta="1" data-t="busta1">Busta paga</button>
+          <button type="button" role="radio" data-busta="0" data-t="busta0">Bonifico</button>
+        </div>
+      </div>
+      <details class="sim-avanzate">
+        <summary>
+          <span data-t="avanzate">Ipotesi di mercato</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <p class="sim-nota" data-t="avanzateNota">I valori iniziali sono quelli della tesi, ricavati da vent'anni di dati MSCI, COVIP e Crédit Agricole Vita.</p>
+        <div id="sim-controlli-avanzati"></div>
+        <div class="sim-campo">
+          <label class="sim-etichetta" for="sim-aliq" data-t="aliqContributi">Contributi previdenziali del lavoratore</label>
+          <select id="sim-aliq">
+            <option value="0.0919">9,19%</option>
+            <option value="0.0949">9,49%</option>
+          </select>
+        </div>
+      </details>
+    </form>
+
+    <div class="sim-risultati">
+      <section class="sim-verdetto" id="sim-verdetto" aria-live="polite">
+        <p class="sim-kicker" id="v-kicker"></p>
+        <h2 id="v-titolo"></h2>
+        <p id="v-testo"></p>
+      </section>
+
+      <section class="sim-kpi" aria-label="Riepilogo">
+        <article>
+          <h3 data-t="passo1">Spesa di tasca propria</h3>
+          <p class="sim-cifra" id="p1-cifra"></p>
+          <p class="sim-nota" id="p1-testo"></p>
+        </article>
+        <article>
+          <h3 id="p2-titolo"></h3>
+          <div class="sim-barre" id="p2-barre"></div>
+        </article>
+        <article>
+          <h3 id="p3-titolo"></h3>
+          <div class="sim-barre" id="p3-barre"></div>
+        </article>
+      </section>
+
+      <section class="sim-grafico">
+        <div class="sim-grafico-testa">
+          <div class="sim-schede" role="tablist">
+            <button type="button" role="tab" data-vista="pensione" data-t="tabPensione">In pensione</button>
+            <button type="button" role="tab" data-vista="accumulo" data-t="tabAccumulo">Prima della pensione</button>
+          </div>
+          <ul class="sim-legenda">
+            <li class="fp" data-t="fp">Fondo pensione</li>
+            <li class="etf" id="leg-etf"></li>
+          </ul>
+        </div>
+        <p class="sim-nota" id="g-nota"></p>
+        <div class="sim-svg" id="g-grafico" role="img"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <dialog class="sim-dialogo" id="dlg-vita" aria-labelledby="dlg-vita-t">
+    <div class="sim-dialogo-testa"><h2 id="dlg-vita-t" data-t="tabTitolo">E se si vivesse meno o più a lungo</h2><button type="button" class="sim-dialogo-x" data-chiudi><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+      <p class="sim-nota" id="tab-nota"></p>
+      <div class="sim-tabella-scorri">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" data-t="colEta">Età</th>
+              <th scope="col" data-t="fp">Fondo pensione</th>
+              <th scope="col" data-t="etf">ETF</th>
+              <th scope="col" class="sim-col-diff" data-t="colDiff">Vantaggio</th>
+              <th scope="col" data-t="colConv">Conviene</th>
+            </tr>
+          </thead>
+          <tbody id="tab-corpo"></tbody>
+        </table>
+      </div>
+
+  </dialog>
+
+  <dialog class="sim-dialogo" id="dlg-metodo" aria-labelledby="dlg-metodo-t">
+    <div class="sim-dialogo-testa"><h2 id="dlg-metodo-t" data-t="metodoTitolo">Come funziona il calcolo</h2><button type="button" class="sim-dialogo-x" data-chiudi><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+      <ol class="sim-metodo">
+        <li data-t="m1"></li>
+        <li data-t="m2"></li>
+        <li data-t="m3"></li>
+        <li data-t="m4"></li>
+      </ol>
+      <p class="sim-nota sim-verifica" data-t="verifica"></p>
+      <p class="sim-nota sim-firma">Simone Rizzuti · <span data-t="piede">Tesi magistrale, Università Ca' Foscari Venezia, relatrice Prof.ssa Agar Brugiavini</span></p>
+
+  </dialog>
+</main>
+
+<footer class="sim-piede">
+  <p>Simone Rizzuti · <span data-t="piede">Tesi magistrale, Università Ca' Foscari Venezia, relatrice Prof.ssa Agar Brugiavini</span></p>
+</footer>
+
+<script src="simulatore/motore.js"></script>
+<script src="simulatore/simulatore.js"></script>
+</body>
+</html>

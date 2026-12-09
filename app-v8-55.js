@@ -1,14 +1,5 @@
-/* ==========================================================================
-   Router e rendering del sito.
-   Nessuna dipendenza: legge da data.js e scrive dentro #app.
-   Le rotte sono in hash (#/progetti/valutazioni-estreme) così il sito
-   funziona anche su un hosting statico senza riscritture lato server.
-   ========================================================================== */
-
 (function () {
   "use strict";
-
-  /* ---------------------------------------------------------------- utils */
 
   function esc(v) {
     if (v === null || v === undefined) return "";
@@ -20,8 +11,8 @@
   var state = {
     route: "/",
     menuOpen: false,
-    filter: null,          // null = tutte le categorie
-    lang: null             // null = non ancora scelta
+    filter: null,
+    lang: null
   };
 
   var STORAGE_KEY = "riz-lang";
@@ -30,7 +21,7 @@
     try {
       var saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "it" || saved === "en") return saved;
-    } catch (e) { /* localStorage non disponibile: si prosegue */ }
+    } catch (e) {  }
     var nav = (navigator.language || "it").slice(0, 2).toLowerCase();
     return nav === "it" ? "it" : "en";
   }
@@ -38,8 +29,6 @@
   function lang() { return state.lang || "it"; }
   function d() { return SITE_DATA[lang()]; }
   function t() { return UI[lang()]; }
-
-  /* --------------------------------------------------------------- routing */
 
   function parts() { return state.route.split("/").filter(Boolean); }
 
@@ -93,25 +82,18 @@
       '<path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7"/></svg>';
   }
 
-  /* La freccia del ritorno ai progetti, disegnata e non costruita con la
-     geometria dei bordi: a riposo si vede la sola punta, al passaggio la
-     asta cresce dalla punta e la freccia diventa intera. */
   function iconArrowLeft() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M11 18l-6-6 6-6"/>' +
       '<path class="go-asta" d="M5 12h14"/></svg>';
   }
 
-  /* La stessa freccia al contrario, per il salto al progetto successivo. */
   function iconArrowRight() {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M13 6l6 6-6 6"/>' +
       '<path class="go-asta" d="M5 12h14"/></svg>';
   }
 
-  /* Gli attributi del ritorno ai progetti. Nella pagina unica della V5 la
-     sezione si chiama l2-projects, come la usa la voce Progetti del menu;
-     nelle varianti classiche si naviga all'indirizzo dei progetti. */
   function linkProgetti() {
     if (ledgerlyMode()) return 'class="go-progetti" href="#l2-projects" data-scroll="l2-projects"';
     return 'class="go-progetti" ' + sectionLink("progetti", "#/progetti");
@@ -138,8 +120,6 @@
     return ui.titles[c.page];
   }
 
-  /* ------------------------------------------------------------ componenti */
-
   function railNote(summary, inner) {
     return '<details data-note open>' +
              '<summary>' + esc(summary) + '</summary>' +
@@ -147,9 +127,6 @@
            '</details>';
   }
 
-  /* Gli strumenti sotto al titolo della scheda, scritti per nome e non come
-     logo. Un logo va riconosciuto, un nome si legge e basta, e sono gli stessi
-     riquadretti che stavano nella pagina Profilo, tolta il 23 agosto 2026. */
   function strumenti(p) {
     var elenco = (p.tools || []).map(function (k) { return TOOLS[k]; })
                                 .filter(Boolean);
@@ -184,8 +161,6 @@
     }).join("") + '</div>';
   }
 
-  /* ----------------------------------------------------------------- header */
-
   function renderHeader() {
     if (ledgerlyMode()) return renderLedgerlyHeader();
     var c = current(), ui = t();
@@ -218,6 +193,9 @@
   }
 
   function renderLedgerlyHeader() {
+
+    var hcPagina = current().page;
+    if (window.HomeClean && hcPagina !== "404") return window.HomeClean.header(lang(), d(), hcPagina === "progetto");
     var italian = lang() === "it";
     var labels = italian
       ? ["Home", "Progetti", "Esperienze", "Competenze", "Contatti"]
@@ -346,14 +324,9 @@
     '</article>';
   }
 
-  /* ------------------------------------------------------------------ G
-     Le quattro proposte per riprogettare Progetti selezionati dentro G.
-     Il pulsante Base del selettore riporta la composizione identica a H. */
-
   function gStatoPeriodo(p, italian) {
     var inCorso = p.status === "In lavorazione" || p.status === "In progress";
-    /* Per la tesi previdenza la data esce e resta la sola dicitura In corso,
-       come voluto da Simone. Il progetto è in corso senza mese dichiarato. */
+
     var senzaData = p.slug === "previdenza-vs-etf";
     return {
       periodo: senzaData ? "" : (inCorso ? p.period.replace(italian ? /,\s*in corso$/i : /,\s*ongoing$/i, "") : p.period),
@@ -361,13 +334,8 @@
     };
   }
 
-  /* La tendina Ordina per data, allineata al titolo della sezione in G.
-     La chiave preferisce la data di ultimo aggiornamento del progetto in
-     forma ISO, che porta anche il giorno, e ripiega sul periodo scritto per
-     esteso quando manca. Chi non si lascia leggere resta al suo posto. */
   function gChiaveData(p) {
-    /* La tesi previdenza, senza mese e ancora in corso, conta come la più
-       recente di tutte, scelta di Simone. Nel verso opposto finisce in coda. */
+
     if (p.slug === "previdenza-vs-etf") return Infinity;
     var iso = String(p.aggiornamento || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (iso) return Number(iso[1]) * 372 + Number(iso[2]) * 31 + Number(iso[3]);
@@ -398,9 +366,6 @@
     '</label>';
   }
 
-  /* L'elenco dei progetti nell'ordine mostrato, quello della tendina Ordina.
-     Serve alla lista e anche alla navigazione precedente e successivo, che
-     deve seguire la stessa sequenza. */
   function gProgettiOrdinati(projects) {
     return projects.slice().sort(function (a, b) {
       var chiaveA = gChiaveData(a);
@@ -446,6 +411,69 @@
 
   function gProjectList(layout, projects, italian) {
     projects = gProgettiOrdinati(projects);
+
+    var PROGETTI_GRIGLIA = false;
+    if (PROGETTI_GRIGLIA) {
+
+      var vetrina = {
+        "previdenza-vs-etf": { img: "",
+          titIt: "Fondo pensione o ETF per la pensione", titEn: "Pension fund or ETF for retirement",
+          qIt: "Per chi inizia a lavorare conviene di più il fondo pensione o un ETF?",
+          qEn: "For someone starting their first job, is a pension fund or an ETF the better choice?",
+          it: "Un modello segue le due scelte dal primo stipendio alla pensione, tenendo conto di tasse, contratto di lavoro e durata della vita",
+          en: "A model follows both choices from the first salary to retirement, accounting for taxes, employment contract and life expectancy" },
+        "valutazioni-estreme": { img: "assets/valutazioni-estreme/storia.png",
+          titIt: "Quanto rende la Borsa americana dopo i periodi più cari", titEn: "What US stocks returned after their most expensive periods",
+          qIt: "Cosa è successo ai rendimenti nei periodi in cui la Borsa americana era molto cara, come oggi?",
+          qEn: "What happened to returns in the periods when US stocks were very expensive, as they are today?",
+          it: "Più di 140 anni di dati di Shiller per vedere come sono andati i rendimenti quando le azioni costavano di più rispetto agli utili",
+          en: "More than 140 years of Shiller's data on how returns behaved when stocks were most expensive relative to earnings" },
+        "bitcoin-2030": { img: "assets/bitcoin-2030/confronto.png",
+          titIt: "Quanto varrà Bitcoin a fine 2030", titEn: "What Bitcoin will be worth at the end of 2030",
+          qIt: "Quanto varrà Bitcoin a fine 2030 secondo un gruppo di persone e secondo un modello di intelligenza artificiale?",
+          qEn: "What will Bitcoin be worth at the end of 2030, according to a group of people and to an AI model?",
+          it: "Le stime di 72 persone in un mercato di previsione messe a confronto con un modello di intelligenza artificiale, e poi unite in un'unica previsione",
+          en: "The forecasts of 72 people in a prediction market compared with an AI model, then combined into a single forecast" },
+        "aiuti-alimentari-conflitti": { img: "assets/aiuti-alimentari-conflitti/replica.png",
+          titIt: "Aiuti alimentari americani e conflitti civili: replica di uno studio", titEn: "US food aid and civil conflict: replicating a published study",
+          qIt: "Gli aiuti alimentari americani aumentano il rischio di guerra civile nei paesi che li ricevono?",
+          qEn: "Does US food aid raise the risk of civil war in the countries that receive it?",
+          it: "La replica di uno studio pubblicato, estesa per verificare se l'effetto degli aiuti cambia fra paesi più o meno democratici",
+          en: "A replication of a published study, extended to test whether the effect of aid changes between more and less democratic countries" },
+        "eviso-analisi-bilancio": { img: "assets/eviso-analisi-bilancio/manuale-contro-ia.png",
+          titIt: "Analisi di bilancio a mano e con l'intelligenza artificiale", titEn: "Financial statement analysis by hand and with AI",
+          qIt: "Un modello di intelligenza artificiale sa analizzare un bilancio come un analista?",
+          qEn: "Can an AI model analyse a set of financial statements as an analyst would?",
+          it: "Il bilancio di eVISO analizzato con il metodo tradizionale e con GPT-4o, confrontando indice per indice i due risultati",
+          en: "eVISO's financial statements analysed with the traditional method and with GPT-4o, comparing the two results ratio by ratio" }
+      };
+      var freccia = '<svg class="pj-freccia" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+      return '<div class="pj">' + projects.map(function (p, i) {
+        var v = vetrina[p.slug] || {};
+        var m = gStatoPeriodo(p, italian);
+        var periodo = m.periodo || (italian ? "Tesi magistrale" : "Master's thesis");
+        var meta = [p.category, periodo].filter(Boolean).join(", ");
+        var figura = v.img
+          ? '<span class="pj-fig"><img src="' + esc(v.img) + '" alt="" loading="lazy"></span>'
+          : '<span class="pj-fig pj-fig-confronto" aria-hidden="true">' +
+              '<span class="pj-lato"><b>' + esc(italian ? "Fondo pensione" : "Pension fund") + '</b>' +
+                (italian ? ["Contributi e TFR", "Contributo del datore di lavoro", "Rendita vitalizia"] : ["Contributions and severance pay", "Employer contribution", "Lifetime annuity"]).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join("") + '</span>' +
+              '<i>' + esc(italian ? "o" : "or") + '</i>' +
+              '<span class="pj-lato"><b>ETF</b>' +
+                (italian ? ["Stesso esborso personale", "TFR lasciato in azienda", "Patrimonio più disponibile"] : ["Same personal outlay", "Severance pay left with the employer", "More accessible savings"]).map(function (r) { return '<span>' + esc(r) + '</span>'; }).join("") + '</span>' +
+            '</span>';
+        return '<a class="pj-card pj-card-' + (i + 1) + '" href="#/progetti/' + esc(p.slug) + '">' +
+          figura +
+          '<span class="pj-corpo">' +
+            '<span class="pj-meta">' + esc(meta) + '</span>' +
+            '<h3>' + esc((italian ? v.titIt : v.titEn) || p.title) + '</h3>' +
+            (v.qIt ? '<span class="pj-domanda">' + esc(italian ? v.qIt : v.qEn) + '</span>' : '') +
+            (v.it ? '<span class="pj-desc">' + esc(italian ? v.it : v.en) + '</span>' : '') +
+          '</span>' +
+          '<span class="pj-piede">' + esc(italian ? "Apri il progetto" : "Open the project") + freccia + '</span>' +
+        '</a>';
+      }).join("") + '</div>';
+    }
     if (layout === "a") {
       return '<div class="gp-a-list">' + projects.map(function (p, i) {
         var m = gStatoPeriodo(p, italian);
@@ -719,8 +747,7 @@
     var v3 = v3Mode();
     var v4 = v4Mode();
     var projects = data.projects.slice();
-    // I progetti sono ordinati dal più recente: aggiornando data.js, la Hero
-    // riprende automaticamente il primo elemento senza markup dedicato.
+
     var latestProject = data.projects[0];
     var latestTitle = latestProject ? (latestProject.shortTitle || latestProject.title.split(":")[0]) : "";
     var heroLead = italian
@@ -728,9 +755,10 @@
       : firstSentence(data.intro.meta);
     var heroLeadHtml = v3
       ? (italian
-        ? esc("Laureato magistrale in Economia e Finanza all'Università Ca' Foscari di Venezia") + '<br>' + esc("Commerciale Retail, Banca Sella, Torino")
-        : esc("MSc in Economics and Finance") + "<br>" +
-          esc("Ca' Foscari University of Venice") + "<br>" + esc("Retail Banker, Banca Sella, Turin"))
+        ? '<span class="hero-ruolo">' + esc("Commerciale Retail | Banca Sella, Torino") + '</span>' +
+          '<span class="hero-studi">' + esc("Laurea magistrale in Economia e Finanza, Università Ca' Foscari di Venezia") + '</span>'
+        : '<span class="hero-ruolo">' + esc("Retail Banker | Banca Sella, Turin") + '</span>' +
+          '<span class="hero-studi">' + esc("MSc in Economics and Finance, Ca' Foscari University of Venice") + '</span>')
       : esc(heroLead);
     var heroDetail = italian
       ? (v3
@@ -754,8 +782,7 @@
     var email = data.contact.filter(function (item) { return item.label === "Email"; })[0];
     var linkedin = data.contact.filter(function (item) { return item.label === "LinkedIn"; })[0];
     var github = data.contact.filter(function (item) { return item.label === "GitHub"; })[0];
-    /* Il CV si riconosce dal percorso e non dall'etichetta, che cambia con la
-       lingua. Se manca, il comando resta la scritta spenta di prima. */
+
     var cv = data.contact.filter(function (item) { return item.url && item.url.indexOf("cv/") === 0; })[0];
     var projectTitle = italian ? "Progetti" : "Projects";
     var experienceTitle = italian
@@ -813,12 +840,6 @@
       ? '<div class="v3-project-list">' + projects.map(v3ProjectRow).join("") + '</div>'
       : '<div class="l2-project-grid">' + projects.map(ledgerlyProjectCard).join("") + '</div>';
 
-    /* Skyline di Venezia al fondo della hero anche su tablet e mobile, a tutto
-       sangue da bordo a bordo: nessun taglio sui margini, il disegno prosegue
-       oltre i bordi della pagina. Rispetto al desktop usa slice ancorato a
-       destra e in basso, così ingrandisce ritagliando solo la parte sinistra;
-       resa e sfumatura allo scorrimento sono nel foglio dei componenti
-       responsive e in l2SyncScrollUi. */
     var heroSkyline = '<svg class="v8-hero-skyline" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
       '<svg class="v8-hero-panorama" x="0" y="0" width="100%" height="100%" viewBox="0 140 2172 498" preserveAspectRatio="xMaxYMax slice">' +
         '<image href="assets/venezia-skyline-v3.png" x="0" y="0" width="2172" height="724"/>' +
@@ -829,9 +850,7 @@
       heroSkyline +
       '<div class="l2-hero-layout">' +
         '<div class="l2-hero-intro">' +
-          /* Le distanze della home sono spacer elastici con pesi diversi,
-             scelta del 3 settembre. Lo spazio fra l'ultimo paragrafo e i
-             pulsanti cresce meno degli altri, con un minimo di 32 px. */
+
           '<div class="h-spacer h-spacer-alto" aria-hidden="true"></div>' +
           '<div class="l2-hero-identity">' +
             '<p class="l2-kicker">' + esc(italian ? "Laureato a ottobre 2026" : "Graduated October 2026") + '</p>' +
@@ -883,8 +902,6 @@
     '</section>';
   }
 
-  /* ------------------------------------------------------------------ home */
-
   function viewHome() {
     var data = d(), ui = t();
     var featured = data.projects.filter(function (p) { return p.featured; });
@@ -921,12 +938,6 @@
     '</section>';
   }
 
-  /* La pagina Profilo e' stata tolta il 23 agosto 2026, per decisione di Simone.
-     Il testo che c'era, i nove riquadretti Strumenti e il blocco Lingue stanno
-     nel registro di git e nella voce di log di quel giorno. */
-
-  /* -------------------------------------------------------------- percorso */
-
   function viewPercorso() {
     var data = d(), ui = t();
     var heading = onePageMode() ? "h2" : "h1";
@@ -952,8 +963,6 @@
       }).join("") + '</ol>' +
     '</section>';
   }
-
-  /* -------------------------------------------------------------- progetti */
 
   function viewProgetti() {
     var data = d(), ui = t();
@@ -981,22 +990,6 @@
     '</section>';
   }
 
-  /* -------------------------------------------------- scheda di un progetto */
-
-  /* I grafici che portano il messaggio del progetto. Uno di solito, pochi quando
-     la storia ha più passaggi: premessa, risultato, episodi.
-     Mai una galleria: ogni grafico deve dire una cosa che gli altri non dicono.
-
-     Quando sono più d'uno scorrono di lato, non si impilano. Impilati occupano
-     mezza pagina e nessuno arriva in fondo; affiancati alla pari sarebbero
-     illeggibili, perché un grafico largo il doppio dell'altezza, ridotto a un
-     terzo di colonna, perde le etichette degli assi.
-
-     Qui il grafico attivo sta al centro e i vicini si affacciano dai lati,
-     sbiaditi: si capisce che ce ne sono altri senza doverlo scrivere. L'altezza
-     è legata a quella della finestra, così il blocco si vede tutto senza
-     scorrere anche su uno schermo basso.
-     La scheda può usare `image` per uno solo o `images` per un elenco. */
   function figura(p, ui) {
     var elenco = p.images || (p.image ? [p.image] : []);
     if (!elenco.length) return "";
@@ -1018,24 +1011,17 @@
         }).join("") +
       '</div>';
 
-    // Le frecce vivono dentro la cornice del zoom, quindi nascono prima
-    // delle diapositive che le citano.
     var frecce = !multiplo ? "" :
       '<button type="button" class="figure-arrow" data-figstep="-1"' +
         ' aria-label="' + esc(ui.figurePrev) + '">&#8249;</button>' +
       '<button type="button" class="figure-arrow" data-figstep="1"' +
         ' aria-label="' + esc(ui.figureNext) + '">&#8250;</button>';
-    // Le diapositive stanno in una pista che scorre. La didascalia non sta
-    // dentro ognuna ma sotto, una sola, e cambia con la diapositiva al centro:
-    // tre didascalie lunghe una sotto l'altra sarebbero il problema di prima.
+
     var diapositive = elenco.map(function (im, i) {
       return '<div class="figure-slide" data-fig="' + i + '"' + (i === 0 ? " data-active" : "") +
              ' data-caption="' + esc(im.caption) + '"' +
              ' data-tab="' + esc(im.tab || im.caption.split(".")[0]) + '">' +
-        // Il grafico si apre a piena risoluzione sopra la pagina, non in una
-        // scheda nuova: chi guarda resta dov'era e chiude quando ha finito.
-        // L'indirizzo resta nell'ancora, così il tasto destro e il clic con il
-        // tasto centrale funzionano ancora come ci si aspetta.
+
         '<a class="figure-zoom" href="' + esc(im.src) + '">' +
           '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy"' +
             (im.w ? ' width="' + esc(im.w) + '" height="' + esc(im.h) + '"' : '') + '>' +
@@ -1068,20 +1054,14 @@
     '</section>';
   }
 
-  /* ------------------------------------------------------------------ lente */
-
-  /* Il grafico ingrandito sopra la pagina, su fondo scuro sfumato. Vive fuori da
-     #app, che viene riscritto a ogni render, e si costruisce una volta sola. */
   var lente = null;
-  var lenteBox = null;      // il gruppo di figure da cui si è entrati
-  var lenteTrigger = null;  // il link a cui restituire il focus alla chiusura
+  var lenteBox = null;
+  var lenteTrigger = null;
   var lenteIndice = 0;
-  var notaAperta = true;    // la scelta di chi guarda, non si azzera cambiando immagine
+  var notaAperta = true;
   var lentePinch = null;
   var lentePan = null;
 
-  /* Le icone sono disegnate, non caratteri tipografici: a 44 pixel una freccia
-     scritta con « » esce sottile e fuori asse. Un solo tratto per tutte. */
   function icona(traccia) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
              '<path d="' + traccia + '"/>' +
@@ -1103,9 +1083,7 @@
     lente.setAttribute("aria-modal", "true");
     lente.innerHTML =
       '<div class="lente-corpo">' +
-        // Parte da un pixel trasparente invece che senza src: il modello vive un
-        // istante prima di ricevere l'immagine vera, e un tag vuoto in quell'istante
-        // è un riquadro di immagine rotta.
+
         '<div class="lente-quadro">' +
           '<img class="lente-image" src="' + PIXEL + '" alt="">' +
           '<div class="lente-viewport"><div class="lente-track"></div></div>' +
@@ -1129,8 +1107,6 @@
         icona(ICONE.succ) + '</button>';
     document.body.appendChild(lente);
 
-    // Aprendo o chiudendo la didascalia l'immagine cambia altezza, e quindi
-    // larghezza. Si riallinea a movimento finito, non durante.
     lente.querySelector(".lente-nota-corpo")
          .addEventListener("transitionend", allineaNota);
     var lenteViewport = lente.querySelector(".lente-viewport");
@@ -1257,8 +1233,6 @@
     pista.scrollLeft = 0;
   }
 
-  /* Porta nella lente la figura di indice dato. Le figure girano in tondo, così
-     né la prima né l'ultima diventano un vicolo cieco. */
   function mostraNellaLente(indice, senzaScorrimento, progresso) {
     var diap = diapositiveDi(lenteBox);
     if (!diap.length) return;
@@ -1285,9 +1259,7 @@
       if (pista && diapositiveLente[lenteIndice]) {
         var sinistra = diapositiveLente[lenteIndice].offsetLeft - (pista.clientWidth - diapositiveLente[lenteIndice].clientWidth) / 2;
         if (senzaScorrimento) {
-          // L'apertura deve comparire già sulla figura scelta. L'override
-          // temporaneo evita che scroll-behavior: smooth animi il salto da 0
-          // alla posizione che era già attiva nel carosello normale.
+
           var comportamento = pista.style.scrollBehavior;
           pista.style.scrollBehavior = "auto";
           pista.scrollLeft = sinistra;
@@ -1301,7 +1273,7 @@
       var grande = lente.querySelector(".lente-image");
       grande.setAttribute("src", img.getAttribute("src"));
       grande.setAttribute("alt", img.getAttribute("alt") || "");
-      // Se l'immagine è già nella cache è pronta subito, altrimenti si aspetta.
+
       grande.onload = allineaNota;
     }
 
@@ -1311,28 +1283,16 @@
       n > 1 ? (lenteIndice + 1) + " " + ui.figureOf + " " + n : "";
     aggiornaDidascaliaLente(scelta);
 
-    // Con una figura sola le frecce non servono e sparirebbero comunque a vuoto.
     lente.setAttribute("data-multiplo", n > 1 ? "si" : "no");
 
-    /* Quando la lente è aperta, la sua pista è l'unica sorgente dello stato.
-       Lasciare in moto anche il carosello normale (che resta sotto al dialogo)
-       produceva due eventi scroll concorrenti: chiudendo durante una transizione
-       si poteva quindi rientrare su una posizione intermedia. Il passaggio alla
-       pista normale avviene una sola volta, in chiudiLente(). */
     allineaNota();
   }
 
-  /* La didascalia deve cominciare e finire dove comincia e finisce l'immagine.
-     Quanto sia larga l'immagine non si sa in anticipo, perché dipende dall'altezza
-     che le resta una volta tolta la didascalia, e la didascalia cambia altezza a
-     seconda di quanto testo ci sta per riga. Le due cose si inseguono, quindi si
-     misura, si assegna e si rimisura finché il numero non si ferma. Tre giri
-     bastano sempre, e avvengono tutti prima che lo schermo venga ridisegnato. */
   function allineaNota() {
     if (!lente || lente.hidden) return;
     var img = lente.querySelector(".lente-slide[data-active] img") || lente.querySelector(".lente-image");
     var nota = lente.querySelector(".lente-nota");
-    if (!img.naturalWidth) return;          // immagine non ancora arrivata
+    if (!img.naturalWidth) return;
     nota.style.maxWidth = "";
     for (var k = 0; k < 3; k++) {
       var w = Math.round(img.getBoundingClientRect().width);
@@ -1341,14 +1301,11 @@
     }
   }
 
-  /* In full view si riserva l'altezza della didascalia più lunga del progetto.
-     Così, cambiando figura, il quadro e i pallini non cambiano mai posizione. */
   function misuraNotaLente() {
     if (!lente || lente.hidden || !lente.hasAttribute("data-v5-gallery") || !lenteBox) return;
     var nota = lente.querySelector(".lente-nota");
     var larghezza = Math.round(nota.getBoundingClientRect().width);
-    /* Una larghezza degenerata misurerebbe una riserva assurda e nasconderebbe
-       l'immagine. La misura resta dentro i limiti plausibili della pagina. */
+
     larghezza = Math.min(Math.max(larghezza, 240), 1170);
     var prova = nota.cloneNode(true);
     prova.className += " lente-nota--misura";
@@ -1375,9 +1332,6 @@
     if (altezza) lente.style.setProperty("--lente-nota-riserva", altezza + "px");
   }
 
-  /* Ogni progetto conserva il posto della sua didascalia più lunga. La misura
-     resta locale al relativo carosello: progetti con testi più brevi non si
-     portano dietro il vuoto di quelli più descrittivi. */
   function misuraDidascalieFigure() {
     if (document.documentElement.getAttribute("data-v5-experience-layout") !== "4.5" ||
         !window.matchMedia("(width < 1024px)").matches) return;
@@ -1419,10 +1373,6 @@
     testa.setAttribute("aria-label", notaAperta ? ui.figureNoteHide : ui.figureNoteShow);
   }
 
-  /* Ruotando il telefono con la lente aperta le misure prese all'apertura
-     diventano vecchie e in orizzontale il grafico spariva, bug segnalato da
-     Simone il 3 settembre. Al resize la lente si rimisura e la diapositiva
-     attiva torna centrata, senza animazioni. */
   function riallineaLenteAlRuotamento() {
     if (!lente || lente.hidden) return;
     misuraNotaLente();
@@ -1439,8 +1389,7 @@
     }
   }
   window.addEventListener("resize", riallineaLenteAlRuotamento, { passive: true });
-  /* Su alcuni telefoni il cambio di orientamento arriva prima che il layout
-     sia vero: una seconda passata a distanza sistema le misure definitive. */
+
   window.addEventListener("orientationchange", function () {
     window.setTimeout(riallineaLenteAlRuotamento, 300);
   });
@@ -1490,9 +1439,7 @@
       lenteBox = null;
       lenteTrigger = null;
       document.body.classList.remove("con-lente");
-      // Il carosello normale riceve lo stato finale in modo atomico: al primo
-      // frame visibile dopo la chiusura, immagine, pallini e didascalia sono già
-      // coerenti con l'ultima diapositiva vista nella lente.
+
       if (boxDaRipristinare && boxDaRipristinare.isConnected) {
         mostraFigura(boxDaRipristinare, indiceDaRipristinare, true);
       }
@@ -1507,8 +1454,6 @@
     return true;
   }
 
-  /* Traduce la posizione reale della pista in un indice continuo. Non parte
-     dall'indice selezionato: durante uno swipe lento conserva anche i decimali. */
   function progressoFigura(pista) {
     var diapositive = pista.querySelectorAll(".figure-slide");
     if (diapositive.length < 2) return 0;
@@ -1543,9 +1488,6 @@
     return posizioni.length - 1;
   }
 
-  /* La goccia è una sola: mentre la pista passa da una figura alla successiva
-     allarga il suo corpo fra i due pallini e poi torna circolare. La larghezza
-     e la posizione nascono dalla stessa misura continua dello scorrimento. */
   function aggiornaIndicatoreLiquido(box, progresso) {
     var rail = box && box.querySelector(".figure-tabs--dots");
     if (!rail) return;
@@ -1567,10 +1509,6 @@
     rail.style.setProperty("--figure-liquid-width", (8 + allungamento) + "px");
   }
 
-  /* Testo e figura sono un solo cambio di stato: la didascalia non aspetta lo
-     snap finale, ma entra con una micro dissolvenza nel momento in cui cambia
-     l'immagine attiva. Il ciclo evita che uno swipe rapido chiuda la transizione
-     avviata dalla didascalia successiva. */
   function preparaCambioDidascalia(elemento, testo) {
     if (!elemento || elemento.getAttribute("data-caption-current") === testo) return false;
     elemento.setAttribute("data-caption-current", testo);
@@ -1609,8 +1547,6 @@
     return indice;
   }
 
-  /* Durante uno swipe della lente si aggiorna il contenuto al superamento del
-     centro, senza riordinare la pista o aspettare il timeout di fine scroll. */
   function sincronizzaLenteDuranteScorrimento(pista, indice, progresso) {
     if (!lente || indice === lenteIndice) return;
     var diapositive = diapositiveDi(lenteBox);
@@ -1633,9 +1569,6 @@
     allineaNota();
   }
 
-  /* Porta al centro la diapositiva scelta e allinea tutto il resto: le linguette,
-     l'opacità dei vicini e la didascalia. Chiamata sia dai comandi sia dallo
-     scorrimento con il dito, così i due modi non si contraddicono. */
   function mostraFigura(box, indice, scorri, progresso) {
     var pista = box.querySelector(".figure-viewport");
     var diapositive = box.querySelectorAll(".figure-slide");
@@ -1644,9 +1577,6 @@
     indice = Math.max(0, Math.min(indice, diapositive.length - 1));
     var scelta = diapositive[indice];
 
-    // L'animazione la fa il CSS con scroll-behavior, che rispetta da solo chi
-    // ha chiesto meno movimento nelle impostazioni del sistema. Qui si assegna
-    // e basta: scrollTo con behavior smooth litiga con lo scatto dello snap.
     if (scorri) {
       pista.scrollLeft = scelta.offsetLeft - (pista.clientWidth - scelta.clientWidth) / 2;
     }
@@ -1676,9 +1606,6 @@
     return 0;
   }
 
-  /* Repository, dati e documenti scaricabili.
-     I materiali con attivo:false non compaiono: un link che porta a una pagina
-     inesistente fa più danno della sua assenza. */
   function materiali(p, ui) {
     var vivi = (p.links || []).filter(function (l) { return l.attivo !== false; });
     if (!vivi.length) return "";
@@ -1702,15 +1629,10 @@
     '</section>';
   }
 
-  /* Le due date in fondo alla scheda: quando è stato fatto il lavoro e quando la
-     pagina è stata rivista. Chi legge fra un anno e trova numeri diversi capisce
-     da solo che sono cambiati i dati, non che c'è un errore. */
   function dateProgetto(p, ui) {
     if (!p.period && !p.lastUpdate) return "";
     var parti = [];
-    // Etichetta e valore separati dai due punti, scelta di Simone del
-    // 27 agosto, e una riga per ciascuna delle due date: sulla stessa riga i
-    // separatori si confonderebbero fra loro.
+
     if (p.period) parti.push(esc(ui.madeOn) + ": " + esc(p.period));
     if (p.lastUpdate) parti.push(esc(ui.pageUpdated) + ": " + esc(p.lastUpdate));
     return '<p class="project-dates">' +
@@ -1721,9 +1643,6 @@
   function viewProgetto(p) {
     var data = d(), ui = t();
 
-    /* In variante 2 le fonti escono da tutte le schede; nelle due tesi la
-       riga del relatore sale sopra il titolo. La parola chiave trova la nota
-       giusta nelle due lingue. */
     var pagina = document.documentElement.getAttribute("data-pagina") || "";
     var notaRelatrice = null;
     var noteContesto = p.notes;
@@ -1742,15 +1661,11 @@
       { heading: ui.sections[3], body: p.limitations, notes: [] }
     ];
 
-    /* Precedente e successivo seguono l'ordine mostrato in lista, con il
-       giro che si chiude in cerchio. */
     var ordine = gProgettiOrdinati(data.projects);
     var i = ordine.indexOf(p);
     var nx = ordine[(i + 1) % ordine.length];
     var pv = ordine[(i - 1 + ordine.length) % ordine.length];
 
-    // Ogni voce sta su una riga sua, con l'etichetta staccata dal valore da un
-    // punto mediano invece che dai due punti.
     var voce = function (etichetta, valore) {
       return '<span>' + esc(etichetta) + ' &middot; ' + esc(valore) + '</span>';
     };
@@ -1777,6 +1692,12 @@
         '</div>' +
       '</section>';
     }).join("");
+
+    if (window.HomeClean && window.HomeClean.progetto) {
+      return window.HomeClean.progetto({ p: p, pv: pv, nx: nx, relatrice: notaRelatrice,
+        figura: figura(p, ui), numeri: metrics(p.metrics), corpo: body,
+        materiali: materiali(p, ui), date: dateProgetto(p, ui) }, lang());
+    }
 
     return '<article class="project">' +
       '<header class="project-head" data-rail>' +
@@ -1815,8 +1736,6 @@
     '</article>';
   }
 
-  /* -------------------------------------------------------------- contatti */
-
   function viewContatti() {
     var data = d(), ui = t();
     var heading = onePageMode() ? "h2" : "h1";
@@ -1845,8 +1764,6 @@
     '</section>';
   }
 
-  /* ------------------------------------------------------------------- 404 */
-
   function view404() {
     var data = d(), ui = t();
     return '<section class="section-404">' +
@@ -1866,8 +1783,6 @@
     '</section>';
   }
 
-  /* ------------------------------------------------------------ breadcrumb */
-
   function renderCrumb() {
     var c = current(), ui = t();
     if (c.page === "home") return "";
@@ -1881,14 +1796,12 @@
            '</nav>';
   }
 
-
-  /* ----------------------------------------------------------------- shell */
-
   function renderMain() {
     var c = current();
     var inner;
 
     if (ledgerlyMode() && c.page !== "progetto" && c.page !== "404") {
+      if (window.HomeClean) return window.HomeClean.main(d(), lang());
       return '<main class="l2-main" id="contenuto">' + viewLedgerlyPage() + '</main>';
     }
 
@@ -1936,6 +1849,9 @@
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", d().intro.meta);
 
+    var hcProgetto = current().page === "progetto" && !!window.HomeClean;
+    document.documentElement.classList.toggle("hc-home", !!document.querySelector(".hc-main") || hcProgetto);
+    document.documentElement.classList.toggle("hc-progetto", hcProgetto);
     l2ScheduleScrollUi();
     l2WireV4EProjectMotion();
     l2WireHExperienceRail();
@@ -1945,9 +1861,6 @@
     });
   }
 
-  /* Nel laboratorio V5 il pannello resta nel DOM mentre cambia stato. In questo
-     modo il browser può animare davvero l'arrivo e la partenza, senza ricostruire
-     tutta la pagina a ogni tocco del pulsante menu. */
   function setLedgerlyMobileMenuState(open) {
     if (!v4Mode()) {
       state.menuOpen = open;
@@ -1972,10 +1885,6 @@
     document.body.style.overflow = open ? "hidden" : "";
   }
 
-  /* Nella V4 H e G l'evidenziazione della voce scelta non appare e scompare in
-     due punti diversi, ma è un unico rettangolo che scivola fra le righe.
-     Il rettangolo misura la voce attiva a ogni cambio e segue ridimensionamento
-     e caricamento dei font, così resta sempre allineata. */
   function l2WireHExperienceRail() {
     if (!v4Mode()) return;
     if (["h", "g"].indexOf(document.documentElement.getAttribute("data-experience-mode")) === -1) return;
@@ -1989,8 +1898,6 @@
     indicator.setAttribute("aria-hidden", "true");
     rail.prepend(indicator);
 
-    /* Il filetto di divisione ha il suo punto di partenza scritto fisso nel
-       CSS e non dipende da nessuna misura fatta qui. */
     function placeIndicator() {
       var scelta = rail.querySelector('[data-exp-b-choice="' +
         (rootAttr.getAttribute("data-exp-b-active") || "") + '"]');
@@ -2016,14 +1923,8 @@
     placeIndicator();
   }
 
-  /* Nella V4 E il progetto attivo segue soltanto un vero movimento del puntatore.
-     Affidarsi a :hover durante una trasformazione farebbe cambiare bersaglio
-     quando una riga scorre sotto al mouse, causando lampeggi e riaperture. */
   function l2WireV4EProjectMotion() {
-    /* Il ridisegno generale a ogni clic nasceva in banco.js, che per una
-       raccolta senza confini attaccava l'ascoltatore alla radice del documento
-       e in V4 rimetteva in moto setV4Layout sempre. Corretto lì il 27 agosto,
-       qui non serve più nessuna sospensione. */
+
     if (document.documentElement.getAttribute("data-v4-layout") !== "e") return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
@@ -2106,10 +2007,8 @@
     });
   }
 
-  /* ----------------------------------------------------------------- eventi */
-
   var L2_SCROLL_OFFSET = 80;
-  var L2_SECTION_IDS = ["l2-projects", "l2-experience", "l2-skills", "l2-contact"];
+  var L2_SECTION_IDS = ["l2-projects", "l2-experience", "l2-skills", "l2-contact", "hc-progetti", "hc-esperienze", "hc-competenze", "hc-contatti"];
   var l2ResizeFrame = 0;
   var l2ScrollUiFrame = 0;
 
@@ -2138,9 +2037,6 @@
     var progressBar = document.querySelector(".l2-scroll-progress");
     if (progressBar) progressBar.style.transform = "scaleX(" + progress.toFixed(5) + ")";
 
-    /* Skyline e separatore sfumano insieme al 75% dell'altezza della hero,
-       con la stessa curva del desktop della V8. Il ritorno verso Home
-       ripercorre la medesima progressione. */
     var skyline = document.querySelector(".v8-hero-skyline");
     if (skyline) {
       var heroBounds = skyline.closest(".l2-hero").getBoundingClientRect();
@@ -2162,7 +2058,9 @@
       activeId = L2_SECTION_IDS[L2_SECTION_IDS.length - 1];
     }
 
-    document.querySelectorAll(".l2-header [data-scroll]").forEach(function (link) {
+    if (current().page === "progetto") activeId = null;
+
+    document.querySelectorAll(".l2-header [data-scroll], .hc-header [data-scroll]").forEach(function (link) {
       if (link.getAttribute("data-scroll") === activeId) {
         link.setAttribute("aria-current", "location");
       } else {
@@ -2285,14 +2183,13 @@
     var h = (window.location.hash || "#/").replace(/^#/, "") || "/";
     state.route = h;
     state.menuOpen = false;
-    chiudiLente();   // cambiando pagina non deve restare un'immagine aperta sopra
+    chiudiLente();
     render();
     l2SetScrollPosition(0);
   }
 
   document.addEventListener("click", function (ev) {
-    // Clic nel vuoto attorno all'immagine ingrandita: si chiude. Vale anche per
-    // la cornice, che è spazio scuro quanto il fondo, ma non per la didascalia.
+
     if (lente && !lente.hidden &&
         (ev.target === lente || ev.target.classList.contains("lente-corpo") ||
          ev.target.classList.contains("lente-quadro"))) { chiudiLente(); return; }
@@ -2301,8 +2198,7 @@
     if (experienceChoice) {
     var experienceLayout = experienceChoice.closest(".exp-b-layout");
       var activePanel = experienceChoice.getAttribute("data-exp-b-choice");
-      // La selezione cambia attributo e didascalia insieme, così in H il browser
-      // può incrociare i due stati durante la transizione.
+
       var applicaSelezioneEsperienza = function () {
         document.documentElement.setAttribute("data-exp-b-active", activePanel);
         var stage = experienceLayout.querySelector(".exp-b-stage");
@@ -2310,11 +2206,7 @@
           stage.setAttribute("aria-label", experienceChoice.innerText.replace(/\s+/g, " ").trim());
         }
       };
-      /* Tre casi senza transizione, che danno solo il cambio secco di prima.
-         La voce è già quella, così i clic sulla riga non rimettono in moto
-         nulla. C'è testo evidenziato in pagina, così chi lo sta selezionando
-         non vede sparire la marcatura al rilascio. Fuori da H o senza API,
-         comportamento identico alle altre modalità. */
+
       var modalitaCorrente = document.documentElement.getAttribute("data-experience-mode");
       var selezioneTestoAttiva = false;
       if (typeof window.getSelection === "function") {
@@ -2331,9 +2223,6 @@
       return;
     }
 
-    // Il grafico si ingrandisce sopra la pagina invece di aprire una scheda
-    // nuova. Con ctrl, cmd, shift o il tasto centrale si lascia fare al browser
-    // quello che chi naviga si aspetta, cioè aprirlo a parte.
     var ingrandisci = ev.target.closest(".figure-zoom");
     if (ingrandisci && ev.button === 0 &&
         !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey &&
@@ -2361,9 +2250,7 @@
       }
       var ricostruita = false;
       if (!target) {
-        /* Da una scheda di progetto la sezione non esiste ancora: si arriva
-           alla pagina che la contiene e ci si posiziona dritto sulla
-           sezione, senza scorrere tutta la pagina ricostruita. */
+
         var destinazioni = { "l2-projects": "/progetti", "v3-progetti": "/progetti" };
         var route = destinazioni[targetId] || "/";
         window.history.replaceState(null, "", "#" + route);
@@ -2374,8 +2261,7 @@
       }
       if (target) {
         if (ricostruita) {
-          /* Istantaneo davvero: auto seguirebbe il CSS, che qui scivola.
-             Poi la sezione compare con un'onda morbida. */
+
           target.scrollIntoView({ behavior: "instant", block: "start" });
           target.classList.add("arrivo-onda");
         } else if (ledgerlyMode()) {
@@ -2425,16 +2311,13 @@
       return;
     }
 
-    // I grafici si cambiano sul posto: un render() completo riporterebbe la
-    // pagina in cima, e chi sta guardando i grafici è a metà scheda.
     if (el.classList.contains("figure-tab")) {
       var boxT = el.closest(".project-figures");
       mostraFigura(boxT, parseInt(el.getAttribute("data-fig"), 10), true);
       return;
     }
     if (el.hasAttribute("data-figstep")) {
-      // Le frecce vivono dentro il link della foto: il clic deve scorrere
-      // senza seguire l'indirizzo del link.
+
       ev.preventDefault();
       var boxF = el.closest(".project-figures");
       var passo = parseInt(el.getAttribute("data-figstep"), 10);
@@ -2444,9 +2327,9 @@
 
     if (el.hasAttribute("data-lang")) {
       state.lang = el.getAttribute("data-lang");
-      try { window.localStorage.setItem(STORAGE_KEY, state.lang); } catch (e) { /* ignora */ }
+      try { window.localStorage.setItem(STORAGE_KEY, state.lang); } catch (e) {  }
       state.menuOpen = false;
-      state.filter = null;   // le categorie sono tradotte: il filtro attivo non sopravvive al cambio lingua
+      state.filter = null;
       render();
       return;
     }
@@ -2499,16 +2382,13 @@
       if (v4Mode()) setLedgerlyMobileMenuState(menuOpen);
       else { state.menuOpen = menuOpen; render(); }
     }
-    // Ridisegno subito: se la voce toccata è la pagina corrente l'hash non cambia,
-    // quindi hashchange non scatta e l'overlay resterebbe aperto.
+
     else if (action === "close-menu") {
       if (v4Mode()) setLedgerlyMobileMenuState(false);
       else { state.menuOpen = false; render(); }
     }
   });
 
-  /* La tendina Ordina per data nelle proposte di G. Il cambio di scelta non
-     tocca l'indirizzo della pagina, ridisegna solo l'elenco con l'ordine nuovo. */
   document.addEventListener("change", function (ev) {
     var menu = ev.target.closest("[data-g-ordine]");
     if (!menu) return;
@@ -2517,8 +2397,7 @@
   });
 
   document.addEventListener("keydown", function (ev) {
-    // Il focus resta nella finestra modale finché questa è aperta. Alla
-    // chiusura torna al grafico che l'ha aperta, senza spostare la pagina.
+
     if (lente && !lente.hidden && ev.key === "Tab") {
       var focusabili = Array.prototype.filter.call(
         lente.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'),
@@ -2539,22 +2418,17 @@
         }
       }
     }
-    // Con l'immagine aperta le frecce cambiano figura, come ci si aspetta da
-    // qualunque visualizzatore.
+
     if (lente && !lente.hidden && lente.getAttribute("data-multiplo") === "si") {
       if (ev.key === "ArrowLeft")  { ev.preventDefault(); mostraNellaLente(lenteIndice - 1); return; }
       if (ev.key === "ArrowRight") { ev.preventDefault(); mostraNellaLente(lenteIndice + 1); return; }
     }
     if (ev.key !== "Escape") return;
-    // Prima si chiude l'immagine ingrandita, che è quella davanti a tutto.
+
     if (chiudiLente()) return;
     if (state.menuOpen) { state.menuOpen = false; render(); }
   });
 
-  /* Alcuni browser applicano direttamente lo stato hidden del pannello quando
-     un controllo dichiara aria-controls. Questo osservatore mantiene allineati
-     pannello, pulsante e geometria della pagina anche in quel caso e nei clic
-     rapidi, senza ridisegnare l'intero sito. */
   var experiencePanelObserver = new MutationObserver(function (records) {
     var geometryChanged = false;
 
@@ -2587,16 +2461,11 @@
     attributeFilter: ["hidden"]
   });
 
-  /* Chi scorre i grafici con il dito o con la rotellina non tocca i comandi,
-     ma didascalia e linguette attraversano lo stesso centro della diapositiva.
-     Lo scorrimento non risale il DOM, quindi si ascolta in cattura senza dover
-     riagganciare nulla dopo un render. */
   document.addEventListener("scroll", function (ev) {
     var pista = ev.target;
     if (!pista.classList) return;
     if (pista.classList.contains("lente-viewport")) {
-      // Gli ultimi eventi di una pista nascosta possono arrivare dopo la
-      // chiusura: non devono più toccare lo stato del progetto precedente.
+
       if (!lente || lente.hidden || !lenteBox) return;
       var progressoLenteCorrente = progressoLente(pista);
       aggiornaIndicatoreLente(progressoLenteCorrente);
@@ -2606,8 +2475,7 @@
     }
     if (!pista.classList.contains("figure-viewport")) return;
     var box = pista.closest(".project-figures");
-    // In full screen la lente possiede lo stato. Il carosello sottostante non
-    // deve poterlo riscrivere mentre la sua pista si assesta fuori vista.
+
     if (lente && !lente.hidden && lenteBox === box) return;
     aggiornaIndicatoreLiquido(box, progressoFigura(pista));
     var vicina = indiceDiapositivaAlCentro(pista, ".figure-slide");
@@ -2642,8 +2510,6 @@
     if (v4Mode()) render();
   });
 
-  /* Le prove mobile esistono soltanto sotto i 1024 px: al cambio di viewport si
-     torna subito alla composizione V5 già presente sul desktop. */
   window.matchMedia("(width < 1024px)").addEventListener("change", function () {
     if (v4Mode() && document.documentElement.hasAttribute("data-v5-experience-layout")) render();
   });
@@ -2655,9 +2521,6 @@
   state.lang = initialLang();
   syncRoute();
 
-  /* Al primo caricamento tutto il sito compare con la stessa onda morbida
-     dell'arrivo ai progetti. Il contenuto poi cambia senza ripetere
-     l'animazione, che resta un fatto del caricamento. */
   var radiceApp = document.getElementById("app");
   if (radiceApp) radiceApp.classList.add("arrivo-onda");
 })();

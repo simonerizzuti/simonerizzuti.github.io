@@ -1,4 +1,3 @@
-/* V2: replica strutturale del riferimento, adattata a Simone. */
 @font-face { font-family: "Geist Local"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("https://ledgerly-k12ecydu0-simonerizzuti-7411.vercel.app/_next/static/immutable/media/caa3a2e1cccd8315-s.p.0zr6hhvz-h9nw.woff2") format("woff2"); }
 @font-face { font-family: "Geist Mono Local"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("https://ledgerly-k12ecydu0-simonerizzuti-7411.vercel.app/_next/static/immutable/media/797e433ab948586e-s.p.1v5bejj26fx9h.woff2") format("woff2"); }
 
@@ -149,8 +148,7 @@
   .l2-menu-button span { inline-size: 20px; block-size: 1px; min-inline-size: 20px; max-inline-size: 20px; background: var(--ink); transition: transform 160ms ease; }
   .l2-menu-button[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .l2-menu-button[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
-  /* A 125% di scala, le due righe a 1 px cadevano su frazioni di pixel diverse.
-     La micro-griglia le ancora entrambe a un solo pixel fisico. */
+
   @media (resolution: 1.25dppx) {
     .l2-menu-button { grid-template-rows: 0.8px 0.8px; row-gap: 6.4px; }
     .l2-menu-button span { block-size: 0.8px; position: relative; top: -0.4px; }
@@ -204,3 +202,6 @@
   .l2-nav-links a, .l2-nav-links a::after, .l2-mobile-menu a > span::after, .l2-primary, .l2-secondary, .l2-languages button, .l2-mobile-lang button, .l2-latest-project, .l2-availability, .l2-availability-value, .l2-scroll-cue, .l2-scroll-cue span, .l2-project-card, .l2-menu-button span { transition: none; }
   .l2-primary:hover, .l2-secondary:hover, .l2-languages button:hover, .l2-mobile-lang button:hover, .l2-scroll-cue:hover, .l2-scroll-cue:hover span { transform: none; }
 }
+
+.l2-hero-lead .hero-ruolo { display: block; color: var(--ink); font-size: clamp(14px, 4vw, 18px); line-height: 1.5; font-weight: 500; text-wrap: balance; }
+.l2-hero-lead .hero-studi { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 21px; font-weight: 400; }
